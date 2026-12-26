@@ -411,9 +411,19 @@ def render(page):
     slug = page["slug"]
     p = prefix(slug)
     title, desc = page["title"], page["desc"]
+    logo_url = f"{p}assets/logo.svg" if PLACEHOLDER else f"{BASE}/assets/logo.svg"
+    og_url_schema = (f"{p}assets/og-image.svg" if PLACEHOLDER
+                     else f"{BASE}/assets/og-image.svg")
     schemas = [{
+        "@context": "https://schema.org", "@type": "WebSite",
+        "name": "Morse Code Translator",
+        "logo": {"@type": "ImageObject", "url": logo_url},
+        "image": og_url_schema,
+        **({} if PLACEHOLDER else {"url": BASE + "/"}),
+    }, {
         "@context": "https://schema.org", "@type": "WebPage", "name": title,
         "description": desc, "dateModified": DATE,
+        "primaryImageOfPage": {"@type": "ImageObject", "url": og_url_schema},
         **({} if PLACEHOLDER else {"url": canonical(slug)}),
     }]
     if page.get("mode"):
@@ -421,6 +431,7 @@ def render(page):
             "@context": "https://schema.org", "@type": "WebApplication",
             "name": page["h1"], "applicationCategory": "UtilitiesApplication",
             "operatingSystem": "Web", "browserRequirements": "Requires JavaScript",
+            "image": og_url_schema,
             "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
             "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"},
         })
@@ -476,6 +487,7 @@ def render(page):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0c2f2c">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{p}assets/logo.svg">
 <link rel="manifest" href="{p}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
