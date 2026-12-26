@@ -50,7 +50,7 @@ Tools: home translator, Morse code to text, text to Morse code, chart &
 alphabet (the alphabet lives on the chart page rather than as a duplicate
 page), decoder, encoder, practice quiz, your name in Morse code, SOS.
 Company: about, contact, privacy, terms, cookie policy, disclaimer,
-methodology, sources, changelog. Plus a 404 page.
+methodology, sources. Plus a 404 page.
 
 Contact is WhatsApp and phone only until the domain exists; no email address
 has been invented.

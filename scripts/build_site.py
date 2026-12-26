@@ -64,7 +64,6 @@ COMPANY = [
     ("about", "About"), ("contact", "Contact"), ("methodology", "Methodology"),
     ("sources", "Sources"), ("privacy", "Privacy Policy"), ("terms", "Terms of Use"),
     ("cookie-policy", "Cookie Policy"), ("disclaimer", "Disclaimer"),
-    ("changelog", "Changelog"),
 ]
 
 
@@ -1851,8 +1850,8 @@ once you choose to send it.</p>
 children included. Teachers can use the translator, chart and practice quiz without creating
 accounts or handing over pupil data, because there is nowhere for such data to go.</p>
 <h2>Changes</h2>
-<p>If this policy changes materially, the <a href="../changelog/">changelog</a> will note
-it with a date. Questions about privacy can be sent through the
+<p>If this policy changes materially, this page will be updated.
+Questions about privacy can be sent through the
 <a href="../contact/">contact page</a>.</p>
 """)
 
@@ -1887,8 +1886,7 @@ site is not.</p>
 <h2>Availability and changes</h2>
 <p>The site may change, move to its permanent domain, or be unavailable during maintenance
 without notice. These terms may be updated; continued use after an update means acceptance
-of the new version, and material changes will be noted in the
-<a href="../changelog/">changelog</a>.</p>
+of the new version, and material changes will be noted on this page.</p>
 """)
 
 company("cookie-policy", "Cookie Policy — Morse Code Translator",
@@ -1897,7 +1895,7 @@ company("cookie-policy", "Cookie Policy — Morse Code Translator",
         "Currently simple: this site sets no cookies of its own. Here is what that means and what would trigger an update.",
         """
 <h2>The current position</h2>
-<p>As of the date in the changelog, this website does not set cookies, does not use local
+<p>At present, this website does not set cookies, does not use local
 storage to track you — the only thing stored is your Accept/Decline choice on the cookie
 notice, kept in your browser so the notice does not nag you on every page — and loads no
 third-party analytics or advertising scripts. The one
@@ -2041,175 +2039,7 @@ record and are stated without embellishment — no invented quotations, no drama
 details.</p>
 <p>If you find a claim here that the sources do not support, or a better primary source
 that contradicts one, send it through the <a href="../contact/">contact page</a>.
-Corrections with sources are the fastest kind to act on, and the
-<a href="../changelog/">changelog</a> will record the fix.</p>
-""")
-
-company("changelog", "Changelog — Morse Code Translator",
-        "Changelog for the Morse code translator site: launch, tools included and subsequent updates.",
-        "Changelog",
-        "What was built, when, and what changed since — including the honest bits about what is still pending.",
-        """
-<h2>26 December 2026 — premium refinement</h2>
-<p>A finer polish pass across every page: smoother type rendering, layered
-shadows, clearer button hierarchy, pill-shaped section numbers and stat chips,
-roomier spacing, and a more compact mobile header and button layout. Colours,
-content, tools and logo are unchanged.</p>
-<h2>26 December 2026 — design overhaul</h2>
-<p>The whole site received a premium agency-style visual overhaul: larger display
-headings, numbered sections, a facts strip under each tool, roomier cards and
-tables, and pill buttons. Content, tools, sound and logo are unchanged.</p>
-<h2>26 December 2026 — new colour scheme</h2>
-<p>The site now uses a navy, purple and teal colour scheme with pale
-lavender-blue tints, applied across every page, the logo, favicon and social
-image. Colours are solid throughout.</p>
-<h2>26 December 2026 — new logo</h2>
-<ul>
-<li>The site has a new logo: the Orbit Signal mark — a teal dit at the centre of a
-broken orbit ring with a dah satellite — now in the header and footer, as the browser
-favicon, in the web app manifest and on the social sharing image.</li>
-</ul>
-<h2>26 December 2026 — Keep going cards in one row</h2>
-<ul>
-<li>On desktop the three “Keep going” cards now sit side by side in a single row on
-every page, scaled down slightly to fit, instead of two above and one below. On phones
-the cards stack one above another as before.</li>
-</ul>
-<h2>26 December 2026 — contact icons</h2>
-<ul>
-<li>WhatsApp and phone contact buttons in the footer and on the contact page now use
-the same circular icon design as PakPortalOnline: 48-pixel circles (WhatsApp green,
-call white) with hover grow, plus the blue email circle. The email button uses the
-operator's real Gmail address for now, since the permanent domain — and a support
-address on it — do not exist yet; no address was invented.</li>
-</ul>
-<h2>26 December 2026 — mobile header</h2>
-<ul>
-<li>On phones the site header now scrolls away with the page instead of staying pinned
-to the top of the screen, leaving the full screen for the tools. On desktop the header
-stays in place as before.</li>
-</ul>
-<h2>26 December 2026 — Keep going cards</h2>
-<ul>
-<li>“Keep going” cards on every page rebuilt in the photo-card style: a freely licensed
-photograph matched to each tool, a badge pill, a real worked example (SOS as ...---...,
-HELLO, EMMA and so on — every example checked against the conversion engine), title,
-subtitle, description and Details / open-tool pill buttons. Photographs are WebP with
-alt text; creators and licences are credited on the Sources page.</li>
-</ul>
-<h2>26 December 2026 — typography update</h2>
-<ul>
-<li>New type system across every page: Plus Jakarta Sans for headings, Inter for text and
-controls, and JetBrains Mono for all Morse code displays, the chart and reference tables,
-with larger, wider-spaced dots and dashes in the tool boxes so codes are easier to read
-and count. Translation, audio playback, the SOS lamp and every control work exactly as
-before; only the lettering changed. The privacy and cookie policies now name the Google
-Fonts load honestly. WhatsApp and phone buttons now carry icons in the footer and on
-the contact page (no email button yet — no support address exists to publish, and none
-was invented), and a cookie notice matches the other sites: it states plainly that no
-cookies or analytics run, and stores only your Accept/Decline choice.</li>
-</ul>
-<h2>26 December 2026 — SOS page content update</h2>
-<ul>
-<li>SOS page rewritten around the four pillars of semantic SEO, with the continuous
-...---... pattern, timing table, light-and-sound signalling steps, documented history,
-myths, safety guidance and a six-question FAQ. The pattern and timing were verified
-against the site's conversion engine; the steps describe the real player — sound with a
-synchronised lamp, light-only flash, speed and pitch controls, stop and copy.</li>
-</ul>
-<h2>26 December 2026 — your-name page content update</h2>
-<ul>
-<li>Your Name in Morse Code page rewritten around the four pillars of semantic SEO, with
-ten worked name examples (ALEX to LILY), a letter-by-letter EMMA breakdown, a full-name
-example and a six-question FAQ. Every name was verified against the site's conversion
-engine before publishing, in both directions; the steps describe the real tool — live
-conversion as you type, letter cards, playback, copy and download.</li>
-</ul>
-<h2>26 December 2026 — practice page content update</h2>
-<ul>
-<li>Morse code practice page rewritten around the four pillars of semantic SEO, with a
-staged beginner routine (basic letters, short words, numbers and punctuation, speed)
-and a six-question FAQ. Every letter, word and digit example was verified against the
-site's conversion engine before publishing; the steps describe the real quiz —
-listening and reading types, letter/number/word sets, four choices, replay, reveal,
-score and streak.</li>
-</ul>
-<h2>26 December 2026 — encoder page content update</h2>
-<ul>
-<li>Morse code encoder page rewritten around the four pillars of semantic SEO, with
-worked examples (HELLO, SOS, WORLD, 123, GOOD MORNING, a full sentence, and MEET AT
-5:30. with punctuation) and a six-question FAQ. Every example was verified against the
-site's conversion engine before publishing, in both directions; the steps describe the
-real tool — live encoding, the character breakdown table, separator choice, playback,
-copy and download.</li>
-</ul>
-<h2>26 December 2026 — decoder page content update</h2>
-<ul>
-<li>Morse code decoder page rewritten around the four pillars of semantic SEO, with
-worked examples (HELLO, SOS, WORLD, THANKS, GOOD MORNING, 123, HI THERE) and a
-six-question FAQ. Every example was verified against the site's conversion engine
-before publishing, in both directions; the steps describe the real tool — live
-decoding, the cleaned-up string, the tidy button and unknown-group reports.</li>
-</ul>
-<h2>26 December 2026 — Morse code to text page content update</h2>
-<ul>
-<li>Morse code to text page rewritten around the four pillars of semantic SEO, with
-worked examples (HELLO, SOS, WORLD, THANKS, GOOD, 2026, HI THERE) and a six-question
-FAQ. Every example was verified against the site's conversion engine before publishing,
-in both directions; the steps describe the real tool — live decoding as you paste, no
-convert button.</li>
-</ul>
-<h2>26 December 2026 — text-to-Morse page content update</h2>
-<ul>
-<li>Text-to-Morse page rewritten around the four pillars of semantic SEO, with worked
-examples (HELLO, SOS, WORLD, THANKS, GOOD MORNING, 123, HI THERE) and a six-question
-FAQ. Every example was verified against the site's conversion engine before
-publishing, and the steps describe the real tool — live conversion, word-separator
-choice, playback and download.</li>
-</ul>
-<h2>26 December 2026 — homepage content update</h2>
-<ul>
-<li>Homepage rewritten around the four pillars of semantic SEO: search intent, entities
-and terms, topic clusters and schema-ready structure. Every Morse example on the page
-was verified letter by letter against the site's own conversion engine before
-publishing; one incorrect no-spaces example was caught and corrected.</li>
-</ul>
-<h2>26 December 2026 — chart page content update</h2>
-<ul>
-<li>Chart page rewritten around the four pillars of semantic SEO, with worked examples
-(HELLO, SOS, WORLD, 2026, HI THERE) and a six-question FAQ. Every letter, digit and
-punctuation code was verified against the site's conversion engine before publishing;
-the brackets are now shown honestly as two codes — open -.--. and close -.--.- — where
-many charts print only one.</li>
-</ul>
-<h2>26 December 2026 — initial build</h2>
-<ul>
-<li>Launched the complete site structure: two-way translator with sound, Morse-to-text,
-text-to-Morse, interactive chart and alphabet, decoder with normalisation report, encoder
-with character breakdown, listening and reading practice quiz, your-name tool, and the SOS
-player with lamp.</li>
-<li>Character set aligned to ITU-R Recommendation M.1677-1, with exclamation mark,
-ampersand and dollar sign labelled as extended signs.</li>
-<li>Audio playback with speed (5–40 WPM, PARIS standard) and pitch (400–900 Hz) controls,
-play and stop, copy and text-file download.</li>
-<li>Company pages published: about, contact, privacy, terms, cookie policy, disclaimer,
-methodology and sources.</li>
-<li>Automated tests added for the conversion engine, plus link, word-count and content
-similarity checks for the site as a whole.</li>
-</ul>
-<h2>Pending at launch</h2>
-<ul>
-<li><b>Permanent domain.</b> The site is built ready for its domain; canonical URLs and the
-sitemap switch to absolute form when the domain is connected. Until then, relative
-canonicals are used and no placeholder domain is presented as real.</li>
-<li><b>Support email.</b> Deliberately not published yet, so no address is invented that
-might not survive the domain move. WhatsApp and phone on the
-<a href="../contact/">contact page</a> are the working routes.</li>
-<li><b>Analytics and advertising.</b> None installed. If either is added, the privacy and
-cookie policies will be updated first and this changelog will say so.</li>
-</ul>
-<p>Future entries will record corrections, new tools and policy changes with dates, newest
-first, so returning visitors can see exactly what moved since their last visit.</p>
+Corrections with sources are the fastest kind to act on.</p>
 """)
 
 
