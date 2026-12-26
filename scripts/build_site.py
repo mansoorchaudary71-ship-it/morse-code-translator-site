@@ -288,6 +288,33 @@ def header(slug):
 </nav></div></header>"""
 
 
+# Contact icon buttons replicated exactly from PakPortalOnline (live site,
+# checked 2026-12-26): 48px circles, 24px icons, email blue #2563eb,
+# WhatsApp green #25d366, call white with dark icon. No email button here:
+# this site has no real support address yet and none is invented; the
+# .email style is ready in CSS for when a real address exists.
+WA_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" '
+           'width="24" height="24"><path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.56L3 21l1.99-5.45'
+           'A8.5 8.5 0 1 1 21 11.5Z"></path><g transform="translate(7.1 7.1) scale(0.41)" '
+           'fill="currentColor" stroke="none"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 '
+           '19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 '
+           '4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 '
+           '16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 '
+           '16.92Z"></path></g></svg>')
+CALL_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false" '
+             'width="24" height="24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 '
+             '1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 '
+             '21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1'
+             '-.25 1.02l-2.2 2.2Z"></path></svg>')
+
+
+def contact_icons(style=""):
+    return f"""<span class="contact-btns"{style}>
+<a class="wa contact-icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp {PHONE_DISPLAY}" title="WhatsApp {PHONE_DISPLAY}">{WA_ICON}</a>
+<a class="tel contact-icon-btn" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}" title="Call {PHONE_DISPLAY}">{CALL_ICON}</a></span>"""
+
+
 def footer(slug):
     p = prefix(slug)
     tools = "".join(f'<a href="{p}{s}/">{esc(t)}</a>' for s, t in NAV_TOOLS)
@@ -298,9 +325,7 @@ def footer(slug):
 <p style="color:#cfdccf;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
 built to the international standard and running entirely on your device.</p>
 <p class="dotdash" aria-hidden="true">· − · −</p>
-<div class="contact-btns" style="margin:12px 0 0">
-<a class="wa" href="{WHATSAPP}" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp</a>
-<a class="tel" href="tel:{PHONE_TEL}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>{PHONE_DISPLAY}</a></div></div>
+{contact_icons(' style="margin:12px 0 0"')}</div>
 <div><h3>Tools</h3>{tools}</div>
 <div><h3>Site</h3>{company}</div>
 <div><h3>Start here</h3>
@@ -1742,10 +1767,7 @@ company("contact", "Contact — Morse Code Translator",
         "Contact",
         "Corrections, suggestions, or a page misbehaving on your phone — WhatsApp is fastest, and the phone number is the same.",
         f"""
-<div class="contact-btns">
-<a class="wa" href="{WHATSAPP}" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Message on WhatsApp</a>
-<a class="tel" href="tel:{PHONE_TEL}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Call {PHONE_DISPLAY}</a>
-</div>
+{contact_icons()}
 <h2>What to send</h2>
 <p>The most useful messages are specific. If a code looks wrong, say which character and
 what you expected. If a page misbehaves, mention your phone or browser and what you tapped
@@ -2004,6 +2026,14 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — contact icons</h2>
+<ul>
+<li>WhatsApp and phone contact buttons in the footer and on the contact page now use
+the same circular icon design as PakPortalOnline: 48-pixel circles (WhatsApp green,
+call white) with hover grow. There is still no email button, because this site has no
+real support address yet and none was invented; it will be added in the same blue
+circle style once the domain and address exist.</li>
+</ul>
 <h2>26 December 2026 — mobile header</h2>
 <ul>
 <li>On phones the site header now scrolls away with the page instead of staying pinned
