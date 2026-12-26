@@ -290,9 +290,8 @@ def header(slug):
 
 # Contact icon buttons replicated exactly from PakPortalOnline (live site,
 # checked 2026-12-26): 48px circles, 24px icons, email blue #2563eb,
-# WhatsApp green #25d366, call white with dark icon. No email button here:
-# this site has no real support address yet and none is invented; the
-# .email style is ready in CSS for when a real address exists.
+# WhatsApp green #25d366, call white with dark icon. Email button uses the
+# operator's real Gmail address (no domain support address exists yet).
 WA_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" '
            'width="24" height="24"><path d="M21 11.5a8.5 8.5 0 0 1-12.36 7.56L3 21l1.99-5.45'
@@ -308,9 +307,16 @@ CALL_ICON = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" fo
              '21 3 13.6 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1'
              '-.25 1.02l-2.2 2.2Z"></path></svg>')
 
+MAIL_ICON = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" '
+             'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" '
+             'width="24" height="24"><rect x="2.5" y="5" width="19" height="14" rx="2.5"></rect>'
+             '<path d="m3.5 7 8.5 6 8.5-6"></path></svg>')
+EMAIL = "mansoorchaudary71@gmail.com"
+
 
 def contact_icons(style=""):
     return f"""<span class="contact-btns"{style}>
+<a class="email contact-icon-btn" href="mailto:{EMAIL}" aria-label="Email {EMAIL}" title="Email {EMAIL}">{MAIL_ICON}</a>
 <a class="wa contact-icon-btn" href="{WHATSAPP}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp {PHONE_DISPLAY}" title="WhatsApp {PHONE_DISPLAY}">{WA_ICON}</a>
 <a class="tel contact-icon-btn" href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}" title="Call {PHONE_DISPLAY}">{CALL_ICON}</a></span>"""
 
@@ -1779,11 +1785,11 @@ existed, a language you would like the interface in. Not every suggestion can be
 every one is read by the person who would build it, because there is no support department
 here — just Muhammad Mansoor Haidar, who operates the site.</p>
 <h2>About email</h2>
-<p>There is no public email address yet. The site is newly built and its permanent domain
-is still being arranged; inventing an address that might not survive the move would strand
-your messages. Once the domain is settled, a proper support address will appear here and
-in the footer. Until then, WhatsApp and phone are the reliable routes, and both reach the
-same person.</p>
+<p>Email works too: <a href="mailto:mansoorchaudary71@gmail.com">mansoorchaudary71@gmail.com</a>.
+The site's permanent domain is still being arranged, so for now the operator's real
+Gmail address is published rather than an invented support address that might not
+survive the move. Once the domain is settled, a proper support address will replace
+it here and in the footer. WhatsApp remains the fastest route.</p>
 <h2>Response expectations</h2>
 <p>This is a free tool run alongside other work, so replies are not instant around the
 clock. Messages are answered in the order they arrive, corrections first. If your question
@@ -2030,9 +2036,9 @@ company("changelog", "Changelog — Morse Code Translator",
 <ul>
 <li>WhatsApp and phone contact buttons in the footer and on the contact page now use
 the same circular icon design as PakPortalOnline: 48-pixel circles (WhatsApp green,
-call white) with hover grow. There is still no email button, because this site has no
-real support address yet and none was invented; it will be added in the same blue
-circle style once the domain and address exist.</li>
+call white) with hover grow, plus the blue email circle. The email button uses the
+operator's real Gmail address for now, since the permanent domain — and a support
+address on it — do not exist yet; no address was invented.</li>
 </ul>
 <h2>26 December 2026 — mobile header</h2>
 <ul>
