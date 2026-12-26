@@ -13,6 +13,9 @@
 <meta name="theme-color" content="#0c2f2c">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "About — Morse Code Translator", "description": "Who runs this Morse code translator, why it exists, and the principles behind it: free, private, built to the international standard.", "dateModified": "2026-12-26"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "About this site"}]}</script>
@@ -61,8 +64,10 @@ nobody gave. The history pages say what is documented and flag what is folklore,
 are reported, and the practice quiz admits that multiple choice flatters you.</li>
 </ul>
 <h2>How it is made</h2>
-<p>Plain HTML, CSS and JavaScript, with no heavy frameworks and no external fonts, so pages
-load fast on modest phones and keep working once loaded. The conversion engine is a small
+<p>Plain HTML, CSS and JavaScript, with no heavy frameworks. Three Google Fonts families
+(Plus Jakarta Sans for headings, Inter for text, JetBrains Mono for Morse code) keep
+headings crisp and every dot and dash easy to count; if the fonts cannot load, the site
+falls back to clean system fonts and every tool keeps working. The conversion engine is a small
 shared module covered by automated tests — round-trip encoding, punctuation, messy pasted
 code, timing schedules — so a change that broke a letter would be caught before it reached
 you. The <a href="../methodology/">methodology page</a> describes the standard, timing

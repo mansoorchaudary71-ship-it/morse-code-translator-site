@@ -1,6 +1,8 @@
-/* Morse Code Translator — solid, soft, human-made. System fonts only. */
+/* Morse Code Translator — solid, soft, human-made. Typography: Plus Jakarta Sans headings, Inter UI/text, JetBrains Mono Morse. */
 :root{
-  --paper:#fbf7ee; --paper2:#f4ecdc; --card:#fffdf7; --ink:#1e2a26; --muted:#5b6a62;
+  --paper:#fbf7ee; --paper2:#f4ecdc; --card:#ffffff; --ink:#1e293b; --muted:#52615a;
+  --font-head:'Plus Jakarta Sans',sans-serif; --font-ui:'Inter',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
   --teal:#12403c; --teal2:#0c2f2c; --brass:#b07a1e; --brass-soft:#f0dfba;
   --sage:#dce8dc; --line:#e2d7bf; --line2:#cdbd97; --bad:#9c2b1e; --good:#1d6b3c;
   --radius:20px; --shadow:0 12px 34px rgba(28,42,38,.09);
@@ -8,15 +10,16 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);
-  font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
-h1,h2,h3,.serif{font-family:Georgia,"Iowan Old Style","Times New Roman",serif;line-height:1.2;color:var(--teal2)}
+  font:400 16px/1.6 var(--font-ui);}
+h1,h2,h3,.serif{font-family:var(--font-head);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--teal2)}
+h3{font-weight:600}
 h1{font-size:clamp(2rem,5vw,3.1rem);margin:.2em 0 .35em;letter-spacing:-.01em}
 h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:1.6em 0 .5em}
 h3{font-size:1.15rem;margin:1.3em 0 .4em}
 p{margin:.7em 0} a{color:var(--teal);text-underline-offset:2px}
 a:hover{color:var(--brass)} img{max-width:100%}
 .wrap{max-width:1060px;margin:0 auto;padding:0 20px}
-.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em}
+.mono{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;font-variant-ligatures:none}
 :focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:4px}
 .skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:#fff;padding:10px 16px;z-index:50}
 .skip:focus{left:10px;top:10px}
@@ -28,12 +31,12 @@ header.site{background:var(--teal2);color:#f3ecd9;position:sticky;top:0;z-index:
   gap:18px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#f3ecd9}
 .logo-mark{width:42px;height:42px;flex:none}
-.logo-text{font-family:Georgia,serif;font-size:1.22rem;font-weight:700;line-height:1.05}
+.logo-text{font-family:var(--font-head);letter-spacing:-.02em;font-size:1.22rem;font-weight:700;line-height:1.05}
 .logo-text span{color:#e8c877}
 .logo-text small{display:block;font-family:inherit;font-size:.68rem;font-weight:400;
   letter-spacing:.14em;text-transform:uppercase;color:#b9cdc4;margin-top:2px}
 nav.main{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-nav.main a,nav.main .drop-btn{color:#e9e2cd;text-decoration:none;font-size:.95rem;
+nav.main a,nav.main .drop-btn{font-family:var(--font-ui);color:#e9e2cd;text-decoration:none;font-size:.95rem;
   padding:8px 11px;border-radius:9px;background:none;border:0;cursor:pointer;font:inherit}
 nav.main a:hover,nav.main .drop-btn:hover{background:rgba(255,255,255,.09);color:#fff}
 nav.main a.cta{background:var(--brass);color:#fff;font-weight:600}
@@ -63,7 +66,7 @@ nav.main a.cta:hover{background:#96650f}
 textarea,input[type=text],select{width:100%;border:1.5px solid var(--line2);border-radius:11px;
   background:#fff;padding:12px 14px;font:inherit;color:var(--ink)}
 textarea{min-height:118px;resize:vertical}
-textarea.morse-out{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.12rem;letter-spacing:.06em}
+textarea.morse-out{font-family:var(--font-mono);font-size:1.25rem;font-weight:600;letter-spacing:.14em;line-height:1.8;font-variant-ligatures:none}
 textarea:focus,input:focus,select:focus{border-color:var(--teal);outline:none;
   box-shadow:0 0 0 3px var(--sage)}
 .controls{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:end;margin-top:16px;
@@ -72,7 +75,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--teal);outline:none;
 .control label{display:block;font-size:.85rem;font-weight:700;color:var(--teal2);margin-bottom:4px}
 .control output{font-weight:400;color:var(--muted)}
 input[type=range]{width:100%;accent-color:var(--teal)}
-.btn{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--teal);
+.btn{font-family:var(--font-ui);display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--teal);
   background:var(--teal);color:#fff;font:inherit;font-weight:600;font-size:.95rem;
   padding:10px 18px;border-radius:11px;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--teal2);color:#fff}
@@ -93,16 +96,16 @@ input[type=range]{width:100%;accent-color:var(--teal)}
 .signal-lamp{width:74px;height:74px;border-radius:50%;border:3px solid var(--teal);
   background:var(--paper2);margin:6px auto;transition:background .05s}
 .signal-lamp.on{background:#e8b93e;box-shadow:0 0 34px rgba(232,185,62,.85)}
-.big-morse{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(1.5rem,5vw,2.4rem);
-  letter-spacing:.12em;text-align:center;color:var(--teal2);word-break:break-word;margin:.4em 0}
+.big-morse{font-family:var(--font-mono);font-weight:600;font-size:clamp(1.5rem,5vw,2.4rem);
+  letter-spacing:.14em;line-height:1.8;font-variant-ligatures:none;text-align:center;color:var(--teal2);word-break:break-word;margin:.4em 0}
 .name-cards{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .name-card{background:var(--paper2);border:1px solid var(--line);border-radius:12px;
   padding:10px 8px;text-align:center;min-width:74px;flex:1}
-.name-card .ch{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;color:var(--teal2)}
-.name-card .code{font-family:ui-monospace,Menlo,monospace;font-size:1.05rem;color:var(--brass)}
+.name-card .ch{font-family:var(--font-head);letter-spacing:-.02em;font-size:1.5rem;font-weight:700;color:var(--teal2)}
+.name-card .code{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;font-size:1.05rem;color:var(--brass)}
 .name-card .say{font-size:.8rem;color:var(--muted)}
 .quiz-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
-.quiz-options button{font:inherit;font-weight:600;padding:14px 10px;border-radius:12px;cursor:pointer;
+.quiz-options button{font-family:var(--font-mono);letter-spacing:.08em;font-weight:600;padding:14px 10px;border-radius:12px;cursor:pointer;
   border:1.5px solid var(--line2);background:#fff;color:var(--ink)}
 .quiz-options button:hover{border-color:var(--teal)}
 .quiz-options button.right{background:var(--sage);border-color:var(--good);color:var(--good)}
@@ -119,22 +122,22 @@ ol.steps{counter-reset:step;list-style:none;padding:0}
 ol.steps li{counter-increment:step;position:relative;padding:4px 0 14px 52px}
 ol.steps li::before{content:counter(step);position:absolute;left:0;top:2px;width:36px;height:36px;
   border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;
-  align-items:center;justify-content:center;font-family:Georgia,serif}
+  align-items:center;justify-content:center;font-family:var(--font-head)}
 table{border-collapse:collapse;width:100%;margin:16px 0;background:var(--card)}
 caption{text-align:left;font-weight:700;color:var(--teal2);padding-bottom:8px}
 th,td{border:1px solid var(--line);padding:8px 11px;text-align:left;vertical-align:top}
 th{background:var(--paper2);color:var(--teal2)}
-td.code{font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;white-space:nowrap}
+td.code{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;white-space:nowrap}
 .chart-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0}
 .chart-cell{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;
   display:flex;align-items:center;gap:12px;text-align:left;font:inherit;cursor:pointer;width:100%}
 .chart-cell:hover{border-color:var(--brass)}
-.chart-cell .ch{font-family:Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--teal2);min-width:1.2em}
-.chart-cell .code{font-family:ui-monospace,Menlo,monospace;color:var(--brass);font-size:1.02rem}
+.chart-cell .ch{font-family:var(--font-head);letter-spacing:-.02em;font-size:1.55rem;font-weight:700;color:var(--teal2);min-width:1.2em}
+.chart-cell .code{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;color:var(--brass);font-size:1.05rem}
 .chart-cell .ext{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
 .faq details{border:1px solid var(--line);border-radius:12px;background:var(--card);
   padding:4px 18px;margin:10px 0}
-.faq summary{font-weight:700;color:var(--teal2);cursor:pointer;padding:10px 0}
+.faq summary{font-family:var(--font-ui);font-weight:600;color:var(--teal2);cursor:pointer;padding:10px 0}
 .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
 .related a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:14px 16px;text-decoration:none}
@@ -154,9 +157,10 @@ footer.site a{color:#e9e2cd;text-decoration:none;display:block;padding:3px 0;fon
 footer.site a:hover{color:#fff;text-decoration:underline}
 .footer-note{border-top:1px solid rgba(255,255,255,.16);margin-top:26px;padding-top:16px;
   font-size:.88rem;color:#a9bcae;display:flex;flex-wrap:wrap;gap:8px 22px}
-.dotdash{letter-spacing:.35em;color:var(--brass);font-weight:700}
+.dotdash{font-family:var(--font-mono);letter-spacing:.35em;color:var(--brass);font-weight:700}
 
 @media (max-width:760px){
+  textarea.morse-out{font-size:1.125rem}
   .tool-grid{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr 1fr}
   nav.main{margin-left:0}
@@ -171,3 +175,6 @@ footer.site a:hover{color:#fff;text-decoration:underline}
 .btn:hover,.chart-cell:hover,.related a:hover{transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
 @media (prefers-reduced-motion:reduce){.btn,.chart-cell,.related a{transition:none}.btn:hover,.chart-cell:hover,.related a:hover{transform:none}}
+
+/* Playback/highlight states change colour only — monospace metrics never shift. */
+.morse-out .active,.big-morse .active,.mono .active{color:var(--brass)}

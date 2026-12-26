@@ -398,6 +398,9 @@ def render(page):
 <meta name="theme-color" content="#0c2f2c">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <link rel="manifest" href="{p}manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/style.css">
 {schema_html}
 </head>
@@ -1672,8 +1675,10 @@ nobody gave. The history pages say what is documented and flag what is folklore,
 are reported, and the practice quiz admits that multiple choice flatters you.</li>
 </ul>
 <h2>How it is made</h2>
-<p>Plain HTML, CSS and JavaScript, with no heavy frameworks and no external fonts, so pages
-load fast on modest phones and keep working once loaded. The conversion engine is a small
+<p>Plain HTML, CSS and JavaScript, with no heavy frameworks. Three Google Fonts families
+(Plus Jakarta Sans for headings, Inter for text, JetBrains Mono for Morse code) keep
+headings crisp and every dot and dash easy to count; if the fonts cannot load, the site
+falls back to clean system fonts and every tool keeps working. The conversion engine is a small
 shared module covered by automated tests — round-trip encoding, punctuation, messy pasted
 code, timing schedules — so a change that broke a letter would be caught before it reached
 you. The <a href="../methodology/">methodology page</a> describes the standard, timing
@@ -1730,7 +1735,10 @@ The download buttons create files locally on your device; the copy buttons use y
 clipboard locally. The practice quiz keeps its score in page memory only.</p>
 <h2>Cookies and tracking</h2>
 <p>The site itself sets no cookies and runs no analytics or advertising scripts at the time
-of writing. If that ever changes — for example, if advertising is added to cover hosting
+of writing. Its typefaces (Plus Jakarta Sans, Inter and JetBrains Mono) are loaded from
+Google Fonts, so your browser contacts Google's font servers when a page opens and Google
+receives the technical details any font request carries, such as your IP address and
+browser type. Nothing you type into a tool is sent with that request. If that ever changes — for example, if advertising is added to cover hosting
 costs — this policy and the <a href="../cookie-policy/">cookie policy</a> will be updated
 before or as the change happens, and any consent mechanism required by your region will be
 put in place. You will not be tracked first and informed later.</p>
@@ -1797,7 +1805,9 @@ company("cookie-policy", "Cookie Policy — Morse Code Translator",
         """
 <h2>The current position</h2>
 <p>As of the date in the changelog, this website does not set cookies, does not use local
-storage to track you, and loads no third-party analytics or advertising scripts. Your
+storage to track you, and loads no third-party analytics or advertising scripts. The one
+third-party load is Google Fonts, which serves the site's typefaces; it is not used by
+this site to track you. Your
 browser may still store ordinary cache files so pages load faster on a return visit; those
 are under your browser's control and contain copies of public pages, not a profile of you.</p>
 <h2>Why a policy exists anyway</h2>
@@ -1930,6 +1940,15 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — typography update</h2>
+<ul>
+<li>New type system across every page: Plus Jakarta Sans for headings, Inter for text and
+controls, and JetBrains Mono for all Morse code displays, the chart and reference tables,
+with larger, wider-spaced dots and dashes in the tool boxes so codes are easier to read
+and count. Translation, audio playback, the SOS lamp and every control work exactly as
+before; only the lettering changed. The privacy and cookie policies now name the Google
+Fonts load honestly.</li>
+</ul>
 <h2>26 December 2026 — SOS page content update</h2>
 <ul>
 <li>SOS page rewritten around the four pillars of semantic SEO, with the continuous
