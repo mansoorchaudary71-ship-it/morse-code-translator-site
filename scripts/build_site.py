@@ -2004,6 +2004,12 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — mobile header</h2>
+<ul>
+<li>On phones the site header now scrolls away with the page instead of staying pinned
+to the top of the screen, leaving the full screen for the tools. On desktop the header
+stays in place as before.</li>
+</ul>
 <h2>26 December 2026 — Keep going cards</h2>
 <ul>
 <li>“Keep going” cards on every page rebuilt in the photo-card style: a freely licensed
