@@ -8,6 +8,7 @@ BASE to it (no trailing slash), re-run this script, and canonicals, Open
 Graph URLs and the sitemap become absolute automatically. All internal
 links are relative either way.
 """
+import base64
 import html
 import json
 import os
@@ -325,11 +326,53 @@ document.getElementById("cookie-accept").addEventListener("click",function(){{ch
 document.getElementById("cookie-decline").addEventListener("click",function(){{choose("declined");}});}})();</script>"""
 
 
+CARD_META = {
+    "": ("Both directions, with sound", "Text \u21c4 Morse", ".... . .-.. .-.. ---", "HELLO \u00b7 EXAMPLE",
+         "A historic telegraph key used to send Morse code by hand", "Open tool"),
+    "morse-code-to-text": ("Dots and dashes into words", "Paste & read", "HELLO", ".... . .-.. .-.. ---",
+         "A wireless operator sending messages from a ship radio room", "Open tool"),
+    "text-to-morse-code": ("Your words into code", "Type & hear", "-- --- .-. ... .", "MORSE \u00b7 EXAMPLE",
+         "Writing a message by hand before turning it into Morse code", "Open tool"),
+    "morse-code-chart": ("Every letter, number and sign", "A\u2013Z \u00b7 0\u20139", ".- -... -.-.", "A B C \u00b7 EXAMPLE",
+         "A printed Morse code alphabet chart from a 1911 telegraph reference", "Open chart"),
+    "morse-code-decoder": ("Messy code, cleaned up", "Normalises input", "CQ", "-.-. --.- \u00b7 EXAMPLE",
+         "A vintage radio receiver with a tuning dial for receiving Morse signals", "Open tool"),
+    "morse-code-encoder": ("Character-by-character breakdown", "Breakdown table", ".--. .- .-. .. ...", "PARIS \u00b7 EXAMPLE",
+         "A Victorian telegraph key and relay from the 1860s", "Open tool"),
+    "morse-code-practice": ("Listening and reading drills", "Score & streak", "...-", "V \u00b7 EXAMPLE",
+         "A radio listener wearing headphones at an early regenerative receiver in 1922", "Practise"),
+    "your-name-in-morse-code": ("Letter cards for your name", "Copy \u00b7 download", ". -- -- .-", "EMMA \u00b7 EXAMPLE",
+         "An engraved bracelet, the kind of keepsake a name in Morse code is made for", "Try it"),
+    "sos-in-morse-code": ("Sound, light and real history", "Distress signal", "...---...", "SOS \u00b7 EXAMPLE",
+         "An Aldis signal lamp used to flash Morse code messages", "Open tool"),
+    "contact": ("WhatsApp and phone details", "Message us", "WhatsApp", "FASTEST REPLY",
+         "An old wall-mounted telephone in a house interior", "Contact"),
+}
+
+
 def related(slug, items):
     p = prefix(slug)
-    cards = "".join(
-        f'<a href="{p}{s}/"><b>{esc(t)}</b><span>{esc(d)}</span></a>' for s, t, d in items)
-    return f"""<aside class="wrap" aria-label="Related tools" style="max-width:820px;padding-bottom:44px">
+    cards = ""
+    for s, t, d in items:
+        sub, badge, example, ex_label, alt, cta = CARD_META.get(
+            s, ("Morse code tool", "Free tool", "\u00b7 \u2212", "EXAMPLE", t, "Open tool"))
+        img = "translator" if s == "" else s
+        # Card photos ride inline as WebP data URIs: the GitHub connector
+        # push is UTF-8 text only and corrupts binary uploads (verified
+        # 2026-12-26). Source WebP files live in assets/cards/; swap to
+        # plain file URLs when a binary-capable deploy route exists.
+        with open(os.path.join(ROOT, "assets", "cards", img + ".webp"), "rb") as fh:
+            img_src = "data:image/webp;base64," + base64.b64encode(fh.read()).decode()
+        href = f"{p}{s}/" if s else (p or "./")
+        cards += f"""<article class="keep-card">
+<div class="keep-photo"><img src="{img_src}" alt="{esc(alt)}" width="640" height="400" loading="lazy">
+<span class="keep-badge">{esc(badge)}</span>
+<span class="keep-example"><b>{esc(example)}</b><small>{esc(ex_label)}</small></span></div>
+<div class="keep-body"><h3>{esc(t)}</h3><p class="keep-sub">{esc(sub)}</p>
+<p class="keep-desc">{esc(d)}</p>
+<div class="keep-btns"><a class="keep-details" href="{href}">Details</a>
+<a class="keep-cta" href="{href}">{esc(cta)}</a></div></div></article>"""
+    return f"""<aside class="wrap keep-going" id="keep-going" aria-label="Related tools">
 <h2>Keep going</h2><div class="related">{cards}</div></aside>"""
 
 
@@ -1927,6 +1970,21 @@ GMDSS in 1999: <a href="https://en.wikipedia.org/wiki/SOS_signal" rel="noopener"
 en.wikipedia.org/wiki/SOS_signal</a>. The SOS page follows this account, including that the
 signal was specified as a sequence, not as initials.</li>
 </ul>
+<h2>Card photographs</h2>
+<p>The “Keep going” card photographs are freely licensed Wikimedia Commons images,
+converted to WebP and cropped for the cards. Credit is due to their creators:</p>
+<ul>
+<li>Translator — <a href="https://commons.wikimedia.org/wiki/File:Telegraph_key_found_in_Viet_Cong_tunnel.jpg" rel="noopener">telegraph key</a> by ArnoldReinhold, CC BY-SA 4.0.</li>
+<li>Morse Code to Text — <a href="https://commons.wikimedia.org/wiki/File:Wireless_Operator_Sending_Messages_from_SS_Olympic_Radio_Station.jpg" rel="noopener">wireless operator, SS Olympic</a>, public domain (1912).</li>
+<li>Text to Morse Code — <a href="https://commons.wikimedia.org/wiki/File:Writing_the_Moment_(Unsplash).jpg" rel="noopener">Writing the Moment</a> by rawpixel.com, CC0.</li>
+<li>Chart — <a href="https://commons.wikimedia.org/wiki/File:EB1911_Telegraph_-_Morse_alphabets_-_international_code.jpg" rel="noopener">Morse alphabets, Encyclopaedia Britannica 1911</a>, public domain.</li>
+<li>Decoder — <a href="https://commons.wikimedia.org/wiki/File:Old_vintage_radio_-_Offenburg.jpg" rel="noopener">old vintage radio</a> by th_norge, CC BY 4.0.</li>
+<li>Encoder — <a href="https://commons.wikimedia.org/wiki/File:Telegraph_Key_%26_Relay_-_Victorian_Telegraph_Service,_1860s.jpg" rel="noopener">telegraph key and relay, 1860s</a>, Museums Victoria, CC BY 4.0.</li>
+<li>Practice — <a href="https://commons.wikimedia.org/wiki/File:Man_listening_to_regenerative_receiver_1922.jpg" rel="noopener">listening to a regenerative receiver, 1922</a>, public domain.</li>
+<li>Your Name — <a href="https://commons.wikimedia.org/wiki/File:Bracelet_with_Grapevine_Pattern_MET_DP30625_17.190.148.jpg" rel="noopener">bracelet with grapevine pattern</a>, Metropolitan Museum of Art, CC0.</li>
+<li>SOS — <a href="https://commons.wikimedia.org/wiki/File:Aldis_Signal_Lamp_IBCC.jpg" rel="noopener">Aldis signal lamp</a> by Catlemur, CC BY-SA 4.0.</li>
+<li>Contact — <a href="https://commons.wikimedia.org/wiki/File:House_interior_with_an_old_wall-mounted_telephone,_%C3%8Ele_d%27Orl%C3%A9ans.jpg" rel="noopener">old wall-mounted telephone</a> by Wilfredo Rodríguez, CC0.</li>
+</ul>
 <h2>How sources are used</h2>
 <p>Character codes and timing come from the standard, not from other translator websites,
 which is why the three extended signs are labelled instead of silently included. Dates on
@@ -1946,6 +2004,14 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — Keep going cards</h2>
+<ul>
+<li>“Keep going” cards on every page rebuilt in the photo-card style: a freely licensed
+photograph matched to each tool, a badge pill, a real worked example (SOS as ...---...,
+HELLO, EMMA and so on — every example checked against the conversion engine), title,
+subtitle, description and Details / open-tool pill buttons. Photographs are WebP with
+alt text; creators and licences are credited on the Sources page.</li>
+</ul>
 <h2>26 December 2026 — typography update</h2>
 <ul>
 <li>New type system across every page: Plus Jakarta Sans for headings, Inter for text and
