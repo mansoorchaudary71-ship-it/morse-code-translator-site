@@ -338,10 +338,6 @@ footer.site h3{letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
 
 /* Solvid colour scheme (26 Dec 2026): navy ink, purple primary, teal accent,
    lavender-blue tints on white — solid colours only, no gradients. */
-/* Purple primary buttons site-wide (26 Dec 2026): Play, Contact CTA and
-   Keep Going CTA join the default .btn purple. White on #4f43c4 = 7.16:1. */
-nav.main a.cta,.btn.brass,.keep-cta{background:#4f43c4;border-color:#4f43c4;color:#fff}
-nav.main a.cta:hover,.btn.brass:hover,.keep-cta:hover{background:#4338a8;border-color:#4338a8;color:#fff}
 .faq details[open] summary::after{background:#00c2b2;color:#10203a}
 .signal-lamp.on{background:#2ee6d6}
 
