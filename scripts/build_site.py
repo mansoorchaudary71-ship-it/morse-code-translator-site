@@ -2032,6 +2032,12 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — Keep going cards in one row</h2>
+<ul>
+<li>On desktop the three “Keep going” cards now sit side by side in a single row on
+every page, scaled down slightly to fit, instead of two above and one below. On phones
+the cards stack one above another as before.</li>
+</ul>
 <h2>26 December 2026 — contact icons</h2>
 <ul>
 <li>WhatsApp and phone contact buttons in the footer and on the contact page now use

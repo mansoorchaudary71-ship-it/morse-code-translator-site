@@ -150,8 +150,8 @@ td.code{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;white-
 .faq details p{margin:0;padding:0 20px 18px;color:#2c3a34}
 @media (prefers-reduced-motion:reduce){.faq details,.faq summary::after{transition:none}}
 /* Keep going photo cards — photo, badge pill, big example, pill buttons. */
-.keep-going{padding-bottom:48px}
-.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:22px;margin:20px 0}
+.keep-going{padding-bottom:48px;max-width:1180px}
+.related{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:20px 0}
 .keep-card{background:var(--card);border:1px solid var(--line);border-radius:28px;overflow:hidden;
   box-shadow:0 10px 30px rgba(28,42,38,.08);display:flex;flex-direction:column;
   transition:transform .18s ease,border-color .18s ease}
@@ -168,20 +168,37 @@ td.code{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;white-
   text-shadow:0 2px 10px rgba(0,0,0,.55);word-break:break-word}
 .keep-example small{display:block;font-size:.72rem;font-weight:600;letter-spacing:.22em;
   text-transform:uppercase;margin-top:4px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
-.keep-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
-.keep-body h3{font-size:1.55rem;margin:0 0 4px;line-height:1.2}
-.keep-sub{color:var(--muted);font-size:1.05rem;margin:0 0 14px}
-.keep-desc{color:#2c3a34;margin:0 0 24px;flex:1}
+.keep-body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+.keep-body h3{font-size:1.35rem;margin:0 0 4px;line-height:1.2}
+.keep-sub{color:var(--muted);font-size:.98rem;margin:0 0 12px}
+.keep-desc{color:#2c3a34;font-size:.95rem;margin:0 0 20px;flex:1}
 .keep-btns{display:flex;gap:10px;justify-content:center;flex-wrap:nowrap}
 .keep-details,.keep-cta{display:inline-flex;align-items:center;justify-content:center;
-  border-radius:999px;padding:13px 22px;font-weight:600;font-size:.85rem;white-space:nowrap;
-  letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  border-radius:999px;padding:12px 18px;font-weight:600;font-size:.8rem;white-space:nowrap;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
   transition:background-color .18s ease,color .18s ease,transform .18s ease}
 .keep-details{border:1.5px solid #b9c4c9;color:var(--ink);background:#fff}
 .keep-details:hover{border-color:var(--teal);color:var(--teal2)}
 .keep-cta{background:#0f766e;border:1.5px solid #0f766e;color:#fff;
   box-shadow:0 10px 22px rgba(15,118,110,.28)}
 .keep-cta:hover{background:#0b5f59;border-color:#0b5f59;color:#fff}
+/* Desktop: all three cards in one row, scaled to fit. Mobile: stacked. */
+@media (max-width:1020px){
+  .related{gap:16px}
+  .keep-body{padding:20px 18px 22px}
+  .keep-body h3{font-size:1.2rem}
+  .keep-badge{font-size:.8rem;padding:6px 11px;left:10px;bottom:10px}
+  .keep-example{right:10px;bottom:10px;padding:6px 10px}
+  .keep-example b{font-size:1.15rem}
+  .keep-example small{font-size:.64rem}
+  .keep-details,.keep-cta{padding:11px 13px;font-size:.74rem;letter-spacing:.07em}
+}
+@media (max-width:760px){
+  .related{grid-template-columns:1fr;gap:22px}
+  .keep-body{padding:22px 24px 24px}
+  .keep-body h3{font-size:1.4rem}
+  .keep-details,.keep-cta{padding:12px 20px;font-size:.82rem;letter-spacing:.1em}
+}
 @media (max-width:480px){.keep-body{padding:22px 20px 24px}.keep-details,.keep-cta{padding:12px 18px}}
 @media (prefers-reduced-motion:reduce){.keep-card,.keep-details,.keep-cta{transition:none}
   .keep-card:hover{transform:none}}
