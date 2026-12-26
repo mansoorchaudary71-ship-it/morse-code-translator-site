@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#0c2f2c"/>
+<rect y="600" width="1200" height="30" fill="#b07a1e"/>
+<text x="80" y="240" font-family="Georgia,serif" font-size="92" font-weight="bold" fill="#fbf7ee">Morse Code Translator</text>
+<text x="80" y="330" font-family="Georgia,serif" font-size="44" fill="#e8c877">Text to Morse · Morse to text · Sound</text>
+<text x="80" y="470" font-family="monospace" font-size="72" letter-spacing="10" fill="#fbf7ee">.... . .-.. .-.. ---</text>
+</svg>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morse Code Encoder — Encode Text with a Character Breakdown</title>
+<meta name="description" content="Encode text into Morse code and see every character&#x27;s code and spoken dit-dah form in a breakdown table. Choose separators, listen, copy or download.">
+<link rel="canonical" href="../morse-code-encoder/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morse Code Encoder — Encode Text with a Character Breakdown">
+<meta property="og:description" content="Encode text into Morse code and see every character&#x27;s code and spoken dit-dah form in a breakdown table. Choose separators, listen, copy or download.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c2f2c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code Encoder — Encode Text with a Character Breakdown", "description": "Encode text into Morse code and see every character's code and spoken dit-dah form in a breakdown table. Choose separators, listen, copy or download.", "dateModified": "2026-12-26"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Morse Code Encoder", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a Morse code encoder do?", "acceptedAnswer": {"@type": "Answer", "text": "It converts ordinary text into a sequence of dots and dashes, matching each supported letter, number or punctuation mark with its International Morse Code pattern. Unlike a plain converter, this page also shows a character-by-character breakdown with the spoken dit-dah form, which suits teaching, engraving checks and learning."}}, {"@type": "Question", "name": "How do I convert a sentence into Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Type the complete sentence into the text box above and the Morse appears beside it as you type — there is no convert button. Letters are separated by spaces and words by a slash, or the separator you choose, so the encoded sentence stays readable and decodable."}}, {"@type": "Question", "name": "Can a Morse code encoder convert numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. International Morse Code includes a unique five-symbol pattern for every digit from 0 to 9: 1 is .----, 5 is ..... and 0 is -----. Enter numbers, dates or times and they encode in the same pass as letters."}}, {"@type": "Question", "name": "Can I encode punctuation marks?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — common punctuation including periods, commas, question marks, apostrophes, colons and slashes all have codes and encode here. Symbols with no assigned code, like emoji, # or %, are skipped and named in the status line so you can spell them out as words."}}, {"@type": "Question", "name": "Are uppercase and lowercase letters encoded differently?", "acceptedAnswer": {"@type": "Answer", "text": "No. International Morse Code uses the same pattern for uppercase and lowercase versions of each English letter: both A and a use .-. The code has one case, which is why decoders print capitals by convention."}}, {"@type": "Question", "name": "Is Morse code encoding still useful?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It is used in learning, communication practice and amateur radio, where operators transmit it as CW signals. Encoding is also how you prepare practice messages, check a name before engraving, and understand telegraph communication."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "Morse Code Encoder"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="header-in">
+<a class="logo" href="../" aria-label="Morse Code Translator home">
+<img class="logo-mark" src="../assets/logo.svg" alt="" width="42" height="42">
+<span class="logo-text">Morse Code <span>Translator</span><small>Dit · Dah · Done</small></span></a>
+<nav class="main" aria-label="Main">
+<span class="dropdown"><button type="button" class="drop-btn" aria-haspopup="true">Tools ▾</button>
+<span class="drop-menu"><a href="../morse-code-to-text/">Morse Code to Text</a><a href="../text-to-morse-code/">Text to Morse Code</a><a href="../morse-code-chart/">Morse Code Chart &amp; Alphabet</a><a href="../morse-code-decoder/">Morse Code Decoder</a><a href="../morse-code-encoder/">Morse Code Encoder</a><a href="../morse-code-practice/">Morse Code Practice</a><a href="../your-name-in-morse-code/">Your Name in Morse Code</a><a href="../sos-in-morse-code/">SOS in Morse Code</a></span></span>
+<a href="../morse-code-chart/">Chart</a>
+<a href="../morse-code-practice/">Practice</a>
+<a href="../methodology/">Methodology</a>
+<a class="cta" href="../contact/">Contact</a>
+</nav></div></header>
+<div class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <span aria-current="page">Morse Code Encoder</span></nav>
+<p class="eyebrow">Encoding you can inspect</p>
+<h1>Morse Code Encoder</h1>
+<p class="lede">A Morse code encoder converts ordinary text into a sequence of dots and dashes using International Morse Code. Enter your message below to generate the matching code for letters, numbers and supported punctuation — and inspect every character in the breakdown table underneath.</p>
+
+<section class="tool-card" data-mode="encoder" aria-label="Text to Morse tool">
+ <div class="tool-grid">
+  <div class="field"><label for="in-text">Your text</label>
+    <textarea id="in-text" placeholder="Type a message, a callsign, a date…" autocomplete="off">Morse code</textarea></div>
+  <div class="field"><label for="out-morse">Morse code</label>
+    <textarea id="out-morse" class="morse-out" readonly placeholder="Your Morse appears here"></textarea></div>
+ </div>
+ <div class="controls">
+  <div class="control"><label for="word-sep">Word separator</label>
+   <select id="word-sep">
+     <option value=" / " selected>Slash &nbsp;/&nbsp; (clearest to read)</option>
+     <option value="   ">Three spaces (classic written style)</option>
+     <option value=" | ">Vertical bar &nbsp;|</option>
+   </select></div>
+  <div class="control"><label for="wpm">Speed <output id="wpm-out"></output></label>
+    <input type="range" id="wpm" min="5" max="40" step="1" value="15"></div>
+  <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
+    <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+ </div>
+ 
+<div class="tool-actions">
+  <button type="button" class="btn brass" id="play-btn">Play sound</button>
+  <button type="button" class="btn ghost" id="stop-btn" disabled>Stop</button>
+  <button type="button" class="btn" id="copy-btn">Copy Morse</button>
+  <button type="button" class="btn ghost" id="download-btn">Download .txt</button>
+  <button type="button" class="btn ghost" id="clear-btn">Clear</button>
+ </div>
+ <div class="stats" id="stats" aria-label="Message statistics"></div>
+ <p class="status" id="tool-status" role="status" aria-live="polite"></p>
+ <h3 style="margin-top:22px">Character-by-character breakdown</h3>
+ <table><thead><tr><th>Character</th><th>Code</th><th>Spoken as</th></tr></thead>
+ <tbody id="breakdown-body"></tbody></table>
+ <p class="privacy-note"><b>Private by design:</b> encoding and sound happen in this tab; your text is never uploaded.</p>
+</section>
+</div></div>
+<main id="main"><div class="wrap">
+
+<h2>How to use the Morse code encoder</h2>
+<p>There is no encode button to hunt for: the code builds itself live as you type, and
+the breakdown table under the tool fills in row by row.</p>
+<ol>
+<li><b>Type your message</b> over the “Morse code” sample. Spell-check first: the
+encoder reproduces typos faithfully.</li>
+<li><b>Review the output and the breakdown.</b> Each character gets a row showing the
+letter, its dot-dash code, and how it sounds spoken — dit for a dot, dah for a dash, so
+C reads “dah dit dah dit”. A character with no code says so in its row instead of
+vanishing.</li>
+<li><b>Pick how word gaps are written</b> — slash, three spaces, or a vertical bar.
+Letters always take single spaces.</li>
+<li><b>Hear it, copy it, or save it.</b> Playback runs 5–40 WPM; the download keeps
+your words above the code, and the statistics estimate sending time.</li>
+</ol>
+<p>Anything Morse cannot say — emoji, #, % — is skipped and named beneath the tool,
+never faked. Write PERCENT instead.</p>
+
+<h2>Morse code encoder examples</h2>
+<table><caption>Examples — text in, Morse out</caption>
+<thead><tr><th>Text input</th><th>Morse code output</th></tr></thead>
+<tbody>
+<tr><td>HELLO</td><td class="code">.... . .-.. .-.. ---</td></tr>
+<tr><td>SOS</td><td class="code">... --- ...</td></tr>
+<tr><td>WORLD</td><td class="code">.-- --- .-. .-.. -..</td></tr>
+<tr><td>123</td><td class="code">.---- ..--- ...--</td></tr>
+<tr><td>GOOD MORNING</td><td class="code">--. --- --- -.. / -- --- .-. -. .. -. --.</td></tr>
+</tbody></table>
+<h3>Encode a full sentence</h3>
+<p>I LOVE MORSE CODE becomes
+<span class="mono">.. / .-.. --- ...- . / -- --- .-. ... . / -.-. --- -.. .</span>.
+HELLO is H <span class="mono">....</span>, E <span class="mono">.</span>, L
+<span class="mono">.-..</span> twice, O <span class="mono">---</span> — the breakdown
+table shows the same dissection for your own text.</p>
+<h3>Encode numbers and punctuation</h3>
+<p>MEET AT 5:30. becomes
+<span class="mono">-- . . - / .- - / ..... ---... ...-- ----- .-.-.-</span>. Five-symbol
+digits make times surprisingly long in code. SOS, written
+<span class="mono">... --- ...</span>, is actually sent unbroken —
+<span class="mono">...---...</span> — as the <a href="../sos-in-morse-code/">SOS
+page</a> demonstrates.</p>
+
+<h2>Dit and dah: why the spoken form matters</h2>
+<p>Operators never say “dot dash dot dot” for L; they say “di-dah-di-dit”. A dot
+inside a letter shortens to “di”, turning four facts into one small tune. The table
+spells dit and dah plainly for beginners, but read its rows aloud at speed and the
+shapes compress — that compression is the whole skill. Even 73, best regards, survives
+partly for its rhythm: dah-dah-di-di-dit, di-di-dit-dah-dah.</p>
+
+<h2>Common Morse code encoding mistakes</h2>
+<ul>
+<li><b>Swapping a dit for a dah.</b> One flipped signal, different character.</li>
+<li><b>Deleting the gaps.</b> Without spaces between groups, one ribbon of symbols can
+be carved into several different messages.</li>
+<li><b>Trusting triple spaces.</b> Many apps collapse them invisibly; a slash survives
+the journey.</li>
+<li><b>Feeding it symbols Morse never had.</b> Watch the status line, then reword.</li>
+<li><b>Expecting case or accents to survive.</b> A and a are both
+<span class="mono">.-</span>; accented letters fold to their base, bar É
+(<span class="mono">..-..</span>), which the standard keeps.</li>
+<li><b>Confusing print with transmission.</b> On paper, gaps are spaces; on air they
+are durations — 1 unit inside a letter, 3 between letters, 7 between words.</li>
+</ul>
+<p>Before a card or worksheet leaves your hands, paste the result into the
+<a href="../morse-code-decoder/">decoder</a> and confirm your words come back. Faithful
+code, wrong spelling is still wrong.</p>
+
+<h2>Related Morse code tools and topics</h2>
+<h3><a href="../">Morse code translator</a></h3>
+<p>Encoding and decoding side by side, for mixed work.</p>
+<h3><a href="../text-to-morse-code/">Text to Morse code</a></h3>
+<p>The plain converter; come here when you want the working shown.</p>
+<h3><a href="../morse-code-chart/">Morse code alphabet chart</a></h3>
+<p>All 26 letters, ten digits and the signs, each card playable.</p>
+<h3><a href="../morse-code-practice/">Morse code practice</a></h3>
+<p>Train recognition by ear — WPM measured against PARIS.</p>
+<h3>From telegraph wires to ham radio</h3>
+<p>Samuel Morse and Alfred Vail built the system for the electric telegraph; today it
+lives on as CW in amateur radio, prosigns, Q-codes, beacons and all. Start with
+<a href="../your-name-in-morse-code/">your name in Morse code</a>.</p>
+<p>Enter your text above and convert your message into Morse code.</p>
+
+<h2>Prosigns: letters sent as one</h2>
+<p>Some of the most useful Morse is not letters at all but prosigns — procedural signals
+sent as a single unbroken group. AR, <span class="mono">.-.-.</span>, marks the end of a
+message; it happens to share its pattern with the plus sign. SK, <span class="mono">...-.-</span>,
+means end of contact, the final sign-off. BT, <span class="mono">-...-</span>, separates
+sections of a message and doubles as the equals sign. KN invites a specific station to
+reply. SOS is the most famous prosign of all, which is why it runs together instead of
+pausing between S, O and S.</p>
+<p>Encoding prosigns with this tool needs one manual step: type the letters, then remove
+the space between them in the output, because the encoder quite correctly spaces ordinary
+letters. The breakdown table still helps — it shows each letter's code so you can fuse them
+accurately. Written down, prosigns are often shown with a bar over the letters, like
+<span class="mono">AR</span> with a line above, to warn the reader that no gap belongs
+inside. If you are preparing a message for a real operator, a correctly sent SK at the end
+says you know the customs, not just the alphabet.</p>
+
+<section class="faq"><h2>Frequently asked questions</h2><details><summary>What does a Morse code encoder do?</summary><p>It converts ordinary text into a sequence of dots and dashes, matching each supported letter, number or punctuation mark with its International Morse Code pattern. Unlike a plain converter, this page also shows a character-by-character breakdown with the spoken dit-dah form, which suits teaching, engraving checks and learning.</p></details><details><summary>How do I convert a sentence into Morse code?</summary><p>Type the complete sentence into the text box above and the Morse appears beside it as you type — there is no convert button. Letters are separated by spaces and words by a slash, or the separator you choose, so the encoded sentence stays readable and decodable.</p></details><details><summary>Can a Morse code encoder convert numbers?</summary><p>Yes. International Morse Code includes a unique five-symbol pattern for every digit from 0 to 9: 1 is .----, 5 is ..... and 0 is -----. Enter numbers, dates or times and they encode in the same pass as letters.</p></details><details><summary>Can I encode punctuation marks?</summary><p>Yes — common punctuation including periods, commas, question marks, apostrophes, colons and slashes all have codes and encode here. Symbols with no assigned code, like emoji, # or %, are skipped and named in the status line so you can spell them out as words.</p></details><details><summary>Are uppercase and lowercase letters encoded differently?</summary><p>No. International Morse Code uses the same pattern for uppercase and lowercase versions of each English letter: both A and a use .-. The code has one case, which is why decoders print capitals by convention.</p></details><details><summary>Is Morse code encoding still useful?</summary><p>Yes. It is used in learning, communication practice and amateur radio, where operators transmit it as CW signals. Encoding is also how you prepare practice messages, check a name before engraving, and understand telegraph communication.</p></details></section>
+</div></main>
+<aside class="wrap" aria-label="Related tools" style="max-width:820px;padding-bottom:44px">
+<h2>Keep going</h2><div class="related"><a href="../text-to-morse-code/"><b>Text to Morse Code</b><span>The clean converter without the breakdown table.</span></a><a href="../morse-code-practice/"><b>Morse Code Practice</b><span>Drill the letters the table keeps surprising you with.</span></a><a href="../your-name-in-morse-code/"><b>Your Name in Morse Code</b><span>Your name as letter cards, ready to copy or download.</span></a></div></aside>
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Morse Code Translator</h3>
+<p style="color:#cfdccf;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
+built to the international standard and running entirely on your device.</p>
+<p class="dotdash" aria-hidden="true">· − · −</p>
+<div class="contact-btns" style="margin:12px 0 0">
+<a class="wa" href="https://wa.me/923055728945" rel="noopener">WhatsApp</a>
+<a class="tel" href="tel:+923055728945">+92 305 5728945</a></div></div>
+<div><h3>Tools</h3><a href="../morse-code-to-text/">Morse Code to Text</a><a href="../text-to-morse-code/">Text to Morse Code</a><a href="../morse-code-chart/">Morse Code Chart &amp; Alphabet</a><a href="../morse-code-decoder/">Morse Code Decoder</a><a href="../morse-code-encoder/">Morse Code Encoder</a><a href="../morse-code-practice/">Morse Code Practice</a><a href="../your-name-in-morse-code/">Your Name in Morse Code</a><a href="../sos-in-morse-code/">SOS in Morse Code</a></div>
+<div><h3>Site</h3><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../methodology/">Methodology</a><a href="../sources/">Sources</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a><a href="../cookie-policy/">Cookie Policy</a><a href="../disclaimer/">Disclaimer</a><a href="../changelog/">Changelog</a></div>
+<div><h3>Start here</h3>
+<a href="../">Morse Code Translator</a>
+<a href="../sos-in-morse-code/">SOS in Morse Code</a>
+<a href="../your-name-in-morse-code/">Your Name in Morse Code</a>
+<a href="../sources/">Sources &amp; standard</a></div>
+</div>
+<div class="footer-note">
+<span>© 2026 Muhammad Mansoor Haidar</span>
+<span>Character set: ITU-R Recommendation M.1677-1</span>
+<span>No account · No upload · Works offline once loaded</span>
+</div></div></footer>
+<script src="../assets/morse.js"></script>
+<script src="../assets/tool.js"></script>
+</body>
+</html>

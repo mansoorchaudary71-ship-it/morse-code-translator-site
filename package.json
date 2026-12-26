@@ -1,0 +1,10 @@
+{
+  "name": "morse-code-translator-site",
+  "private": true,
+  "description": "Free in-browser Morse code translator with sound",
+  "scripts": {
+    "test": "node --test tests/morse.test.js",
+    "build": "python3 scripts/build_site.py",
+    "check": "python3 scripts/check_site.py"
+  }
+}

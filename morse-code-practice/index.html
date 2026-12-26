@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morse Code Practice — Listening &amp; Reading Quiz with Score</title>
+<meta name="description" content="Practise Morse code with a real quiz: hear a letter, number or word and pick what it was, or read the code and choose. Score and streak tracked in the page.">
+<link rel="canonical" href="../morse-code-practice/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morse Code Practice — Listening &amp; Reading Quiz with Score">
+<meta property="og:description" content="Practise Morse code with a real quiz: hear a letter, number or word and pick what it was, or read the code and choose. Score and streak tracked in the page.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c2f2c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code Practice — Listening & Reading Quiz with Score", "description": "Practise Morse code with a real quiz: hear a letter, number or word and pick what it was, or read the code and choose. Score and streak tracked in the page.", "dateModified": "2026-12-26"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Morse Code Practice", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does it take to learn Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on how often you practise and the level you want. Basic letters come quickly; recognising the full alphabet, numbers and words by sound takes continued practice. With ten focused minutes most days, many learners know all letters by ear within a few weeks."}}, {"@type": "Question", "name": "What is the best way to practise Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Listen to individual letters, identify their sounds, then move to words and sentences. Test yourself with the quiz, review misses until they feel familiar, and focus on the complete sound rather than counting dots and dashes."}}, {"@type": "Question", "name": "Should I learn by sound or by memorising dots and dashes?", "acceptedAnswer": {"@type": "Answer", "text": "Learn written patterns as a reference, but make listening the main method. Sound recognition stays natural as speed rises, while memorised symbols alone make real audio hard to follow."}}, {"@type": "Question", "name": "What does WPM mean in Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "WPM is words per minute, the measure of sending and receiving speed. The PARIS standard is the usual reference word. Around 15 WPM suits most beginners; accuracy before speed."}}, {"@type": "Question", "name": "What is the difference between a dit and a dah?", "acceptedAnswer": {"@type": "Answer", "text": "A dit is the short signal, written as a dot. A dah is the long signal, written as a dash, lasting three times as long in standard timing. Their order and the gaps between them form each character."}}, {"@type": "Question", "name": "Can I practise Morse code without a radio?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. An online practice tool, recordings or a simple signal generator are enough to start; no telegraph key or radio equipment is needed. Begin with listening and letter recognition, then explore sending when comfortable."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "Morse Code Practice"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="header-in">
+<a class="logo" href="../" aria-label="Morse Code Translator home">
+<img class="logo-mark" src="../assets/logo.svg" alt="" width="42" height="42">
+<span class="logo-text">Morse Code <span>Translator</span><small>Dit · Dah · Done</small></span></a>
+<nav class="main" aria-label="Main">
+<span class="dropdown"><button type="button" class="drop-btn" aria-haspopup="true">Tools ▾</button>
+<span class="drop-menu"><a href="../morse-code-to-text/">Morse Code to Text</a><a href="../text-to-morse-code/">Text to Morse Code</a><a href="../morse-code-chart/">Morse Code Chart &amp; Alphabet</a><a href="../morse-code-decoder/">Morse Code Decoder</a><a href="../morse-code-encoder/">Morse Code Encoder</a><a href="../morse-code-practice/">Morse Code Practice</a><a href="../your-name-in-morse-code/">Your Name in Morse Code</a><a href="../sos-in-morse-code/">SOS in Morse Code</a></span></span>
+<a href="../morse-code-chart/">Chart</a>
+<a href="../morse-code-practice/">Practice</a>
+<a href="../methodology/">Methodology</a>
+<a class="cta" href="../contact/">Contact</a>
+</nav></div></header>
+<div class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <span aria-current="page">Morse Code Practice</span></nav>
+<p class="eyebrow">Learn by ear, honestly scored</p>
+<h1>Morse Code Practice</h1>
+<p class="lede">Morse code practice helps you recognise letters, numbers and words by their patterns of short and long signals. Practise a little every day, hear each letter as one complete sound, and raise the speed gradually — the quiz below scores you honestly as you go.</p>
+
+<section class="tool-card" data-mode="practice" aria-label="Morse code practice quiz">
+ <div class="controls" style="border:0;padding-top:0;margin-top:0">
+  <div class="control"><label for="quiz-kind">Practice type</label>
+   <select id="quiz-kind">
+     <option value="listen" selected>Listening — hear it, pick it</option>
+     <option value="read">Reading — see the code, pick it</option>
+   </select></div>
+  <div class="control"><label for="quiz-level">Set</label>
+   <select id="quiz-level">
+     <option value="letters" selected>Letters A–Z</option>
+     <option value="digits">Numbers 0–9</option>
+     <option value="words">Short words &amp; radio shorthand</option>
+   </select></div>
+  <div class="control"><label for="wpm">Speed <output id="wpm-out"></output></label>
+    <input type="range" id="wpm" min="5" max="40" step="1" value="15"></div>
+  <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
+    <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+ </div>
+ <p id="quiz-prompt" style="font-size:1.1rem;font-weight:600;color:var(--teal2)">Listen, then choose what you heard.</p>
+ <div class="quiz-options" id="quiz-options"></div>
+ <div class="tool-actions">
+  <button type="button" class="btn brass" id="quiz-play">Play again</button>
+  <button type="button" class="btn" id="quiz-next">Next question</button>
+  <button type="button" class="btn ghost" id="quiz-reveal">Reveal answer</button>
+ </div>
+ <p class="status" id="tool-status" role="status" aria-live="polite"></p>
+ <p><b id="quiz-score">Score 0 / 0 · streak 0</b></p>
+</section>
+</div></div>
+<main id="main"><div class="wrap">
+
+<h2>How to use the practice tool</h2>
+<ol class="steps">
+<li><b>Choose a practice type.</b> Listening plays a character and asks what you heard;
+reading shows the code and asks the same question of your eyes.</li>
+<li><b>Pick a set.</b> Letters A–Z, numbers 0–9, or short words and radio shorthand
+such as CQ, SOS, NAME and SIGNAL.</li>
+<li><b>Listen for the whole rhythm.</b> A short sound is a dit, a long one a dah.
+Hear the complete pattern before choosing from the four candidates.</li>
+<li><b>Check the answer.</b> The correct choice is highlighted either way and the code
+is spelled out in the status line, so every miss teaches something. Play again replays
+the same item; Reveal gives the answer without scoring when you are truly stuck.</li>
+<li><b>Watch score and streak.</b> Both live only in this tab. A growing streak means
+recognition is becoming automatic, which is the actual goal.</li>
+<li><b>Raise speed gradually.</b> The slider runs 5–40 WPM and starts at 15. Move up
+only when most signals are landing accurately. Headphones help if the room is noisy.</li>
+</ol>
+
+<h2>A simple practice routine for beginners</h2>
+<p>Learning Morse takes repetition, not marathon sessions. The goal is to connect each
+sound directly with its letter, not to memorise a printed chart. Written patterns are a
+reference; listening builds real recognition.</p>
+<h3>Stage 1: a few basic letters</h3>
+<table><thead><tr><th>Letter</th><th>Code</th><th>Sound</th></tr></thead><tbody>
+<tr><td>E</td><td>.</td><td>one dit</td></tr>
+<tr><td>T</td><td>-</td><td>one dah</td></tr>
+<tr><td>I</td><td>..</td><td>two dits</td></tr>
+<tr><td>M</td><td>--</td><td>two dahs</td></tr>
+<tr><td>A</td><td>.-</td><td>dit, dah</td></tr>
+<tr><td>N</td><td>-.</td><td>dah, dit</td></tr>
+<tr><td>S</td><td>...</td><td>three dits</td></tr>
+<tr><td>O</td><td>---</td><td>three dahs</td></tr>
+</tbody></table>
+<p>Practise until these land in random order. Misses will cluster on mirror pairs such
+as A and N, or U and D later on; that is normal.</p>
+<h3>Stage 2: short words</h3>
+<table><thead><tr><th>Word</th><th>Code</th></tr></thead><tbody>
+<tr><td>HI</td><td>.... ..</td></tr>
+<tr><td>YES</td><td>-.-- . ...</td></tr>
+<tr><td>NO</td><td>-. ---</td></tr>
+<tr><td>SOS</td><td>... --- ...</td></tr>
+<tr><td>CAT</td><td>-.-. .- -</td></tr>
+<tr><td>DOG</td><td>-.. --- --.</td></tr>
+</tbody></table>
+<p>A word recognised as a flowing shape, letter gaps and all, is the beginning of
+actually copying traffic rather than decoding letter by letter.</p>
+<h3>Stage 3: numbers and punctuation</h3>
+<p>Digits use five signals each, in one sweep: 1 is .----, 2 is ..---, 3 is ...--,
+5 is ....., 0 is -----. Add common punctuation such as the full stop .-.-.- and
+question mark ..--.., then short combinations like 123 (.---- ..--- ...--).</p>
+<h3>Stage 4: speed, in small steps</h3>
+<p>A manageable session is about twenty minutes: review familiar letters, recognise
+random letters, listen to short words, add numbers, then revisit mistakes. Five or ten
+minutes daily beats an hour once a month. Accuracy first, then speed — and if you catch
+yourself counting, raise the speed slightly. A brisker character is harder to dissect
+and easier to recognise whole; teachers pair fast characters with generous gaps in the
+Farnsworth approach, which the speed slider and your thinking pause approximate here.</p>
+
+<h2>Common mistakes beginners make</h2>
+<ul>
+<li><b>Counting dots and dashes.</b> Thinking "one dot, one dash" for every letter is
+too slow to survive real speeds. Learn each letter as one sound shape: E a tap, T a
+hum, C a little gallop.</li>
+<li><b>Rushing the speed.</b> Fast playback before the basics land only frustrates.
+Accuracy first, then small increases.</li>
+<li><b>Learning everything at once.</b> All 26 letters plus numbers in one sitting
+breeds confusion. Small groups, practised, then more.</li>
+<li><b>Practising only by reading.</b> The chart helps, but ears need their own reps;
+include listening in every session.</li>
+<li><b>Ignoring gaps.</b> Timing carries meaning: the gap inside a letter is shorter
+than between letters, and words get longer still.</li>
+<li><b>Skipping regular practice.</b> Short, frequent sessions reinforce patterns and
+show you exactly what still needs attention.</li>
+</ul>
+
+<h2>Honest limits of a four-choice quiz</h2>
+<p>Multiple choice flatters you a little: elimination and luck inflate scores, and real
+copying offers no candidates. Treat a high score as readiness for the next step —
+writing characters down as they play — not as the finished skill. The quiz also uses a
+clean synthetic tone; real signals arrive through noise and fading, with a human fist
+bending the timing. That marks where the drill ends and the hobby begins.</p>
+
+<h2>Related topics</h2>
+<p>Keep the <a href="../morse-code-chart/">alphabet chart</a> nearby for characters that
+keep ambushing you, check examples with the <a href="../">translator</a>, prepare
+messages with the <a href="../morse-code-encoder/">encoder</a>, test written code with
+the <a href="../morse-code-decoder/">decoder</a>, and hear
+<a href="../sos-in-morse-code/">SOS</a> sent as one continuous signal. Beyond the drill,
+amateur radio operators use Morse as CW (continuous wave), with Q-codes, prosigns and
+beacon identification; the system grew out of Samuel Morse and Alfred Vail's electric
+telegraph work and remains a living skill.</p>
+
+<h2>The Koch method, for when the quiz feels easy</h2>
+<p>Serious learners eventually meet the Koch method, named after the German psychologist
+Ludwig Koch. Its rules are strict: characters are always sent at full target speed, around
+20 words per minute, and you begin with just two characters, copying random strings until
+you score ninety percent, then add one more character and repeat. No slowing down, no
+counting, no familiar words to guess from. It feels brutal for a week and then produces
+exactly the reflex this quiz is warming up — recognition without thought.</p>
+<p>This page's drill is the gentler on-ramp: four choices, your own speed, words when you
+want them. Use it to learn what the characters sound like and to find your confusions.
+When letters at 20 WPM score consistently high and the streaks run long, graduate to
+writing down random groups with no options, Koch-style, even if the first sessions humble
+you. The two approaches agree on the essential point: Morse is learned by ear, at speed,
+in small daily doses, and every shortcut that involves counting dots is a debt you repay
+later with interest.</p>
+
+<section class="faq"><h2>Practice questions</h2><details><summary>How long does it take to learn Morse code?</summary><p>It depends on how often you practise and the level you want. Basic letters come quickly; recognising the full alphabet, numbers and words by sound takes continued practice. With ten focused minutes most days, many learners know all letters by ear within a few weeks.</p></details><details><summary>What is the best way to practise Morse code?</summary><p>Listen to individual letters, identify their sounds, then move to words and sentences. Test yourself with the quiz, review misses until they feel familiar, and focus on the complete sound rather than counting dots and dashes.</p></details><details><summary>Should I learn by sound or by memorising dots and dashes?</summary><p>Learn written patterns as a reference, but make listening the main method. Sound recognition stays natural as speed rises, while memorised symbols alone make real audio hard to follow.</p></details><details><summary>What does WPM mean in Morse code?</summary><p>WPM is words per minute, the measure of sending and receiving speed. The PARIS standard is the usual reference word. Around 15 WPM suits most beginners; accuracy before speed.</p></details><details><summary>What is the difference between a dit and a dah?</summary><p>A dit is the short signal, written as a dot. A dah is the long signal, written as a dash, lasting three times as long in standard timing. Their order and the gaps between them form each character.</p></details><details><summary>Can I practise Morse code without a radio?</summary><p>Yes. An online practice tool, recordings or a simple signal generator are enough to start; no telegraph key or radio equipment is needed. Begin with listening and letter recognition, then explore sending when comfortable.</p></details></section>
+</div></main>
+<aside class="wrap" aria-label="Related tools" style="max-width:820px;padding-bottom:44px">
+<h2>Keep going</h2><div class="related"><a href="../morse-code-chart/"><b>Morse Code Chart &amp; Alphabet</b><span>Reference for the characters that keep ambushing you.</span></a><a href="../sos-in-morse-code/"><b>SOS in Morse Code</b><span>Hear the most famous rhythm in radio, sent properly.</span></a><a href="../morse-code-encoder/"><b>Morse Code Encoder</b><span>See dits and dahs spelled out character by character.</span></a></div></aside>
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Morse Code Translator</h3>
+<p style="color:#cfdccf;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
+built to the international standard and running entirely on your device.</p>
+<p class="dotdash" aria-hidden="true">· − · −</p>
+<div class="contact-btns" style="margin:12px 0 0">
+<a class="wa" href="https://wa.me/923055728945" rel="noopener">WhatsApp</a>
+<a class="tel" href="tel:+923055728945">+92 305 5728945</a></div></div>
+<div><h3>Tools</h3><a href="../morse-code-to-text/">Morse Code to Text</a><a href="../text-to-morse-code/">Text to Morse Code</a><a href="../morse-code-chart/">Morse Code Chart &amp; Alphabet</a><a href="../morse-code-decoder/">Morse Code Decoder</a><a href="../morse-code-encoder/">Morse Code Encoder</a><a href="../morse-code-practice/">Morse Code Practice</a><a href="../your-name-in-morse-code/">Your Name in Morse Code</a><a href="../sos-in-morse-code/">SOS in Morse Code</a></div>
+<div><h3>Site</h3><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../methodology/">Methodology</a><a href="../sources/">Sources</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a><a href="../cookie-policy/">Cookie Policy</a><a href="../disclaimer/">Disclaimer</a><a href="../changelog/">Changelog</a></div>
+<div><h3>Start here</h3>
+<a href="../">Morse Code Translator</a>
+<a href="../sos-in-morse-code/">SOS in Morse Code</a>
+<a href="../your-name-in-morse-code/">Your Name in Morse Code</a>
+<a href="../sources/">Sources &amp; standard</a></div>
+</div>
+<div class="footer-note">
+<span>© 2026 Muhammad Mansoor Haidar</span>
+<span>Character set: ITU-R Recommendation M.1677-1</span>
+<span>No account · No upload · Works offline once loaded</span>
+</div></div></footer>
+<script src="../assets/morse.js"></script>
+<script src="../assets/tool.js"></script>
+</body>
+</html>

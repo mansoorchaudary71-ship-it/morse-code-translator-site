@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name in Morse Code — See It, Hear It, Copy It</title>
+<meta name="description" content="Type your name and see it in Morse code letter by letter, hear it played aloud, then copy or download it for a bracelet, card, tattoo or signature.">
+<link rel="canonical" href="../your-name-in-morse-code/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Your Name in Morse Code — See It, Hear It, Copy It">
+<meta property="og:description" content="Type your name and see it in Morse code letter by letter, hear it played aloud, then copy or download it for a bracelet, card, tattoo or signature.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0c2f2c">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Your Name in Morse Code — See It, Hear It, Copy It", "description": "Type your name and see it in Morse code letter by letter, hear it played aloud, then copy or download it for a bracelet, card, tattoo or signature.", "dateModified": "2026-12-26"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Your Name in Morse Code", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I write my name in Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Type it into the tool above and it converts as you type: each English letter is replaced with its International Morse Code pattern, dots for short signals and dashes for long ones, with spaces between letters. The letter cards let you check the spelling at a glance."}}, {"@type": "Question", "name": "Can I convert my full name into Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — first name, surname or the complete name. Each word is encoded separately, with a slash commonly shown between words in written code, as in JOHN SMITH. Check spelling and spacing before copying the result for a gift or design."}}, {"@type": "Question", "name": "Can I hear my name in Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press play and the tool sounds your name as short and long signals, with speed and pitch controls. Listening is how the rhythm becomes familiar; headphones make individual signals easier to pick out."}}, {"@type": "Question", "name": "How do I use Morse code for a tattoo?", "acceptedAnswer": {"@type": "Answer", "text": "Convert the name, then verify every letter and separator: read the cards against the spelling and paste the copied code into the decoder to confirm your name returns. Keep the original text beside the code when you brief the artist, and review the final stencil before it is applied."}}, {"@type": "Question", "name": "Is every name possible to write in Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Most names in the standard English alphabet encode directly. Accented letters mostly fold to their base letter and É has its own code; characters from other writing systems need transliteration into English spelling first. Anything unsupported is named, never guessed."}}, {"@type": "Question", "name": "Can I use Morse code for a bracelet or necklace?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — dots and dashes translate naturally into beads, small metal pieces or engraved marks. Make sure the maker follows the correct letter order and keeps letter gaps wider than the gaps inside letters, so the name stays readable."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "Your Name in Morse Code"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="header-in">
+<a class="logo" href="../" aria-label="Morse Code Translator home">
+<img class="logo-mark" src="../assets/logo.svg" alt="" width="42" height="42">
+<span class="logo-text">Morse Code <span>Translator</span><small>Dit · Dah · Done</small></span></a>
+<nav class="main" aria-label="Main">
+<span class="dropdown"><button type="button" class="drop-btn" aria-haspopup="true">Tools ▾</button>
+<span class="drop-menu"><a href="../morse-code-to-text/">Morse Code to Text</a><a href="../text-to-morse-code/">Text to Morse Code</a><a href="../morse-code-chart/">Morse Code Chart &amp; Alphabet</a><a href="../morse-code-decoder/">Morse Code Decoder</a><a href="../morse-code-encoder/">Morse Code Encoder</a><a href="../morse-code-practice/">Morse Code Practice</a><a href="../your-name-in-morse-code/">Your Name in Morse Code</a><a href="../sos-in-morse-code/">SOS in Morse Code</a></span></span>
+<a href="../morse-code-chart/">Chart</a>
+<a href="../morse-code-practice/">Practice</a>
+<a href="../methodology/">Methodology</a>
+<a class="cta" href="../contact/">Contact</a>
+</nav></div></header>
+<div class="hero"><div class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <span aria-current="page">Your Name in Morse Code</span></nav>
+<p class="eyebrow">The classic first message</p>
+<h1>Your Name in Morse Code</h1>
+<p class="lede">Want to see your name in Morse code? Type it below and each letter becomes its International Morse Code pattern of dots and dashes — shown large, spelled out on a card per letter, and ready to hear, copy or download for a gift, bracelet, necklace or tattoo.</p>
+
+<section class="tool-card" data-mode="name" aria-label="Your name in Morse code tool">
+ <div class="field"><label for="name-input">Your name</label>
+  <input type="text" id="name-input" value="Mansoor" maxlength="60" autocomplete="off"
+   placeholder="Type your name…"></div>
+ <p class="big-morse" id="name-morse" aria-live="polite">· · ·</p>
+ <div class="name-cards" id="name-cards"></div>
+ 
+<div class="controls">
+  <div class="control"><label for="wpm">Speed <output id="wpm-out"></output></label>
+    <input type="range" id="wpm" min="5" max="40" step="1" value="15"></div>
+  <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
+    <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+</div>
+ 
+<div class="tool-actions">
+  <button type="button" class="btn brass" id="play-btn">Hear my name</button>
+  <button type="button" class="btn ghost" id="stop-btn" disabled>Stop</button>
+  <button type="button" class="btn" id="copy-btn">Copy Morse</button>
+  <button type="button" class="btn ghost" id="download-btn">Download .txt</button>
+ </div>
+ <p class="status" id="tool-status" role="status" aria-live="polite"></p>
+ <p class="privacy-note"><b>Private by design:</b> your name is converted in this tab and never sent anywhere.</p>
+</section>
+</div></div>
+<main id="main"><div class="wrap">
+
+<h2>How to find your name in Morse code</h2>
+<ol>
+<li><b>Type your name</b> over the sample already in the box — a first name, nickname,
+full name, or someone special's. It updates as you type — no convert button.</li>
+<li><b>Check the letter cards.</b> Under the large code, every letter gets its own card
+with its pattern and how to say it — dit for a dot, dah for a dash. Read them against
+your spelling.</li>
+<li><b>Listen to it.</b> Press play and hear your name as a signal; slow the speed down
+while you learn its rhythm, or raise the pitch to the tone radio operators favour.</li>
+<li><b>Copy or download.</b> Copy puts the code on your clipboard. Download saves a small
+text file with your name and its code together — the format engravers and print shops
+find easiest, and the file that settles what you approved.</li>
+<li><b>Double-check before anything permanent.</b> For jewellery, a tattoo or an engraved
+gift, verify every letter and gap before the design is made, not after.</li>
+</ol>
+<p>Some names are naturally musical; others sprawl, especially with a Q, J or Z — rare
+letters the code gave long patterns. Accented letters mostly fold to their plain form,
+É keeps its own code, and anything unsupported is named, never silently replaced.</p>
+
+<h2>Common names in Morse code</h2>
+<p>Each letter keeps its own pattern, spaces between letters, repeats included.</p>
+<table>
+<tr><th>Name</th><th>Morse code</th><th>Name</th><th>Morse code</th></tr>
+<tr><td>ALEX</td><td class="mono">.- .-.. . -..-</td><td>MAYA</td><td class="mono">-- .- -.-- .-</td></tr>
+<tr><td>EMMA</td><td class="mono">. -- -- .-</td><td>NOAH</td><td class="mono">-. --- .- ....</td></tr>
+<tr><td>OLIVER</td><td class="mono">--- .-.. .. ...- . .-.</td><td>SARA</td><td class="mono">... .- .-. .-</td></tr>
+<tr><td>LUCY</td><td class="mono">.-.. ..- -.-. -.--</td><td>JOHN</td><td class="mono">.--- --- .... -.</td></tr>
+<tr><td>AMIR</td><td class="mono">.- -- .. .-.</td><td>LILY</td><td class="mono">.-.. .. .-.. -.--</td></tr>
+</table>
+<p>EMMA, letter by letter: E <span class="mono">.</span>, M <span class="mono">--</span>,
+M again <span class="mono">--</span>, A <span class="mono">.-</span> — together
+<span class="mono">. -- -- .-</span>. Encode each letter, keep the spaces, repeats included.</p>
+<p>Full names work the same way, with a slash marking the space between words:
+JOHN SMITH is <span class="mono">.--- --- .... -. / ... -- .. - ....</span>. The slash is
+a written separator, not a signal belonging to the letters. On a curved bracelet a
+slightly wider gap often looks better than a slash and still reads correctly; in print,
+the slash is clearest.</p>
+
+<h2>Creative ways to use your name in Morse code</h2>
+<ul>
+<li><b>Jewellery.</b> A bracelet, necklace, ring or pendant where beads, bars or engraved
+marks carry the dots and dashes — simple to look at, personal to anyone who decodes it.</li>
+<li><b>A personalised gift.</b> A keychain, bookmark, card or keepsake with a loved one's
+name, for a birthday, anniversary or friendship.</li>
+<li><b>A tattoo.</b> Small, meaningful, and private in plain sight. Take extra care here:
+check every letter, confirm the spacing, and review the artist's final stencil before
+anything is applied.</li>
+<li><b>A signature, handle or secret message</b> — sign cards in code, build a username
+from the rhythm, or let a friend decode it with the
+<a href="../morse-code-chart/">chart</a>.</li>
+<li><b>A practice anchor.</b> Your name is the code you will recognise fastest; warm up
+with it before <a href="../morse-code-practice/">listening drills</a>.</li>
+</ul>
+
+<h2>Checking it before it goes on metal or skin</h2>
+<p>Names in Morse get committed to objects that are expensive to redo, so check like an
+engraver. Read the cards left to right against the spelling. Copy the large line and
+paste it into the <a href="../morse-code-decoder/">decoder</a> — your name should come
+back exactly. Agree the shapes with whoever makes the piece: round dots, clean dashes,
+and letter gaps visibly wider than the gaps inside letters. Most “wrong Morse” jewellery
+is actually right code spaced so evenly that nobody can tell where letters end. Other
+traps: similar-looking patterns confused, spaces removed, the wrong spelling converted,
+a repeated letter dropped, or a design that quietly reverses a signal. For anything
+permanent, do not rely on memory or a screenshot alone.</p>
+
+<h2>Related Morse code topics</h2>
+<p>The <a href="../morse-code-chart/">alphabet chart</a> lists every letter, number and
+punctuation mark. The <a href="../">translator</a> converts in both directions, the
+<a href="../morse-code-encoder/">encoder</a> handles longer messages, and the
+<a href="../morse-code-decoder/">decoder</a> reads code back into text. When you are
+ready to recognise patterns by ear, <a href="../morse-code-practice/">practice</a> builds
+the skill, and <a href="../sos-in-morse-code/">SOS</a> — <span class="mono">...---...</span> —
+is the rhythm the whole world knows. Behind all of it sits the telegraph work of Samuel
+Morse and Alfred Vail, and a code still keyed daily by amateur radio operators as CW,
+continuous wave, complete with Q-codes, prosigns and beacon signals.</p>
+<p>Enter a name above and turn a few dots and dashes into something personal.</p>
+
+<h2>Names across alphabets</h2>
+<p>This tool encodes names written in the Latin alphabet, folding most accented letters to
+their plain form. Names that begin life in other scripts — Urdu, Arabic, Cyrillic, Greek,
+Chinese — need transliteration first: write the name as it is spelled in English documents,
+then encode that spelling. That is not a compromise invented here; it is how international
+Morse has always handled names across borders, and how callsigns and telegrams carried them.
+If two spellings of your name circulate, encode the one on your passport or the one your
+family uses, and keep the downloaded file so the choice stays consistent across gifts and
+engravings.</p>
+<p>Initials deserve a mention too. A monogram in Morse — two or three letters with a slash
+or a wide gap between — makes a compact mark for bookplates, tool handles and luggage tags,
+and it decodes only for people who know the code, which is rather the point. Pair initials
+with a year and the digits' five-symbol regularity frames the letters like a border. Whatever
+form you choose, the checking ritual stays the same: cards against spelling, decoder round
+trip, then commit. A name is small enough to check three times and personal enough to be worth checking three times, especially when the finished piece is a gift somebody will keep for years.</p>
+
+<section class="faq"><h2>Name questions</h2><details><summary>How do I write my name in Morse code?</summary><p>Type it into the tool above and it converts as you type: each English letter is replaced with its International Morse Code pattern, dots for short signals and dashes for long ones, with spaces between letters. The letter cards let you check the spelling at a glance.</p></details><details><summary>Can I convert my full name into Morse code?</summary><p>Yes — first name, surname or the complete name. Each word is encoded separately, with a slash commonly shown between words in written code, as in JOHN SMITH. Check spelling and spacing before copying the result for a gift or design.</p></details><details><summary>Can I hear my name in Morse code?</summary><p>Yes. Press play and the tool sounds your name as short and long signals, with speed and pitch controls. Listening is how the rhythm becomes familiar; headphones make individual signals easier to pick out.</p></details><details><summary>How do I use Morse code for a tattoo?</summary><p>Convert the name, then verify every letter and separator: read the cards against the spelling and paste the copied code into the decoder to confirm your name returns. Keep the original text beside the code when you brief the artist, and review the final stencil before it is applied.</p></details><details><summary>Is every name possible to write in Morse code?</summary><p>Most names in the standard English alphabet encode directly. Accented letters mostly fold to their base letter and É has its own code; characters from other writing systems need transliteration into English spelling first. Anything unsupported is named, never guessed.</p></details><details><summary>Can I use Morse code for a bracelet or necklace?</summary><p>Yes — dots and dashes translate naturally into beads, small metal pieces or engraved marks. Make sure the maker follows the correct letter order and keeps letter gaps wider than the gaps inside letters, so the name stays readable.</p></details></section>
+</div></main>
+<aside class="wrap" aria-label="Related tools" style="max-width:820px;padding-bottom:44px">
+<h2>Keep going</h2><div class="related"><a href="../text-to-morse-code/"><b>Text to Morse Code</b><span>Convert longer messages, dates and phrases.</span></a><a href="../morse-code-chart/"><b>Morse Code Chart &amp; Alphabet</b><span>Look up each letter of your name in the full chart.</span></a><a href="../morse-code-practice/"><b>Morse Code Practice</b><span>Learn to recognise your name by ear, then everything else.</span></a></div></aside>
+<footer class="site"><div class="wrap">
+<div class="footer-grid">
+<div><h3>Morse Code Translator</h3>
+<p style="color:#cfdccf;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
+built to the international standard and running entirely on your device.</p>
+<p class="dotdash" aria-hidden="true">· − · −</p>
+<div class="contact-btns" style="margin:12px 0 0">
+<a class="wa" href="https://wa.me/923055728945" rel="noopener">WhatsApp</a>
+<a class="tel" href="tel:+923055728945">+92 305 5728945</a></div></div>
+<div><h3>Tools</h3><a href="../morse-code-to-text/">Morse Code to Text</a><a href="../text-to-morse-code/">Text to Morse Code</a><a href="../morse-code-chart/">Morse Code Chart &amp; Alphabet</a><a href="../morse-code-decoder/">Morse Code Decoder</a><a href="../morse-code-encoder/">Morse Code Encoder</a><a href="../morse-code-practice/">Morse Code Practice</a><a href="../your-name-in-morse-code/">Your Name in Morse Code</a><a href="../sos-in-morse-code/">SOS in Morse Code</a></div>
+<div><h3>Site</h3><a href="../about/">About</a><a href="../contact/">Contact</a><a href="../methodology/">Methodology</a><a href="../sources/">Sources</a><a href="../privacy/">Privacy Policy</a><a href="../terms/">Terms of Use</a><a href="../cookie-policy/">Cookie Policy</a><a href="../disclaimer/">Disclaimer</a><a href="../changelog/">Changelog</a></div>
+<div><h3>Start here</h3>
+<a href="../">Morse Code Translator</a>
+<a href="../sos-in-morse-code/">SOS in Morse Code</a>
+<a href="../your-name-in-morse-code/">Your Name in Morse Code</a>
+<a href="../sources/">Sources &amp; standard</a></div>
+</div>
+<div class="footer-note">
+<span>© 2026 Muhammad Mansoor Haidar</span>
+<span>Character set: ITU-R Recommendation M.1677-1</span>
+<span>No account · No upload · Works offline once loaded</span>
+</div></div></footer>
+<script src="../assets/morse.js"></script>
+<script src="../assets/tool.js"></script>
+</body>
+</html>

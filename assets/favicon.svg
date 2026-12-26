@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Morse Code Translator logo">
+<rect width="64" height="64" rx="14" fill="#0c2f2c"/>
+<circle cx="14" cy="24" r="5" fill="#e8c877"/><circle cx="28" cy="24" r="5" fill="#e8c877"/>
+<rect x="38" y="19" width="16" height="10" rx="5" fill="#fbf7ee"/>
+<rect x="10" y="40" width="20" height="10" rx="5" fill="#fbf7ee"/>
+<circle cx="42" cy="45" r="5" fill="#e8c877"/><circle cx="54" cy="45" r="5" fill="#e8c877"/>
+</svg>

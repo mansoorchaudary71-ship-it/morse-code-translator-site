@@ -1,0 +1,17 @@
+{
+  "name": "Morse Code Translator",
+  "short_name": "Morse Translator",
+  "description": "Text to Morse and Morse to text, with sound, in your browser.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fbf7ee",
+  "theme_color": "#0c2f2c",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
