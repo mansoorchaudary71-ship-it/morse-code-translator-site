@@ -303,8 +303,8 @@ def footer(slug):
 built to the international standard and running entirely on your device.</p>
 <p class="dotdash" aria-hidden="true">· − · −</p>
 <div class="contact-btns" style="margin:12px 0 0">
-<a class="wa" href="{WHATSAPP}" rel="noopener">WhatsApp</a>
-<a class="tel" href="tel:{PHONE_TEL}">{PHONE_DISPLAY}</a></div></div>
+<a class="wa" href="{WHATSAPP}" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>WhatsApp</a>
+<a class="tel" href="tel:{PHONE_TEL}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>{PHONE_DISPLAY}</a></div></div>
 <div><h3>Tools</h3>{tools}</div>
 <div><h3>Site</h3>{company}</div>
 <div><h3>Start here</h3>
@@ -317,7 +317,17 @@ built to the international standard and running entirely on your device.</p>
 <span>© 2026 Muhammad Mansoor Haidar</span>
 <span>Character set: ITU-R Recommendation M.1677-1</span>
 <span>No account · No upload · Works offline once loaded</span>
-</div></div></footer>"""
+</div></div></footer>
+<div class="cookie-bar" id="cookie-bar" role="region" aria-label="Cookie notice" hidden>
+<p>This site sets no cookies and runs no analytics. Typefaces load from Google Fonts.
+See the <a href="{p}cookie-policy/">cookie policy</a>.</p>
+<div class="cookie-btns"><button type="button" class="btn small" id="cookie-accept">Accept</button>
+<button type="button" class="btn small ghost" id="cookie-decline">Decline</button></div></div>
+<script>(function(){{var k="morse-cookie-consent";try{{if(localStorage.getItem(k))return;}}catch(e){{}}
+var bar=document.getElementById("cookie-bar");bar.hidden=false;
+function choose(v){{try{{localStorage.setItem(k,v);}}catch(e){{}}bar.hidden=true;}}
+document.getElementById("cookie-accept").addEventListener("click",function(){{choose("accepted");}});
+document.getElementById("cookie-decline").addEventListener("click",function(){{choose("declined");}});}})();</script>"""
 
 
 def related(slug, items):
@@ -1696,8 +1706,8 @@ company("contact", "Contact — Morse Code Translator",
         "Corrections, suggestions, or a page misbehaving on your phone — WhatsApp is fastest, and the phone number is the same.",
         f"""
 <div class="contact-btns">
-<a class="wa" href="{WHATSAPP}" rel="noopener">Message on WhatsApp</a>
-<a class="tel" href="tel:{PHONE_TEL}">Call {PHONE_DISPLAY}</a>
+<a class="wa" href="{WHATSAPP}" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>Message on WhatsApp</a>
+<a class="tel" href="tel:{PHONE_TEL}"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg>Call {PHONE_DISPLAY}</a>
 </div>
 <h2>What to send</h2>
 <p>The most useful messages are specific. If a code looks wrong, say which character and
@@ -1805,7 +1815,9 @@ company("cookie-policy", "Cookie Policy — Morse Code Translator",
         """
 <h2>The current position</h2>
 <p>As of the date in the changelog, this website does not set cookies, does not use local
-storage to track you, and loads no third-party analytics or advertising scripts. The one
+storage to track you — the only thing stored is your Accept/Decline choice on the cookie
+notice, kept in your browser so the notice does not nag you on every page — and loads no
+third-party analytics or advertising scripts. The one
 third-party load is Google Fonts, which serves the site's typefaces; it is not used by
 this site to track you. Your
 browser may still store ordinary cache files so pages load faster on a return visit; those
@@ -1947,7 +1959,10 @@ controls, and JetBrains Mono for all Morse code displays, the chart and referenc
 with larger, wider-spaced dots and dashes in the tool boxes so codes are easier to read
 and count. Translation, audio playback, the SOS lamp and every control work exactly as
 before; only the lettering changed. The privacy and cookie policies now name the Google
-Fonts load honestly.</li>
+Fonts load honestly. WhatsApp and phone buttons now carry icons in the footer and on
+the contact page (no email button yet — no support address exists to publish, and none
+was invented), and a cookie notice matches the other sites: it states plainly that no
+cookies or analytics run, and stores only your Accept/Decline choice.</li>
 </ul>
 <h2>26 December 2026 — SOS page content update</h2>
 <ul>
