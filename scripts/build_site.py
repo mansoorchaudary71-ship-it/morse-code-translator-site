@@ -118,8 +118,6 @@ def tool_markup(mode):
  </div>
  <div class="stats" id="stats" aria-label="Message statistics"></div>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>
- <p class="privacy-note"><b>Private by design:</b> conversion and sound happen in this tab.
- Nothing you type is uploaded, stored or shared.</p>
 </section>"""
     if mode in ("to-text", "decoder"):
         extra = ""
@@ -145,7 +143,6 @@ def tool_markup(mode):
   <button type="button" class="btn ghost" id="clear-btn">Clear</button>
  </div>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>
- <p class="privacy-note"><b>Private by design:</b> decoding happens in this tab; pasted code never leaves your device.</p>
 </section>"""
     if mode in ("text-to-morse", "encoder"):
         breakdown = ""
@@ -181,7 +178,6 @@ def tool_markup(mode):
  </div>
  <div class="stats" id="stats" aria-label="Message statistics"></div>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>{breakdown}
- <p class="privacy-note"><b>Private by design:</b> encoding and sound happen in this tab; your text is never uploaded.</p>
 </section>"""
     if mode == "chart":
         def cells(rows, extended=False):
@@ -252,7 +248,6 @@ def tool_markup(mode):
   <button type="button" class="btn ghost" id="download-btn">Download .txt</button>
  </div>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>
- <p class="privacy-note"><b>Private by design:</b> your name is converted in this tab and never sent anywhere.</p>
 </section>"""
     if mode == "sos":
         return f"""
@@ -281,7 +276,7 @@ def header(slug):
 <header class="site"><div class="header-in">
 <a class="logo" href="{p or './'}" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="{p}assets/logo.svg" alt="" width="42" height="42">
-<span class="logo-text">Morse Code <span>Translator</span><small>Dit · Dah · Done</small></span></a>
+<span class="logo-text">Morse Code <span>Translator</span></span></a>
 <nav class="main" aria-label="Main">
 <span class="dropdown"><button type="button" class="drop-btn" aria-haspopup="true">Tools ▾</button>
 <span class="drop-menu">{tools}</span></span>
@@ -418,7 +413,6 @@ def render(page):
 {header(slug)}
 <div class="hero"><div class="wrap">
 {crumb_html}
-<p class="eyebrow">{esc(page.get("eyebrow", "Free · Instant · No sign-up"))}</p>
 <h1>{esc(page["h1"])}</h1>
 <p class="lede">{esc(page["lede"])}</p>
 {tool}
@@ -437,7 +431,7 @@ def render(page):
 PAGES = []
 
 PAGES.append(dict(
-    slug="", mode="translator", eyebrow="Dit · Dah · Done — free, no sign-up",
+    slug="", mode="translator",
     title="Morse Code Translator — Text to Morse & Morse to Text with Sound",
     desc="Translate text to Morse code and Morse code back to text, then hear it played aloud. Free, instant, private — everything runs in your browser.",
     h1="Morse Code Translator",
@@ -584,7 +578,7 @@ International Morse Code.</p>
 
 
 PAGES.append(dict(
-    slug="morse-code-to-text", mode="to-text", eyebrow="Dots and dashes in, English out",
+    slug="morse-code-to-text", mode="to-text",
     title="Morse Code to Text — Convert Dots and Dashes into Readable Text",
     desc="Paste Morse code and read it as plain text instantly. Handles slashes, extra spaces and common dot/dash variants, and flags any group it cannot decode.",
     h1="Morse Code to Text",
@@ -708,7 +702,7 @@ into readable text.</p>
 
 
 PAGES.append(dict(
-    slug="text-to-morse-code", mode="text-to-morse", eyebrow="Your words, ready to send",
+    slug="text-to-morse-code", mode="text-to-morse",
     title="Text to Morse Code — Convert Letters into Dots and Dashes",
     desc="Convert any text into Morse code instantly, choose how word gaps are written, hear it played aloud, then copy or download the result.",
     h1="Text to Morse Code",
@@ -846,7 +840,7 @@ _CHART_TABLES = f"""
 """
 
 PAGES.append(dict(
-    slug="morse-code-chart", mode="chart", eyebrow="The whole alphabet on one page",
+    slug="morse-code-chart", mode="chart",
     title="Morse Code Chart — Alphabet, Numbers & Punctuation with Sound",
     desc="Complete Morse code chart: A–Z alphabet, numbers 0–9 and punctuation, each card playable so you can hear the code, plus printable reference tables.",
     h1="Morse Code Chart & Alphabet",
@@ -944,7 +938,7 @@ decode messages.</p>
 ))
 
 PAGES.append(dict(
-    slug="morse-code-decoder", mode="decoder", eyebrow="For code that arrives messy",
+    slug="morse-code-decoder", mode="decoder",
     title="Morse Code Decoder — Convert Dots and Dashes into Text",
     desc="Decode Morse code pasted from anywhere: bullets, long dashes, underscores and odd spacing are normalised first, the cleaned version is shown, and unknown groups are reported, not guessed.",
     h1="Morse Code Decoder",
@@ -1070,7 +1064,7 @@ and lean on prosigns, Q-code shorthand and identification beacons.</p>
 
 
 PAGES.append(dict(
-    slug="morse-code-encoder", mode="encoder", eyebrow="Encoding you can inspect",
+    slug="morse-code-encoder", mode="encoder",
     title="Morse Code Encoder — Encode Text with a Character Breakdown",
     desc="Encode text into Morse code and see every character's code and spoken dit-dah form in a breakdown table. Choose separators, listen, copy or download.",
     h1="Morse Code Encoder",
@@ -1180,7 +1174,7 @@ lives on as CW in amateur radio, prosigns, Q-codes, beacons and all. Start with
 
 
 PAGES.append(dict(
-    slug="morse-code-practice", mode="practice", eyebrow="Learn by ear, honestly scored",
+    slug="morse-code-practice", mode="practice",
     title="Morse Code Practice — Listening & Reading Quiz with Score",
     desc="Practise Morse code with a real quiz: hear a letter, number or word and pick what it was, or read the code and choose. Score and streak tracked in the page.",
     h1="Morse Code Practice",
@@ -1298,7 +1292,7 @@ telegraph work and remains a living skill.</p>
 ))
 
 PAGES.append(dict(
-    slug="your-name-in-morse-code", mode="name", eyebrow="The classic first message",
+    slug="your-name-in-morse-code", mode="name",
     title="Your Name in Morse Code — See It, Hear It, Copy It",
     desc="Type your name and see it in Morse code letter by letter, hear it played aloud, then copy or download it for a bracelet, card, tattoo or signature.",
     h1="Your Name in Morse Code",
@@ -1402,7 +1396,7 @@ continuous wave, complete with Q-codes, prosigns and beacon signals.</p>
 ))
 
 PAGES.append(dict(
-    slug="sos-in-morse-code", mode="sos", eyebrow="Three short, three long, three short",
+    slug="sos-in-morse-code", mode="sos",
     title="SOS in Morse Code: Meaning, Pattern, and How to Send It",
     desc="SOS in Morse code is ...---... — three dots, three dashes and three dots sent as one continuous distress signal. Hear it, flash it, and learn its real history.",
     h1="SOS in Morse Code",
@@ -1652,7 +1646,7 @@ for _page in PAGES:
 
 
 def company(slug, title, desc, h1, lede, body, faqs=None):
-    PAGES.append(dict(slug=slug, mode=None, eyebrow="Morse Code Translator",
+    PAGES.append(dict(slug=slug, mode=None,
                       title=title, desc=desc, h1=h1, lede=lede, body=body,
                       faqs=faqs or [],
                       related=[("", "Morse Code Translator", "Back to the translator."),
@@ -2078,7 +2072,7 @@ def main():
             f.write(render(page))
 
     # 404 page (no mode, not in sitemap)
-    not_found = dict(slug="404", mode=None, eyebrow="Signal lost",
+    not_found = dict(slug="404", mode=None,
                      title="Page Not Found — Morse Code Translator",
                      desc="That page does not exist. Head back to the Morse code translator.",
                      h1="404 — Page not found",

@@ -52,7 +52,6 @@ nav.main a.cta:hover{background:#96650f}
 /* hero + tool */
 .hero{background:var(--paper2);border-bottom:1px solid var(--line);
   padding:52px 0 56px}
-.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:.75rem;font-weight:700;color:var(--brass)}
 .lede{font-size:1.16rem;color:#33443c;max-width:38em;margin:.2em 0 1.5em}
 .crumbs{font-size:.88rem;color:var(--muted);margin-bottom:10px}
 .crumbs a{color:var(--muted)}
