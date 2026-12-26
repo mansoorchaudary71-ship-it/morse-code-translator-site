@@ -2050,6 +2050,11 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — purple buttons</h2>
+<p>Every primary button across the site is now purple: Play, Copy, the Contact
+button in the header, the Keep Going card buttons and the cookie Accept button.
+Secondary buttons stay white with a purple outline so the main action is always
+the purple one.</p>
 <h2>26 December 2026 — premium refinement</h2>
 <p>A finer polish pass across every page: smoother type rendering, layered
 shadows, clearer button hierarchy, pill-shaped section numbers and stat chips,

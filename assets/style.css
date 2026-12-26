@@ -338,8 +338,10 @@ footer.site h3{letter-spacing:.12em;text-transform:uppercase;font-size:.85rem}
 
 /* Solvid colour scheme (26 Dec 2026): navy ink, purple primary, teal accent,
    lavender-blue tints on white — solid colours only, no gradients. */
-nav.main a.cta,.btn.brass,.keep-cta{background:#00c2b2;border-color:#00c2b2;color:#10203a}
-nav.main a.cta:hover,.btn.brass:hover,.keep-cta:hover{background:#00a99b;border-color:#00a99b;color:#10203a}
+/* Purple primary buttons site-wide (26 Dec 2026): Play, Contact CTA and
+   Keep Going CTA join the default .btn purple. White on #4f43c4 = 7.16:1. */
+nav.main a.cta,.btn.brass,.keep-cta{background:#4f43c4;border-color:#4f43c4;color:#fff}
+nav.main a.cta:hover,.btn.brass:hover,.keep-cta:hover{background:#4338a8;border-color:#4338a8;color:#fff}
 .faq details[open] summary::after{background:#00c2b2;color:#10203a}
 .signal-lamp.on{background:#2ee6d6}
 
@@ -353,7 +355,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 header.site{box-shadow:0 1px 0 rgba(46,230,214,.25),0 14px 34px rgba(23,30,61,.28)}
 .header-in{padding-top:12px;padding-bottom:12px}
 nav.main a,nav.main .drop-btn{transition:background-color .16s ease,color .16s ease}
-nav.main a.cta{box-shadow:0 8px 20px rgba(0,194,178,.35)}
+nav.main a.cta{box-shadow:0 8px 20px rgba(79,67,196,.35)}
 .hero{padding:84px 0 92px}
 .crumbs{margin-bottom:22px}
 .tool-card{position:relative;overflow:hidden;padding:40px;
@@ -370,7 +372,7 @@ textarea:focus,input:focus,select:focus{background:#fff;border-color:#4f43c4;
 .btn{min-height:48px;padding:12px 26px;font-size:.98rem;letter-spacing:.01em;
   box-shadow:0 10px 24px rgba(79,67,196,.22)}
 .btn:hover{box-shadow:0 14px 30px rgba(79,67,196,.28)}
-.btn.brass{box-shadow:0 10px 24px rgba(0,194,178,.32)}
+.btn.brass{box-shadow:0 10px 24px rgba(79,67,196,.32)}
 .btn.ghost{box-shadow:none;background:#fff}
 .btn.ghost:hover{background:#eef2fb}
 .btn.small{min-height:40px;box-shadow:none}
