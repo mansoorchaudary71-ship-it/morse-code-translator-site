@@ -2046,11 +2046,7 @@ stays in place as before.</li>
 photograph matched to each tool, a badge pill, a real worked example (SOS as ...---...,
 HELLO, EMMA and so on — every example checked against the conversion engine), title,
 subtitle, description and Details / open-tool pill buttons. Photographs are WebP with
-alt text; creators and licences are credited on the Sources page. Card proportions
-were then matched to the reference screenshot: badge pill overlapping the photo
-bottom-left, big white example value bottom-right with its letterspaced label under
-it (no dark chip), larger title and centred pill buttons, the solid button in the
-same deep green as the footer.</li>
+alt text; creators and licences are credited on the Sources page.</li>
 </ul>
 <h2>26 December 2026 — typography update</h2>
 <ul>
