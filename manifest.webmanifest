@@ -4,8 +4,8 @@
   "description": "Text to Morse and Morse to text, with sound, in your browser.",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#fbf7ee",
-  "theme_color": "#0c2f2c",
+  "background_color": "#eef2fb",
+  "theme_color": "#171e3d",
   "icons": [
     {
       "src": "assets/favicon.svg",

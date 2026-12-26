@@ -328,7 +328,7 @@ def footer(slug):
     return f"""<footer class="site"><div class="wrap">
 <div class="footer-grid">
 <div><div class="footer-brand"><img class="footer-logo" src="{p}assets/logo.svg" alt="" width="44" height="44"><h3>Morse Code Translator</h3></div>
-<p style="color:#cfdccf;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
+<p style="color:#c6cfe8;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
 built to the international standard and running entirely on your device.</p>
 <p class="dotdash" aria-hidden="true">· − · −</p>
 {contact_icons(' style="margin:12px 0 0"')}</div>
@@ -485,7 +485,7 @@ def render(page):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">{og_url}{og_img}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0c2f2c">
+<meta name="theme-color" content="#171e3d">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}assets/logo.svg">
 <link rel="manifest" href="{p}manifest.webmanifest">
@@ -2053,10 +2053,14 @@ company("changelog", "Changelog — Morse Code Translator",
 <h2>26 December 2026 — design overhaul</h2>
 <p>The whole site received a premium agency-style visual overhaul: larger display
 headings, numbered sections, a facts strip under each tool, roomier cards and
-tables, and pill buttons. Content, tools, sound, logo and colours are unchanged.</p>
+tables, and pill buttons. Content, tools, sound and logo are unchanged.</p>
+<h2>26 December 2026 — new colour scheme</h2>
+<p>The site now uses a navy, purple and teal colour scheme with pale
+lavender-blue tints, applied across every page, the logo, favicon and social
+image. Colours are solid throughout.</p>
 <h2>26 December 2026 — new logo</h2>
 <ul>
-<li>The site has a new logo: the Orbit Signal mark — a brass dit at the centre of a
+<li>The site has a new logo: the Orbit Signal mark — a teal dit at the centre of a
 broken orbit ring with a dah satellite — now in the header and footer, as the browser
 favicon, in the web app manifest and on the social sharing image.</li>
 </ul>
@@ -2248,7 +2252,7 @@ def main():
         "name": "Morse Code Translator", "short_name": "Morse Translator",
         "description": "Text to Morse and Morse to text, with sound, in your browser.",
         "start_url": ".", "display": "standalone",
-        "background_color": "#fbf7ee", "theme_color": "#0c2f2c",
+        "background_color": "#eef2fb", "theme_color": "#171e3d",
         "icons": [{"src": "assets/favicon.svg", "sizes": "any",
                    "type": "image/svg+xml", "purpose": "any"},
                   {"src": "assets/logo.svg", "sizes": "any",
