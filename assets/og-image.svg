@@ -1,7 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#0c2f2c"/>
 <rect y="600" width="1200" height="30" fill="#b07a1e"/>
-<text x="80" y="240" font-family="Georgia,serif" font-size="92" font-weight="bold" fill="#fbf7ee">Morse Code Translator</text>
-<text x="80" y="330" font-family="Georgia,serif" font-size="44" fill="#e8c877">Text to Morse · Morse to text · Sound</text>
-<text x="80" y="470" font-family="monospace" font-size="72" letter-spacing="10" fill="#fbf7ee">.... . .-.. .-.. ---</text>
+<g transform="translate(80 64) scale(1.3333)">
+<circle cx="60" cy="60" r="56" fill="#fbf7ee"/>
+<path d="M88.5 31.5 A40 40 0 1 0 98 72" fill="none" stroke="#0c2f2c" stroke-width="9" stroke-linecap="round"/>
+<rect x="82" y="18" width="26" height="11" rx="5.5" fill="#b07d10" transform="rotate(38 95 23.5)"/>
+<circle cx="60" cy="60" r="11" fill="#b07d10"/>
+<circle cx="60" cy="60" r="4.5" fill="#fbf7ee"/>
+</g>
+<text x="80" y="340" font-family="'Plus Jakarta Sans',sans-serif" font-size="88" font-weight="700" letter-spacing="-2" fill="#fbf7ee">Morse Code Translator</text>
+<text x="80" y="415" font-family="'Inter',sans-serif" font-size="42" fill="#e8c877">Text to Morse · Morse to text · Sound</text>
+<text x="80" y="525" font-family="'JetBrains Mono',monospace" font-size="68" font-weight="600" letter-spacing="10" fill="#fbf7ee">.... . .-.. .-.. ---</text>
 </svg>

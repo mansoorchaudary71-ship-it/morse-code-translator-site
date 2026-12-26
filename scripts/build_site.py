@@ -327,7 +327,7 @@ def footer(slug):
     company = "".join(f'<a href="{p}{s}/">{esc(t)}</a>' for s, t in COMPANY)
     return f"""<footer class="site"><div class="wrap">
 <div class="footer-grid">
-<div><h3>Morse Code Translator</h3>
+<div><div class="footer-brand"><img class="footer-logo" src="{p}assets/logo.svg" alt="" width="44" height="44"><h3>Morse Code Translator</h3></div>
 <p style="color:#cfdccf;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
 built to the international standard and running entirely on your device.</p>
 <p class="dotdash" aria-hidden="true">· − · −</p>
@@ -2032,6 +2032,12 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — new logo</h2>
+<ul>
+<li>The site has a new logo: the Orbit Signal mark — a brass dit at the centre of a
+broken orbit ring with a dah satellite — now in the header and footer, as the browser
+favicon, in the web app manifest and on the social sharing image.</li>
+</ul>
 <h2>26 December 2026 — Keep going cards in one row</h2>
 <ul>
 <li>On desktop the three “Keep going” cards now sit side by side in a single row on
@@ -2222,6 +2228,8 @@ def main():
         "start_url": ".", "display": "standalone",
         "background_color": "#fbf7ee", "theme_color": "#0c2f2c",
         "icons": [{"src": "assets/favicon.svg", "sizes": "any",
+                   "type": "image/svg+xml", "purpose": "any"},
+                  {"src": "assets/logo.svg", "sizes": "any",
                    "type": "image/svg+xml", "purpose": "any"}],
     }
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
