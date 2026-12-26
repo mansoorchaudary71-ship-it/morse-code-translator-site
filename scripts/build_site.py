@@ -502,6 +502,12 @@ def render(page):
 <h1>{esc(page["h1"])}</h1>
 <p class="lede">{esc(page["lede"])}</p>
 {tool}
+<div class="hero-stats" aria-label="Site facts">
+<div><b>9</b><span>free Morse tools</span></div>
+<div><b>A–Z · 0–9</b><span>full character chart</span></div>
+<div><b>5–40</b><span>WPM sound playback</span></div>
+<div><b>···−−−···</b><span>SOS, explained properly</span></div>
+</div>
 </div></div>
 <main id="main"><div class="wrap">
 {page["body"]}
@@ -2044,6 +2050,10 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — design overhaul</h2>
+<p>The whole site received a premium agency-style visual overhaul: larger display
+headings, numbered sections, a facts strip under each tool, roomier cards and
+tables, and pill buttons. Content, tools, sound, logo and colours are unchanged.</p>
 <h2>26 December 2026 — new logo</h2>
 <ul>
 <li>The site has a new logo: the Orbit Signal mark — a brass dit at the centre of a
