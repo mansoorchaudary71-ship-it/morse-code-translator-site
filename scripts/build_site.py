@@ -2050,6 +2050,11 @@ company("changelog", "Changelog — Morse Code Translator",
         "Changelog",
         "What was built, when, and what changed since — including the honest bits about what is still pending.",
         """
+<h2>26 December 2026 — premium refinement</h2>
+<p>A finer polish pass across every page: smoother type rendering, layered
+shadows, clearer button hierarchy, pill-shaped section numbers and stat chips,
+roomier spacing, and a more compact mobile header and button layout. Colours,
+content, tools and logo are unchanged.</p>
 <h2>26 December 2026 — design overhaul</h2>
 <p>The whole site received a premium agency-style visual overhaul: larger display
 headings, numbered sections, a facts strip under each tool, roomier cards and
