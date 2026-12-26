@@ -134,9 +134,21 @@ td.code{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;white-
 .chart-cell .ch{font-family:var(--font-head);letter-spacing:-.02em;font-size:1.55rem;font-weight:700;color:var(--teal2);min-width:1.2em}
 .chart-cell .code{font-family:var(--font-mono);font-weight:600;letter-spacing:.14em;color:var(--brass);font-size:1.05rem}
 .chart-cell .ext{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
-.faq details{border:1px solid var(--line);border-radius:12px;background:var(--card);
-  padding:4px 18px;margin:10px 0}
-.faq summary{font-family:var(--font-ui);font-weight:600;color:var(--teal2);cursor:pointer;padding:10px 0}
+.faq details{border:1px solid var(--line);border-radius:14px;background:var(--card);
+  margin:10px 0;overflow:hidden;transition:border-color .18s ease}
+.faq details:hover{border-color:var(--line2)}
+.faq details[open]{border-color:var(--brass)}
+.faq summary{font-family:var(--font-ui);font-weight:600;color:var(--teal2);cursor:pointer;
+  padding:16px 52px 16px 20px;position:relative;list-style:none;line-height:1.45}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  width:28px;height:28px;border-radius:50%;background:var(--paper2);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:600;
+  transition:transform .2s ease,background-color .18s ease}
+.faq details[open] summary::after{content:"\2212";background:var(--brass);color:#fff}
+.faq summary:hover{color:var(--brass)}
+.faq details p{margin:0;padding:0 20px 18px;color:#2c3a34}
+@media (prefers-reduced-motion:reduce){.faq details,.faq summary::after{transition:none}}
 .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0}
 .related a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;
   padding:14px 16px;text-decoration:none}
