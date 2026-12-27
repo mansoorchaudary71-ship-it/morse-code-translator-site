@@ -12,12 +12,14 @@ import base64
 import html
 import json
 import os
+import re
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://example.com"  # TODO(domain): replace, then re-run
 PLACEHOLDER = "example.com" in BASE
 DATE = "2026-12-26"
+ASSET_V = "20261227a"  # cache-bust for style.css/header.js/search index
 PHONE_DISPLAY = "+92 305 5728945"
 PHONE_TEL = "+923055728945"
 WHATSAPP = "https://wa.me/923055728945"
@@ -59,6 +61,17 @@ NAV_TOOLS = [
     ("morse-code-practice", "Morse Code Practice"),
     ("your-name-in-morse-code", "Your Name in Morse Code"),
     ("sos-in-morse-code", "SOS in Morse Code"),
+]
+TOOL_TABS = [
+    ("", "Translator", "Text \u21c4 Morse \u00b7 sound"),
+    ("morse-code-to-text", "Morse to Text", "Paste & read"),
+    ("text-to-morse-code", "Text to Morse", "Type & hear"),
+    ("morse-code-chart", "Chart", "A\u2013Z \u00b7 0\u20139 \u00b7 click to hear"),
+    ("morse-code-decoder", "Decoder", "Messy code, cleaned"),
+    ("morse-code-encoder", "Encoder", "Breakdown table"),
+    ("morse-code-practice", "Practice", "Listen \u00b7 read \u00b7 score"),
+    ("your-name-in-morse-code", "Your Name", "Letter cards"),
+    ("sos-in-morse-code", "SOS", "Sound \u00b7 light \u00b7 history"),
 ]
 COMPANY = [
     ("about", "About"), ("contact", "Contact"), ("methodology", "Methodology"),
@@ -271,20 +284,53 @@ def tool_markup(mode):
 
 def header(slug):
     p = prefix(slug)
-    tools = "".join(f'<a href="{p}{s}/">{esc(t)}</a>' for s, t in NAV_TOOLS)
+    root = p or "./"
+    items = ""
+    for i, (s_, t, styles) in enumerate(TOOL_TABS, 1):
+        href = f"{p}{s_}/" if s_ else root
+        current = ' aria-current="page"' if s_ == slug else ""
+        items += (f'<a href="{href}"{current}><span class="tool-no">{i:02d}</span>'
+                  f'<span><span class="tool-name">{esc(t)}</span>'
+                  f'<span class="tool-styles">{esc(styles)}</span></span></a>')
+    home_current = ' aria-current="page"' if slug == "" else ""
     return f"""<a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="header-in">
-<a class="logo" href="{p or './'}" aria-label="Morse Code Translator home">
+<header class="site" data-site-header data-root="{root}" data-search-index="{p}assets/search-index.json?v={ASSET_V}"><div class="header-in">
+<a class="logo" href="{root}" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="{p}assets/logo.svg" alt="" width="42" height="42">
-<span class="logo-text">Morse Code <span>Translator</span></span></a>
-<nav class="main" aria-label="Main">
-<span class="dropdown"><button type="button" class="drop-btn" aria-haspopup="true">Tools ▾</button>
-<span class="drop-menu">{tools}</span></span>
-<a href="{p}morse-code-chart/">Chart</a>
-<a href="{p}morse-code-practice/">Practice</a>
-<a href="{p}methodology/">Methodology</a>
-<a class="cta" href="{p}contact/">Contact</a>
-</nav></div></header>"""
+<span class="logo-text">Morse Code <span>Translator</span><small>Text \u21c4 Morse \u00b7 with sound</small></span></a>
+<nav class="main header-actions" aria-label="Main">
+<a class="header-btn" href="{root}"{home_current}>Home</a>
+<span class="tools-menu" data-tools-menu>
+<button type="button" class="header-btn" data-tools-button aria-haspopup="true" aria-expanded="false">Tools <span class="tools-chevron" aria-hidden="true">\u25be</span></button>
+<span class="tools-dropdown" data-tools-dropdown hidden>{items}</span></span>
+<button type="button" class="header-btn search-open" data-search-open aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-label">Search</span></button>
+</nav></div></header>
+<div class="search-overlay" data-search-overlay hidden>
+<div class="search-panel" data-search-panel role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+<div class="search-head"><div><h2 id="site-search-title">Search Morse tools</h2>
+<p>Find a tool, a letter, SOS, the chart or a guide.</p></div>
+<button type="button" class="search-close" data-search-close aria-label="Close search">\u00d7</button></div>
+<form class="search-form" data-search-form role="search">
+<div class="search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+<label class="sr-only" for="site-search-input">Search this site</label>
+<input class="search-input" id="site-search-input" data-search-input type="search" autocomplete="off" placeholder="Try \u201csos\u201d, \u201cchart\u201d, \u201cname\u201d or \u201cdecoder\u201d" aria-controls="site-search-results"></div>
+<button type="submit" class="btn brass search-submit">Search</button></form>
+<p class="search-status" data-search-status role="status" aria-live="polite"></p>
+<div class="search-results" id="site-search-results" data-search-results role="listbox" aria-label="Search results"></div>
+<p class="search-hint">Use <kbd>\u2191</kbd> <kbd>\u2193</kbd> and <kbd>Enter</kbd>, or press <kbd>Ctrl</kbd>+<kbd>K</kbd> anywhere to search.</p>
+</div></div>"""
+
+
+def tool_tabs(slug):
+    """Pill tabs (Small Text design) linking every tool, current one active."""
+    p = prefix(slug)
+    tabs = ""
+    for s_, t, _styles in TOOL_TABS:
+        href = f"{p}{s_}/" if s_ else (p or "./")
+        sel = "true" if s_ == slug else "false"
+        tabs += (f'<a class="tab" role="tab" aria-selected="{sel}" '
+                 f'href="{href}">{esc(t)}</a>')
+    return f'<nav class="tabs" role="tablist" aria-label="Morse tools">{tabs}</nav>'
 
 
 # Contact icon buttons replicated exactly from PakPortalOnline (live site,
@@ -406,6 +452,30 @@ def related(slug, items):
 <h2>Keep going</h2><div class="related">{cards}</div></aside>"""
 
 
+def tools_rows():
+    """Numbered alternating tool rows (Small Text tab design), homepage only."""
+    by_slug = {pg["slug"]: pg for pg in PAGES}
+    rows = ""
+    for i, (s_, t, styles) in enumerate(TOOL_TABS, 1):
+        sub, badge, example, _lbl, alt, _cta = CARD_META[s_]
+        img = "translator" if s_ == "" else s_
+        with open(os.path.join(ROOT, "assets", "cards", img + ".webp"), "rb") as fh:
+            img_src = "data:image/webp;base64," + base64.b64encode(fh.read()).decode()
+        href = f"{s_}/" if s_ else "./"
+        side = "from-left" if i % 2 == 1 else "from-right"
+        desc = by_slug[s_]["desc"] if s_ in by_slug else sub
+        rows += f"""<a class="numrow reveal {side}" href="{href}">
+<span class="no">{i:02d}</span>
+<span class="photo"><img src="{img_src}" alt="{esc(alt)}" width="640" height="400" loading="lazy"><span class="sample mono">{esc(example)}</span></span>
+<span class="body"><h3>{esc(t)}</h3><p>{esc(desc)}</p>
+<span class="ptags"><span class="ptag">{esc(badge)}</span><span class="ptag">{esc(styles)}</span></span>
+<span class="more">Open Tool <span class="arr">\u2192</span></span></span></a>"""
+    return f"""<section class="tools-section"><div class="wrap">
+<p class="eyebrow reveal">All 9 tools</p>
+<h2 class="two-tone reveal">Every Morse tool, <span class="lime">one tap away</span></h2>
+<div class="rows-list">{rows}</div></div></section>"""
+
+
 def render(page):
     slug = page["slug"]
     p = prefix(slug)
@@ -469,7 +539,7 @@ def render(page):
     og_url = "" if PLACEHOLDER else f'\n<meta property="og:url" content="{canonical(slug)}">'
     og_img = ("" if PLACEHOLDER else
               f'\n<meta property="og:image" content="{BASE}/assets/og-image.svg">')
-    tool = tool_markup(page["mode"]) if page.get("mode") else ""
+    tool = (tool_tabs(slug) + tool_markup(page["mode"])) if page.get("mode") else ""
     scripts = (f'\n<script src="{p}assets/morse.js"></script>'
                f'\n<script src="{p}assets/tool.js"></script>') if page.get("mode") else ""
     return f"""<!DOCTYPE html>
@@ -491,7 +561,7 @@ def render(page):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{p}assets/style.css">
+<link rel="stylesheet" href="{p}assets/style.css?v={ASSET_V}">
 {schema_html}
 </head>
 <body>
@@ -512,8 +582,10 @@ def render(page):
 {page["body"]}
 {faq_html}
 </div></main>
+{tools_rows() if slug == "" else ""}
 {related(slug, page.get("related", [])) if page.get("related") else ""}
 {footer(slug)}{scripts}
+<script src="{p}assets/header.js?v={ASSET_V}"></script>
 </body>
 </html>
 """
@@ -2043,6 +2115,56 @@ Corrections with sources are the fastest kind to act on.</p>
 """)
 
 
+SEARCH_KEYWORDS = {
+    "": ["translator", "convert", "both directions", "sound", "audio"],
+    "morse-code-to-text": ["decode", "read", "dots dashes to words"],
+    "text-to-morse-code": ["encode", "convert", "words to dots dashes"],
+    "morse-code-chart": ["alphabet", "letters", "numbers", "reference", "a to z"],
+    "morse-code-decoder": ["decoder", "messy", "clean", "normalise", "unknown"],
+    "morse-code-encoder": ["encoder", "breakdown", "character by character"],
+    "morse-code-practice": ["practice", "quiz", "listen", "learn", "drill", "score"],
+    "your-name-in-morse-code": ["name", "bracelet", "tattoo", "letter cards"],
+    "sos-in-morse-code": ["sos", "distress", "emergency", "signal", "lamp", "flash"],
+}
+
+
+def _plain(fragment):
+    fragment = re.sub(r"<script.*?</script>|<style.*?</style>", " ",
+                      fragment, flags=re.S | re.I)
+    fragment = re.sub(r"<[^>]+>", " ", fragment)
+    return re.sub(r"\s+", " ", html.unescape(fragment)).strip()
+
+
+def write_search_index():
+    """Search backend: index generated at build time from the pages."""
+    entries = []
+    for page in PAGES:
+        slug = page["slug"]
+        path = os.path.join(ROOT, "index.html") if not slug else \
+            os.path.join(ROOT, slug, "index.html")
+        with open(path, encoding="utf-8") as fh:
+            source = fh.read()
+        m = re.search(r"<main.*?</main>", source, flags=re.S | re.I)
+        main_html = m.group(0) if m else source
+        headings = [_plain(h) for h in re.findall(
+            r"<h[123][^>]*>(.*?)</h[123]>", main_html, flags=re.S | re.I)]
+        is_tool = slug in SEARCH_KEYWORDS
+        entries.append({
+            "title": page["h1"],
+            "url": (slug + "/") if slug else "",
+            "category": "Tool" if is_tool else "Page",
+            "description": page["desc"],
+            "keywords": SEARCH_KEYWORDS.get(slug, [page["h1"]]) +
+                        ["morse code", "free"],
+            "headings": [h for h in headings if h],
+            "body": _plain(main_html)[:16000],
+        })
+    out = os.path.join(ROOT, "assets", "search-index.json")
+    with open(out, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps({"version": DATE, "entries": entries},
+                            ensure_ascii=False, separators=(",", ":")) + "\n")
+
+
 def main():
     slugs = [p["slug"] for p in PAGES]
     assert len(slugs) == len(set(slugs)), "duplicate slug"
@@ -2096,6 +2218,7 @@ def main():
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
         json.dump(manifest, f, indent=2)
         f.write("\n")
+    write_search_index()
     print(f"Built {len(PAGES)} pages + 404. Placeholder domain: {PLACEHOLDER}")
 
 

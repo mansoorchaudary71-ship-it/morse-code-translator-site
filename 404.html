@@ -17,25 +17,38 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/style.css">
+<link rel="stylesheet" href="./assets/style.css?v=20261227a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Morse Code Translator", "logo": {"@type": "ImageObject", "url": "../assets/logo.svg"}, "image": "../assets/og-image.svg"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Page Not Found — Morse Code Translator", "description": "That page does not exist. Head back to the Morse code translator.", "dateModified": "2026-12-26", "primaryImageOfPage": {"@type": "ImageObject", "url": "../assets/og-image.svg"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "404 — Page not found"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><div class="header-in">
+<header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261227a"><div class="header-in">
 <a class="logo" href="./" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="./assets/logo.svg" alt="" width="42" height="42">
-<span class="logo-text">Morse Code <span>Translator</span></span></a>
-<nav class="main" aria-label="Main">
-<span class="dropdown"><button type="button" class="drop-btn" aria-haspopup="true">Tools ▾</button>
-<span class="drop-menu"><a href="./morse-code-to-text/">Morse Code to Text</a><a href="./text-to-morse-code/">Text to Morse Code</a><a href="./morse-code-chart/">Morse Code Chart &amp; Alphabet</a><a href="./morse-code-decoder/">Morse Code Decoder</a><a href="./morse-code-encoder/">Morse Code Encoder</a><a href="./morse-code-practice/">Morse Code Practice</a><a href="./your-name-in-morse-code/">Your Name in Morse Code</a><a href="./sos-in-morse-code/">SOS in Morse Code</a></span></span>
-<a href="./morse-code-chart/">Chart</a>
-<a href="./morse-code-practice/">Practice</a>
-<a href="./methodology/">Methodology</a>
-<a class="cta" href="./contact/">Contact</a>
+<span class="logo-text">Morse Code <span>Translator</span><small>Text ⇄ Morse · with sound</small></span></a>
+<nav class="main header-actions" aria-label="Main">
+<a class="header-btn" href="./">Home</a>
+<span class="tools-menu" data-tools-menu>
+<button type="button" class="header-btn" data-tools-button aria-haspopup="true" aria-expanded="false">Tools <span class="tools-chevron" aria-hidden="true">▾</span></button>
+<span class="tools-dropdown" data-tools-dropdown hidden><a href="./"><span class="tool-no">01</span><span><span class="tool-name">Translator</span><span class="tool-styles">Text ⇄ Morse · sound</span></span></a><a href="./morse-code-to-text/"><span class="tool-no">02</span><span><span class="tool-name">Morse to Text</span><span class="tool-styles">Paste &amp; read</span></span></a><a href="./text-to-morse-code/"><span class="tool-no">03</span><span><span class="tool-name">Text to Morse</span><span class="tool-styles">Type &amp; hear</span></span></a><a href="./morse-code-chart/"><span class="tool-no">04</span><span><span class="tool-name">Chart</span><span class="tool-styles">A–Z · 0–9 · click to hear</span></span></a><a href="./morse-code-decoder/"><span class="tool-no">05</span><span><span class="tool-name">Decoder</span><span class="tool-styles">Messy code, cleaned</span></span></a><a href="./morse-code-encoder/"><span class="tool-no">06</span><span><span class="tool-name">Encoder</span><span class="tool-styles">Breakdown table</span></span></a><a href="./morse-code-practice/"><span class="tool-no">07</span><span><span class="tool-name">Practice</span><span class="tool-styles">Listen · read · score</span></span></a><a href="./your-name-in-morse-code/"><span class="tool-no">08</span><span><span class="tool-name">Your Name</span><span class="tool-styles">Letter cards</span></span></a><a href="./sos-in-morse-code/"><span class="tool-no">09</span><span><span class="tool-name">SOS</span><span class="tool-styles">Sound · light · history</span></span></a></span></span>
+<button type="button" class="header-btn search-open" data-search-open aria-haspopup="dialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg><span class="search-label">Search</span></button>
 </nav></div></header>
+<div class="search-overlay" data-search-overlay hidden>
+<div class="search-panel" data-search-panel role="dialog" aria-modal="true" aria-labelledby="site-search-title">
+<div class="search-head"><div><h2 id="site-search-title">Search Morse tools</h2>
+<p>Find a tool, a letter, SOS, the chart or a guide.</p></div>
+<button type="button" class="search-close" data-search-close aria-label="Close search">×</button></div>
+<form class="search-form" data-search-form role="search">
+<div class="search-input-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+<label class="sr-only" for="site-search-input">Search this site</label>
+<input class="search-input" id="site-search-input" data-search-input type="search" autocomplete="off" placeholder="Try “sos”, “chart”, “name” or “decoder”" aria-controls="site-search-results"></div>
+<button type="submit" class="btn brass search-submit">Search</button></form>
+<p class="search-status" data-search-status role="status" aria-live="polite"></p>
+<div class="search-results" id="site-search-results" data-search-results role="listbox" aria-label="Search results"></div>
+<p class="search-hint">Use <kbd>↑</kbd> <kbd>↓</kbd> and <kbd>Enter</kbd>, or press <kbd>Ctrl</kbd>+<kbd>K</kbd> anywhere to search.</p>
+</div></div>
 <div class="hero"><div class="wrap">
 
 <h1>404 — Page not found</h1>
@@ -54,6 +67,7 @@
 <p style="text-align:center"><a class="btn brass" href="./">Open the translator</a></p>
 
 </div></main>
+
 
 <footer class="site"><div class="wrap">
 <div class="footer-grid">
@@ -88,5 +102,6 @@ var bar=document.getElementById("cookie-bar");bar.hidden=false;
 function choose(v){try{localStorage.setItem(k,v);}catch(e){}bar.hidden=true;}
 document.getElementById("cookie-accept").addEventListener("click",function(){choose("accepted");});
 document.getElementById("cookie-decline").addEventListener("click",function(){choose("declined");});})();</script>
+<script src="./assets/header.js?v=20261227a"></script>
 </body>
 </html>
