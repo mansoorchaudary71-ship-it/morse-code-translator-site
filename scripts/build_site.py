@@ -433,7 +433,9 @@ def related(slug, items):
     Sits ABOVE the article content (tabs up, content down)."""
     p = prefix(slug)
     cards = ""
-    for i, (s, t, d) in enumerate(items, 1):
+    # Keep Going carries only 2-3 tools related to this specific page
+    # (27 Dec order) — never the full tool list.
+    for i, (s, t, d) in enumerate(items[:3], 1):
         sub, badge, example, ex_label, alt, cta = CARD_META.get(
             s, ("Morse code tool", "Free tool", "\u00b7 \u2212", "EXAMPLE", t, "Open tool"))
         img = "translator" if s == "" else s
@@ -625,7 +627,7 @@ def render(page):
 {page["body"]}
 {faq_html}
 </div></main>
-{related(slug, page.get("related", [])) if slug == "" and page.get("related") else (signal_board(slug) if slug != "404" else "")}
+{related(slug, page.get("related", [])) if slug == "" and page.get("related") else ("" if page.get("mode") or slug == "404" else signal_board(slug))}
 {footer(slug)}{scripts}
 <script src="{p}assets/header.js?v={ASSET_V}"></script>
 </body>
