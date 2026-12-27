@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://example.com"  # TODO(domain): replace, then re-run
 PLACEHOLDER = "example.com" in BASE
 DATE = "2026-12-26"
-ASSET_V = "20261227b"  # cache-bust for style.css/header.js/search index
+ASSET_V = "20261227c"  # cache-bust for style.css/header.js/search index
 PHONE_DISPLAY = "+92 305 5728945"
 PHONE_TEL = "+923055728945"
 WHATSAPP = "https://wa.me/923055728945"
@@ -430,7 +430,8 @@ def related(slug, items):
     """Keep Going, redesigned video-style (27 Dec): eyebrow pill, two-tone
     heading, numbered alternating lavender/cream cards, photo clip-reveal
     (odd right-to-left, even left-to-right), outlined tags, Open Tool pill.
-    Sits ABOVE the article content (tabs up, content down)."""
+    Sits BELOW the FAQ section on every page (27 Dec order): tool first,
+    then article content, then FAQ, then these three Keep Going cards."""
     p = prefix(slug)
     cards = ""
     # Keep Going carries only 2-3 tools related to this specific page
@@ -622,12 +623,13 @@ def render(page):
 <div><b>···−−−···</b><span>SOS, explained properly</span></div>
 </div>
 </div></div>
-{tools_rows() if slug == "" else (related(slug, page.get("related", [])) if page.get("related") else "")}
+{tools_rows() if slug == "" else ""}
 <main id="main"><div class="wrap">
 {page["body"]}
 {faq_html}
 </div></main>
-{related(slug, page.get("related", [])) if slug == "" and page.get("related") else ("" if page.get("mode") or slug == "404" else signal_board(slug))}
+{related(slug, page.get("related", [])) if page.get("related") else ""}
+{"" if page.get("mode") or slug in ("", "404") else signal_board(slug)}
 {footer(slug)}{scripts}
 <script src="{p}assets/header.js?v={ASSET_V}"></script>
 </body>
