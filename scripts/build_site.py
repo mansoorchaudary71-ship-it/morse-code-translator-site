@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://example.com"  # TODO(domain): replace, then re-run
 PLACEHOLDER = "example.com" in BASE
 DATE = "2026-12-26"
-ASSET_V = "20261227a"  # cache-bust for style.css/header.js/search index
+ASSET_V = "20261227b"  # cache-bust for style.css/header.js/search index
 PHONE_DISPLAY = "+92 305 5728945"
 PHONE_TEL = "+923055728945"
 WHATSAPP = "https://wa.me/923055728945"
@@ -427,9 +427,13 @@ CARD_META = {
 
 
 def related(slug, items):
+    """Keep Going, redesigned video-style (27 Dec): eyebrow pill, two-tone
+    heading, numbered alternating lavender/cream cards, photo clip-reveal
+    (odd right-to-left, even left-to-right), outlined tags, Open Tool pill.
+    Sits ABOVE the article content (tabs up, content down)."""
     p = prefix(slug)
     cards = ""
-    for s, t, d in items:
+    for i, (s, t, d) in enumerate(items, 1):
         sub, badge, example, ex_label, alt, cta = CARD_META.get(
             s, ("Morse code tool", "Free tool", "\u00b7 \u2212", "EXAMPLE", t, "Open tool"))
         img = "translator" if s == "" else s
@@ -440,16 +444,54 @@ def related(slug, items):
         with open(os.path.join(ROOT, "assets", "cards", img + ".webp"), "rb") as fh:
             img_src = "data:image/webp;base64," + base64.b64encode(fh.read()).decode()
         href = f"{p}{s}/" if s else (p or "./")
-        cards += f"""<article class="keep-card">
+        side = "from-left" if i % 2 == 1 else "from-right"
+        cards += f"""<article class="keep-card reveal {side}" style="--d:{(i - 1) * 0.12:.2f}s">
 <div class="keep-photo"><img src="{img_src}" alt="{esc(alt)}" width="640" height="400" loading="lazy">
+<span class="keep-no" aria-hidden="true">{i:02d}</span>
 <span class="keep-badge">{esc(badge)}</span>
 <span class="keep-example"><b>{esc(example)}</b><small>{esc(ex_label)}</small></span></div>
 <div class="keep-body"><h3>{esc(t)}</h3><p class="keep-sub">{esc(sub)}</p>
 <p class="keep-desc">{esc(d)}</p>
-<div class="keep-btns"><a class="keep-details" href="{href}">Details</a>
-<a class="keep-cta" href="{href}">{esc(cta)}</a></div></div></article>"""
-    return f"""<aside class="wrap keep-going" id="keep-going" aria-label="Related tools">
-<h2>Keep going</h2><div class="related">{cards}</div></aside>"""
+<span class="ptags"><span class="ptag">{esc(badge)}</span><span class="ptag">Free · in-browser</span></span>
+<div class="keep-btns"><a class="keep-cta" href="{href}">{esc(cta)} <span class="arr">\u2192</span></a></div></div></article>"""
+    return f"""<aside class="keep-going" id="keep-going" aria-label="Related tools"><div class="wrap">
+<p class="eyebrow reveal">Keep going</p>
+<h2 class="two-tone reveal">More tools, <span class="lime">same signal</span></h2>
+<div class="related">{cards}</div></div></aside>"""
+
+
+def signal_board(slug):
+    """New creative section below the content, where Keep Going used to sit
+    (27 Dec): dark navy signal board, scrolling alphabet ticker, three
+    numbered next-step cards in the video tab style."""
+    p = prefix(slug)
+    steps = [
+        ("morse-code-chart", "Read it", "Every letter, number and sign on one chart — click any row to hear it.",
+         "A\u2013Z \u00b7 0\u20139", ".- -... -.-."),
+        ("morse-code-practice", "Hear it", "Listening and reading drills that turn chart knowledge into instant recognition.",
+         "Score & streak", "...-"),
+        ("your-name-in-morse-code", "Make it yours", "Turn a name into letter cards you can copy, download or engrave.",
+         "Copy \u00b7 download", ". -- -- .-"),
+        ("sos-in-morse-code", "Know the signal", "SOS with sound and light, and the real history behind three letters.",
+         "Distress signal", "...---..."),
+    ]
+    picks = [s for s in steps if s[0] != slug][:3]
+    cards = ""
+    for i, (s, t, d, badge, example) in enumerate(picks, 1):
+        side = "from-left" if i % 2 == 1 else "from-right"
+        cards += f"""<a class="signal-card reveal {side}" style="--d:{(i - 1) * 0.12:.2f}s" href="{p}{s}/">
+<span class="signal-no">{i:02d}</span>
+<span class="signal-body"><h3>{esc(t)}</h3><p>{esc(d)}</p>
+<span class="ptags"><span class="ptag">{esc(badge)}</span></span>
+<span class="more">Open Tool <span class="arr">\u2192</span></span></span>
+<span class="signal-example mono" aria-hidden="true">{esc(example)}</span></a>"""
+    ticker = " \u00b7 ".join(f"{ch} {code}" for ch, code, _n in TABLE)
+    return f"""<section class="signal-board" aria-label="Next steps"><div class="wrap">
+<p class="eyebrow reveal">The signal board</p>
+<h2 class="two-tone reveal">One code, <span class="lime">three ways in</span></h2>
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>{esc(ticker)}</span><span>{esc(ticker)}</span></div></div>
+<div class="signal-grid">{cards}</div>
+</div></section>"""
 
 
 def tools_rows():
@@ -578,12 +620,12 @@ def render(page):
 <div><b>···−−−···</b><span>SOS, explained properly</span></div>
 </div>
 </div></div>
+{tools_rows() if slug == "" else (related(slug, page.get("related", [])) if page.get("related") else "")}
 <main id="main"><div class="wrap">
 {page["body"]}
 {faq_html}
 </div></main>
-{tools_rows() if slug == "" else ""}
-{related(slug, page.get("related", [])) if page.get("related") else ""}
+{related(slug, page.get("related", [])) if slug == "" and page.get("related") else (signal_board(slug) if slug != "404" else "")}
 {footer(slug)}{scripts}
 <script src="{p}assets/header.js?v={ASSET_V}"></script>
 </body>
