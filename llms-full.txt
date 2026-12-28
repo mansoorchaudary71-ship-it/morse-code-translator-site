@@ -1,0 +1,44 @@
+# Use Morse Code — Full Reference
+
+> Free Morse code translator at https://usemorsecode.com/. Convert text to Morse code and Morse code to text in the browser, with sound playback, adjustable speed (WPM) and tone, a Morse code chart, practice tools, and guides. No sign-up is required and translation runs in the browser. The site uses Google Analytics (G-30Y0ZNKQ3K) to measure visits.
+
+## Pages
+
+- https://usemorsecode.com/ — Morse Code Translator (text to Morse and Morse to text, with sound)
+- https://usemorsecode.com/text-to-morse-code/ — Text to Morse Code
+- https://usemorsecode.com/morse-code-to-text/ — Morse Code to Text
+- https://usemorsecode.com/morse-code-encoder/ — Morse Code Encoder
+- https://usemorsecode.com/morse-code-decoder/ — Morse Code Decoder
+- https://usemorsecode.com/morse-code-chart/ — Morse Code Chart
+- https://usemorsecode.com/morse-code-practice/ — Morse Code Practice
+- https://usemorsecode.com/your-name-in-morse-code/ — Your Name in Morse Code
+- https://usemorsecode.com/sos-in-morse-code/ — SOS in Morse Code
+- https://usemorsecode.com/about/ — About
+- https://usemorsecode.com/methodology/ — Methodology
+- https://usemorsecode.com/sources/ — Sources
+- https://usemorsecode.com/contact/ — Contact
+- https://usemorsecode.com/privacy/ — Privacy Policy
+- https://usemorsecode.com/cookie-policy/ — Cookie Policy
+- https://usemorsecode.com/terms/ — Terms
+- https://usemorsecode.com/disclaimer/ — Disclaimer
+- https://usemorsecode.com/changelog/ — Changelog
+
+## International Morse Code Chart
+
+Letters: A .- | B -... | C -.-. | D -.. | E . | F ..-. | G --. | H .... | I .. | J .--- | K -.- | L .-.. | M -- | N -. | O --- | P .--. | Q --.- | R .-. | S ... | T - | U ..- | V ...- | W .-- | X -..- | Y -.-- | Z --..
+
+Numbers: 1 .---- | 2 ..--- | 3 ...-- | 4 ....- | 5 ..... | 6 -.... | 7 --... | 8 ---.. | 9 ----. | 0 -----
+
+Punctuation: . .-.-.- | , --..-- | ? ..--.. | ' .----. | ! -.-.-- | / -..-. | ( -.--. | ) -.--.- | & .-... | : ---... | ; -.-.-. | = -...- | + .-.-. | - -....- | _ ..--.- | " .-..-. | $ ...-..- | @ .--.-.
+
+SOS (distress signal): ... --- ...
+
+## How Morse timing works
+
+A dot is one unit, a dash is three units, the gap between symbols within a letter is one unit, the gap between letters is three units, and the gap between words is seven units. Speed is measured in words per minute (WPM).
+
+## Files
+
+- Sitemap: https://usemorsecode.com/sitemap.xml
+- Robots: https://usemorsecode.com/robots.txt
+- Summary for LLMs: https://usemorsecode.com/llms.txt
