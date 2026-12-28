@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Ready-for-Domain: update the sitemap URL when the domain is connected.
-Sitemap: https://example.com/sitemap.xml
+Sitemap: https://usemorsecode.com/sitemap.xml

@@ -5,31 +5,10 @@ visitor's browser. Character set follows ITU-R Recommendation M.1677-1;
 exclamation mark, ampersand and dollar sign are supported as labelled
 extended signs. Nothing typed into a tool is uploaded or stored.
 
-## Status: Ready for Domain
+## Status: Live domain
 
-The site is complete and built, but it has **no domain and no public preview
-yet**. Canonical URLs are relative and the sitemap uses a placeholder domain
-on purpose — no invented domain is published as if it were real.
-
-### Preview blocker (owner action required)
-
-The GitHub App available to the build tooling **cannot create repositories**,
-so no preview could be published from here. To get a preview live, the owner
-must:
-
-1. Create a public GitHub repository named `morse-code-translator-site`.
-2. Select that repository in the GitHub App installation.
-3. Enable GitHub Pages for the repository (deploy from the main branch root).
-4. Ask for the site files to be pushed; the preview then appears at the
-   repository's GitHub Pages address.
-
-### When the real domain is provided
-
-1. Set `BASE` in `scripts/build_site.py` to the domain (no trailing slash).
-2. Re-run `python3 scripts/build_site.py` — canonicals, Open Graph URLs,
-   `sitemap.xml` and `robots.txt` become absolute automatically.
-3. Point the domain at the host, add a support email address to the contact
-   page and footer, then submit the sitemap in Search Console.
+The site is published for **https://usemorsecode.com/** via GitHub Pages.
+Canonical URLs, Open Graph URLs, robots.txt and the sitemap use that domain.
 
 ## Structure
 

@@ -1,12 +1,8 @@
 #!/usr/bin/env python3
 """Generate the Morse Code Translator static site.
 
-Ready-for-Domain: BASE is a placeholder. While it contains "example.com"
-the generator emits RELATIVE canonical URLs and a placeholder sitemap, so
-no invented domain is published. When the real domain is provided, set
-BASE to it (no trailing slash), re-run this script, and canonicals, Open
-Graph URLs and the sitemap become absolute automatically. All internal
-links are relative either way.
+Live domain: usemorsecode.com. BASE has no trailing slash; canonicals,
+Open Graph URLs and the sitemap are absolute. All internal links are relative.
 """
 import base64
 import html
@@ -16,7 +12,7 @@ import re
 import shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BASE = "https://example.com"  # TODO(domain): replace, then re-run
+BASE = "https://usemorsecode.com"
 PLACEHOLDER = "example.com" in BASE
 DATE = "2026-12-28"
 ASSET_V = "20261228b"  # cache-bust for style.css/header.js/search index
@@ -2532,6 +2528,8 @@ def main():
     html404 = render(not_found).replace('href="../', 'href="./').replace('src="../', 'src="./')
     html404 = html404.replace('<link rel="canonical" href="./404/">',
                               '<link rel="canonical" href="./">')
+    html404 = html404.replace(f'<link rel="canonical" href="{BASE}/404/">',
+                              f'<link rel="canonical" href="{BASE}/">')
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(html404)
 
@@ -2540,13 +2538,12 @@ def main():
         for s in slugs)
     with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write('<?xml version="1.0" encoding="UTF-8"?>\n'
-                '<!-- Ready-for-Domain: replace the placeholder domain in '
-                'scripts/build_site.py (BASE) and re-run before submitting. -->\n'
+
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                 f"{urls}\n</urlset>\n")
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\n\n"
-                "# Ready-for-Domain: update the sitemap URL when the domain is connected.\n"
+
                 f"Sitemap: {BASE}/sitemap.xml\n")
     manifest = {
         "name": "Morse Code Translator", "short_name": "Morse Translator",
