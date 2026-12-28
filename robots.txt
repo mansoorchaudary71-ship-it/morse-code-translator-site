@@ -2,3 +2,11 @@ User-agent: *
 Allow: /
 
 Sitemap: https://usemorsecode.com/sitemap.xml
+
+# LLM-friendly summaries
+# https://usemorsecode.com/llms.txt
+# https://usemorsecode.com/llms-full.txt
+
+
+
+
