@@ -1,0 +1,28 @@
+# Use Morse Code
+
+> Free Morse code translator at https://usemorsecode.com/ — convert text to Morse code and Morse code to text in the browser, with sound playback, adjustable speed and tone, a full Morse code chart, practice tools, and guides. No sign-up; translation runs in the browser.
+
+## Tools
+
+- [Morse Code Translator](https://usemorsecode.com/): Text to Morse and Morse to text with sound, speed (WPM) and tone controls.
+- [Text to Morse Code](https://usemorsecode.com/text-to-morse-code/): Convert plain text into Morse code.
+- [Morse Code to Text](https://usemorsecode.com/morse-code-to-text/): Decode Morse code back into plain text.
+- [Morse Code Encoder](https://usemorsecode.com/morse-code-encoder/): Encode messages as Morse code.
+- [Morse Code Decoder](https://usemorsecode.com/morse-code-decoder/): Decode Morse code messages.
+- [Morse Code Chart](https://usemorsecode.com/morse-code-chart/): Letters, numbers and punctuation in Morse code.
+- [Morse Code Practice](https://usemorsecode.com/morse-code-practice/): Practice listening to and sending Morse code.
+- [Your Name in Morse Code](https://usemorsecode.com/your-name-in-morse-code/): See any name written in Morse code.
+- [SOS in Morse Code](https://usemorsecode.com/sos-in-morse-code/): The SOS distress signal in Morse code.
+
+## About
+
+- [About](https://usemorsecode.com/about/): About the site.
+- [Methodology](https://usemorsecode.com/methodology/): How the translator works.
+- [Sources](https://usemorsecode.com/sources/): References used.
+- [Contact](https://usemorsecode.com/contact/): Contact details.
+
+## Optional
+
+- [Sitemap](https://usemorsecode.com/sitemap.xml): All pages on the site.
+- [Privacy Policy](https://usemorsecode.com/privacy/)
+- [Terms](https://usemorsecode.com/terms/)
