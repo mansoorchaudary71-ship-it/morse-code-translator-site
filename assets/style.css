@@ -793,3 +793,4 @@ input[type="file"]{font-family:var(--font-ui);max-width:100%}
   .chart-grid{grid-template-columns:repeat(4,1fr)}
   .chart-cell{break-inside:avoid}
 }
+.updated{color:#b9c6e8;font-size:.92rem;margin-top:10px}

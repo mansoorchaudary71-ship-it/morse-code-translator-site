@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://example.com"  # TODO(domain): replace, then re-run
 PLACEHOLDER = "example.com" in BASE
 DATE = "2026-12-28"
-ASSET_V = "20261228a"  # cache-bust for style.css/header.js/search index
+ASSET_V = "20261228b"  # cache-bust for style.css/header.js/search index
 PHONE_DISPLAY = "+92 305 5728945"
 PHONE_TEL = "+923055728945"
 WHATSAPP = "https://wa.me/923055728945"
@@ -560,8 +560,11 @@ def render(page):
         "image": og_url_schema,
         **({} if PLACEHOLDER else {"url": BASE + "/"}),
     }, {
-        "@context": "https://schema.org", "@type": "WebPage", "name": title,
-        "description": desc, "dateModified": DATE,
+        "@context": "https://schema.org",
+        "@type": page.get("schema_type", "WebPage"), "name": title,
+        "description": desc, "dateModified": DATE, "inLanguage": "en",
+        "isPartOf": {"@type": "WebSite", "name": "Morse Code Translator"},
+        "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"},
         "primaryImageOfPage": {"@type": "ImageObject", "url": og_url_schema},
         **({} if PLACEHOLDER else {"url": canonical(slug)}),
     }]
@@ -619,11 +622,17 @@ def render(page):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Mansoor Haidar">
 <link rel="canonical" href="{canonical(slug)}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Morse Code Translator">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">{og_url}{og_img}
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
 <meta name="theme-color" content="#171e3d">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{p}assets/logo.svg">
@@ -640,6 +649,7 @@ def render(page):
 {crumb_html}
 <h1>{esc(page["h1"])}</h1>
 <p class="lede">{esc(page["lede"])}</p>
+{f'<p class="updated">Last updated: 28 December 2026 · Operated by Muhammad Mansoor Haidar</p>' if page.get("company") else ""}
 {tool}
 <div class="hero-stats" aria-label="Site facts">
 <div><b>9</b><span>free Morse tools</span></div>
@@ -1880,7 +1890,7 @@ for _page in PAGES:
 
 
 def company(slug, title, desc, h1, lede, body, faqs=None):
-    PAGES.append(dict(slug=slug, mode=None,
+    PAGES.append(dict(slug=slug, mode=None, company=True,
                       title=title, desc=desc, h1=h1, lede=lede, body=body,
                       faqs=faqs or [],
                       related=[("", "Morse Code Translator", "Back to the translator."),
@@ -2185,6 +2195,268 @@ that contradicts one, send it through the <a href="../contact/">contact page</a>
 Corrections with sources are the fastest kind to act on.</p>
 """)
 
+
+
+# --- Company-page SEO completion (2026-12-28): fuller titles/descriptions,
+# unique extra sections, FAQs with schema, per-page schema type and related
+# links. Facts only: every feature named below exists on the site today. ---
+_COMPANY_SEO = {
+ "about": dict(schema_type="AboutPage",
+   title="About Morse Code Translator — Free, Private, Standards-Based",
+   desc="About Morse Code Translator: who operates it, the nine free tools it offers, and its promises on correctness, privacy and honest limits.",
+   related=[("", "Morse Code Translator", "Text to Morse and back, with sound."),
+            ("morse-code-practice", "Morse Code Practice", "Learn by ear with the quiz."),
+            ("morse-code-chart", "Morse Code Chart", "The full reference chart.")],
+   body="""
+<h2>The nine tools</h2>
+<p>The site is organised as one cluster, so each job has its own page:
+<a href="../">translator</a> for both directions,
+<a href="../morse-code-to-text/">Morse to text</a> and
+<a href="../text-to-morse-code/">text to Morse</a> for single-direction work, the
+<a href="../morse-code-chart/">chart</a> as the printable reference, the
+<a href="../morse-code-decoder/">decoder</a> for messy pasted code, tap input and audio
+files, the <a href="../morse-code-encoder/">encoder</a> with its character breakdown,
+<a href="../morse-code-practice/">practice</a> for learning by ear,
+<a href="../your-name-in-morse-code/">your name in Morse</a> for gifts and engraving, and
+<a href="../sos-in-morse-code/">SOS</a> explained properly. Every tool can play sound;
+most can also flash the message as light, vibrate it on supported phones, repeat it,
+download it as a WAV file, or copy a share link.</p>
+<h2>Update policy</h2>
+<p>Pages carry a visible last-updated date, and material changes to the privacy, cookie
+or terms pages are dated on the page itself. Features are only described once they work:
+if a button is on a page, it does what its label says, and known limits — such as
+iPhones blocking website vibration — are stated where you meet them, not buried here.</p>
+""",
+   faqs=[("Who operates Morse Code Translator?",
+          "Muhammad Mansoor Haidar builds and operates the site. There is no company or support department behind it; corrections go to him directly through the contact page."),
+         ("Is the translator really free?",
+          "Yes. All nine tools are free with no account and no sign-up. If advertising is ever added to cover costs, the privacy and cookie policies will say so before it happens."),
+         ("Why does Morse code have its own site?",
+          "Because it is still used — in classrooms, amateur radio, jewellery, puzzles and games — and a single-purpose site can keep the standard, timing and history accurate instead of treating Morse as a novelty widget."),
+         ("How do I report a mistake?",
+          "Use the contact page and name the character, page or sentence that looks wrong. Corrections with a source are the fastest to act on.")]),
+ "contact": dict(schema_type="ContactPage",
+   title="Contact Morse Code Translator — WhatsApp, Phone and Email",
+   desc="Contact Morse Code Translator by WhatsApp, phone or email for corrections, bug reports and suggestions. WhatsApp is the fastest route.",
+   related=[("", "Morse Code Translator", "Back to the translator."),
+            ("morse-code-decoder", "Morse Code Decoder", "Decode a message instantly."),
+            ("morse-code-chart", "Morse Code Chart", "Every character, click to hear.")],
+   body="""
+<h2>Before you write</h2>
+<p>Three questions answer themselves faster here than by message. “What does this code
+say?” — paste it into the <a href="../morse-code-decoder/">decoder</a>, which also
+accepts tap input and audio files. “Is this letter right?” — the
+<a href="../morse-code-chart/">chart</a> shows every character with its spoken form, and
+clicking a card plays it. “How do I learn this?” — start with
+<a href="../morse-code-practice/">practice</a> listening mode at a comfortable speed.
+Write in when the answer those pages give looks wrong; that is exactly the report that
+improves the site.</p>
+<h2>What not to send</h2>
+<p>Never send passwords, payment details, identity documents or one-time codes — nothing
+on this site needs them, and anyone asking for them in this site's name is not the
+operator. Do not use these contact routes for emergencies: this site cannot receive or
+relay distress signals, as the <a href="../disclaimer/">disclaimer</a> explains. For a
+genuine emergency, contact your local emergency services directly.</p>
+""",
+   faqs=[("What is the fastest way to contact the operator?",
+          "WhatsApp, using the button on this page. The phone number is the same; email also works but is usually slower."),
+         ("Can you decode a message for me personally?",
+          "The decoder does it instantly and privately, including messy pasted code, tap input and clean audio recordings. Write in only if its result looks wrong."),
+         ("Do you accept feature suggestions?",
+          "Yes — a character set, practice mode or language you need is useful to know about. Not every suggestion can be built, but every one is read."),
+         ("How quickly will I get a reply?",
+          "The site is run alongside other work, so replies are not instant around the clock. Corrections are answered first, in the order messages arrive.")]),
+ "privacy": dict(schema_type="WebPage",
+   title="Privacy Policy — Morse Code Translator (Nothing You Type Is Uploaded)",
+   desc="Privacy policy for Morse Code Translator: conversion, sound, flash, WAV downloads and audio decoding all run in your browser; nothing you type is uploaded.",
+   related=[("", "Morse Code Translator", "Back to the translator."),
+            ("morse-code-decoder", "Morse Code Decoder", "Tap, paste or audio input."),
+            ("contact", "Contact", "Privacy questions and corrections.")],
+   body="""
+<h2>Share links, downloads and audio files</h2>
+<p>The share-link button copies a link whose message sits after the # in the address.
+That fragment is read by the page in the recipient's browser; browsers do not send the
+fragment to the hosting server. Treat a share link like the message itself: anyone who
+has the link can read it. WAV and text downloads are generated on your device. An audio
+file chosen on the <a href="../morse-code-decoder/">decoder</a> page is decoded by your
+browser's audio engine and analysed locally; the file is not uploaded. Flash, vibration
+and repeat playback likewise happen entirely on your device, and the site search runs
+against an index that ships with the page — your search words are not sent anywhere.</p>
+<h2>Your choices</h2>
+<p>Because the tools hold nothing about you, there is no account to delete and no profile
+to export. Clearing your browser's site data removes the cookie-notice preference and
+cached pages. Blocking cookies entirely still leaves every tool working, as the
+<a href="../cookie-policy/">cookie policy</a> describes.</p>
+""",
+   faqs=[("Is my text sent to a server?",
+          "No. Conversion, playback, flash, vibration, WAV generation, audio-file decoding and site search all run in your browser tab. Closing the tab discards what you typed."),
+         ("Does a share link expose my message?",
+          "The message is inside the link after the #, so anyone with the link can read it. The fragment is not sent to the hosting server, but share links should still be treated like the message itself."),
+         ("Are uploaded audio files stored?",
+          "No. The decoder reads the file with your browser's audio engine and analyses it locally. Nothing is uploaded or kept."),
+         ("Does the site use analytics or advertising trackers?",
+          "Not at the time of writing. The only third-party load is Google Fonts. If that changes, this policy and the cookie policy will be updated before or as it happens.")]),
+ "terms": dict(schema_type="WebPage",
+   title="Terms of Use — Morse Code Translator (Free Tools, Fair Use)",
+   desc="Terms of use for the free Morse Code Translator tools: permitted personal, educational and commercial use, accuracy limits, and distress-signal rules.",
+   related=[("", "Morse Code Translator", "Back to the translator."),
+            ("morse-code-chart", "Morse Code Chart", "Every character, click to hear."),
+            ("sos-in-morse-code", "SOS in Morse Code", "The signal, explained properly.")],
+   body="""
+<h2>Files, share links and audio</h2>
+<p>Files you generate here — WAV sound, text downloads, printed charts — are yours to
+use, including commercially, without attribution, though a link back is appreciated.
+Share links you create are your responsibility: they contain the message in readable
+form, so send them only to people you intend to read it. Only decode audio recordings
+you have the right to use, and remember the audio decoder is tuned for clean beeps; its
+output on noisy recordings must be checked before you rely on it, exactly like any
+other output under the accuracy section above.</p>
+<h2>Flash and vibration safety</h2>
+<p>Full-screen flash playback is deliberately capped at a slow signalling speed and can
+be stopped with a tap or the Escape key. Even so, if flashing light affects you, do not
+use flash mode; sound and vibration carry the same message. Never flash or sound a
+distress pattern where it could be mistaken for a real call for help.</p>
+""",
+   faqs=[("Can I use the output commercially?",
+          "Yes. Converted code, WAV files, text downloads and printed charts may be used for personal, educational and commercial purposes without permission or payment."),
+         ("Is the output guaranteed correct?",
+          "The character set follows ITU-R M.1677-1 and the engine is test-covered, but the tools are provided as is. Verify code independently before engraving, printing in quantity or transmitting where accuracy matters."),
+         ("Can I copy the site's pages to my own site?",
+          "Short quotations with attribution and a link are welcome. Wholesale copying to pass the pages off as your own is not permitted; Morse code itself belongs to everyone."),
+         ("What happens if the terms change?",
+          "Material changes are noted on this page with its last-updated date. Continued use after an update means acceptance of the new version.")]),
+ "cookie-policy": dict(schema_type="WebPage",
+   title="Cookie Policy — Morse Code Translator (No Tracking Cookies)",
+   desc="Cookie policy for Morse Code Translator: no tracking cookies, one stored cookie-notice preference, Google Fonts explained, and what would change with ads.",
+   related=[("", "Morse Code Translator", "Back to the translator."),
+            ("morse-code-practice", "Morse Code Practice", "Learn by ear with the quiz."),
+            ("contact", "Contact", "Report a cookie we did not mention.")],
+   body="""
+<h2>Exactly what is stored</h2>
+<table><thead><tr><th>Item</th><th>Where</th><th>Why</th><th>How long</th></tr></thead>
+<tbody>
+<tr><td><span class="mono">morse-cookie-consent</span></td><td>Browser local storage</td>
+<td>Remembers your Accept/Decline choice so the notice does not reappear on every page</td>
+<td>Until you clear this site's data in your browser</td></tr>
+<tr><td>Cached pages, fonts and images</td><td>Browser cache</td>
+<td>Faster repeat visits; copies of public files, not a profile</td>
+<td>Controlled by your browser settings</td></tr>
+</tbody></table>
+<p>No advertising, analytics or social-media cookies are set, and no tool input —
+text, Morse, audio files or search words — is stored at all. The
+<a href="../privacy/">privacy policy</a> covers the one third-party request, Google
+Fonts, in full.</p>
+""",
+   faqs=[("Does this site set tracking cookies?",
+          "No. The only stored item is your cookie-notice choice in local storage, kept so the banner does not nag you on every page."),
+         ("Will the tools work with cookies blocked?",
+          "Yes. Conversion, sound, flash, downloads and search never depended on cookies, so blocking them changes nothing."),
+         ("How do I remove the stored preference?",
+          "Clear this site's data in your browser settings. The cookie notice will simply appear once more on your next visit."),
+         ("What if advertising is added later?",
+          "This page will be rewritten first to name what is set, by whom, for how long and how to refuse it, with a consent mechanism where the law requires one.")]),
+ "disclaimer": dict(schema_type="WebPage",
+   title="Disclaimer — Morse Code Translator (Educational, Not for Emergencies)",
+   desc="Disclaimer for Morse Code Translator: an educational reference, not an emergency service; verify code and audio-decoder output before relying on it.",
+   related=[("sos-in-morse-code", "SOS in Morse Code", "Sound, light and history."),
+            ("morse-code-chart", "Morse Code Chart", "Every character, click to hear."),
+            ("morse-code-decoder", "Morse Code Decoder", "Tap, paste or audio input.")],
+   body="""
+<h2>Audio decoding and flash limits</h2>
+<p>The audio-file decoder is tuned for clean, steady beeps in a quiet recording. Music,
+speech, echo, weak signals or uneven hand-keying can produce wrong letters, and the
+tool cannot know it has misheard. Read the dots and dashes it reports, compare them
+against the recording, and treat doubtful output as a starting point, not a transcript.
+Flash playback is capped at a slow signalling speed for safety and stops on tap or
+Escape, but people affected by flashing light should use sound or vibration instead.</p>
+<h2>No professional advice</h2>
+<p>Nothing here is legal, medical, navigational or radio-operating advice. Licensing,
+transmission rules and distress procedure are set by your national authority and the
+international regulations; follow those, and qualified instruction, over any summary on
+this site. Historical pages are educational summaries of the
+<a href="../sources/">listed sources</a>, not primary documents.</p>
+""",
+   faqs=[("Can this site receive or relay an SOS?",
+          "No. The SOS player makes sound and light on your own device only. In a real emergency, contact local emergency services by the fastest means available."),
+         ("How accurate is the audio decoder?",
+          "On clean beeps it is exact by timing; on noisy, musical or echoing recordings it can misread. Always check its dots and dashes against the recording."),
+         ("Is flash mode safe for everyone?",
+          "It is capped at a slow signalling speed and stops instantly, but anyone affected by flashing light should use sound or vibration instead."),
+         ("Can I rely on converted code for a tattoo or engraving?",
+          "Only after independent checking — decode it back, compare letter by letter against the chart, and show the checker the exact spelling you intend.")]),
+ "methodology": dict(schema_type="WebPage",
+   title="Methodology — How the Morse Translator, Timing and Audio Decoder Work",
+   desc="Methodology: ITU-R M.1677-1 character set, 1:3:7 timing, PARIS and Farnsworth speed, WAV generation, tap timing, audio analysis and automated tests.",
+   related=[("contact", "Contact", "WhatsApp and phone details."),
+            ("morse-code-chart", "Morse Code Chart", "Every character, click to hear."),
+            ("morse-code-decoder", "Morse Code Decoder", "Tap, paste or audio input.")],
+   body="""
+<h2>Farnsworth spacing, volume and WAV files</h2>
+<p>Learners often need characters sent briskly with longer thinking gaps. The letter
+spacing control does exactly that: character elements keep the chosen speed while
+letter and word gaps stretch toward the slower effective speed you set — the Farnsworth
+method. Volume and tone pitch are independent controls, and the WAV download renders
+the same schedule you hear — same speed, spacing, pitch and volume — as a 16-bit mono
+sound file generated in the browser, capped at ten minutes so a pasted book cannot
+produce an enormous file.</p>
+<h2>Tap input and audio analysis</h2>
+<p>The tap key treats a press under about a fifth of a second as a dot and a longer
+press as a dash; a pause adds a letter space and a longer pause a word divider, so the
+decoded text appears as you key. The audio decoder builds a loudness envelope from the
+recording, thresholds it against the loudest beep, measures tone and silence runs,
+estimates the dot length from the shortest tones, and classifies dashes and gaps by
+ratio. Silence or unclear audio returns nothing rather than a guess. Flash playback
+reuses the same schedule at a fixed slow speed for light safety, and vibration maps the
+schedule to buzz lengths on phones that support it.</p>
+""",
+   faqs=[("Which Morse standard does the site follow?",
+          "ITU-R Recommendation M.1677-1 for letters, digits, É and punctuation. Exclamation mark, ampersand and dollar sign are supported as labelled extensions."),
+         ("How is playback speed calculated?",
+          "By the PARIS reference word: one unit lasts 1200 divided by the WPM setting, in milliseconds. Dashes are three units; letter gaps three; word gaps seven."),
+         ("What does the Farnsworth control change?",
+          "Only the gaps. Characters keep the chosen speed while letter and word spacing stretches to a slower effective speed, the standard way to learn by ear."),
+         ("How does the audio decoder decide dots and dashes?",
+          "It measures tone and silence runs against an adaptive threshold, estimates the dot length from the shortest tones, and classifies by ratio. Unclear audio returns nothing instead of a guess.")]),
+ "sources": dict(schema_type="WebPage",
+   title="Sources — Morse Code Translator (ITU Standard and SOS History)",
+   desc="Sources for Morse Code Translator: ITU-R M.1677-1, documented SOS adoption history, timing rules and photograph credits, so claims can be checked.",
+   related=[("contact", "Contact", "WhatsApp and phone details."),
+            ("sos-in-morse-code", "SOS in Morse Code", "The documented history."),
+            ("", "Morse Code Translator", "Back to the translator.")],
+   body="""
+<h2>What rests on which source</h2>
+<p>Every code on the <a href="../morse-code-chart/">chart</a>, every conversion and every
+timing ratio rests on the ITU recommendation above — not on other translator websites,
+which is why extended signs are labelled. The <a href="../sos-in-morse-code/">SOS
+page</a> dates rest on the documented regulatory history. The PARIS speed convention
+and Farnsworth spacing are long-established operating practice, described on the
+<a href="../methodology/">methodology page</a> with the exact formulas the code uses, so
+they can be checked arithmetically rather than trusted. Where a claim is folklore —
+“save our souls” above all — the page says so in those words.</p>
+<h2>Corrections</h2>
+<p>A source that contradicts a page is the most useful message this site can receive.
+Send it through the <a href="../contact/">contact page</a> with the sentence it
+contradicts; if the source is stronger, the page changes and its last-updated date
+moves with it.</p>
+""",
+   faqs=[("Where do the character codes come from?",
+          "ITU-R Recommendation M.1677-1, the international definition of Morse code. Three widely used signs outside it are labelled extended on the chart."),
+         ("Are the SOS dates documented or folklore?",
+          "Documented: German regulations in 1905, the Berlin Radiotelegraph Convention signed in 1906 and effective in 1908, and GMDSS replacing maritime Morse watchkeeping in 1999."),
+         ("Why are photograph credits listed here?",
+          "The card photographs are freely licensed Wikimedia Commons images; their creators and licences are credited on this page as those licences require."),
+         ("What if a source contradicts this site?",
+          "Send it via the contact page. If it is the stronger source, the page is corrected and its last-updated date is moved.")]),
+}
+for _page in PAGES:
+    _seo = _COMPANY_SEO.get(_page["slug"])
+    if _seo:
+        _page["title"] = _seo["title"]
+        _page["desc"] = _seo["desc"]
+        _page["schema_type"] = _seo["schema_type"]
+        _page["faqs"] = _seo["faqs"]
+        _page["related"] = _seo["related"]
+        _page["body"] = _page["body"] + _seo["body"]
 
 SEARCH_KEYWORDS = {
     "": ["translator", "convert", "both directions", "sound", "audio"],

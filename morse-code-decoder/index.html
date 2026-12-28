@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morse Code Decoder — Convert Dots and Dashes into Text</title>
 <meta name="description" content="Decode Morse code pasted from anywhere: bullets, long dashes, underscores and odd spacing are normalised first, the cleaned version is shown, and unknown groups are reported, not guessed.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Muhammad Mansoor Haidar">
 <link rel="canonical" href="../morse-code-decoder/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Morse Code Translator">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="Morse Code Decoder — Convert Dots and Dashes into Text">
 <meta property="og:description" content="Decode Morse code pasted from anywhere: bullets, long dashes, underscores and odd spacing are normalised first, the cleaned version is shown, and unknown groups are reported, not guessed.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Morse Code Decoder — Convert Dots and Dashes into Text">
+<meta name="twitter:description" content="Decode Morse code pasted from anywhere: bullets, long dashes, underscores and odd spacing are normalised first, the cleaned version is shown, and unknown groups are reported, not guessed.">
 <meta name="theme-color" content="#171e3d">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/logo.svg">
@@ -17,16 +23,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261228a">
+<link rel="stylesheet" href="../assets/style.css?v=20261228b">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Morse Code Translator", "logo": {"@type": "ImageObject", "url": "../assets/logo.svg"}, "image": "../assets/og-image.svg"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code Decoder — Convert Dots and Dashes into Text", "description": "Decode Morse code pasted from anywhere: bullets, long dashes, underscores and odd spacing are normalised first, the cleaned version is shown, and unknown groups are reported, not guessed.", "dateModified": "2026-12-28", "primaryImageOfPage": {"@type": "ImageObject", "url": "../assets/og-image.svg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code Decoder — Convert Dots and Dashes into Text", "description": "Decode Morse code pasted from anywhere: bullets, long dashes, underscores and odd spacing are normalised first, the cleaned version is shown, and unknown groups are reported, not guessed.", "dateModified": "2026-12-28", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Morse Code Translator"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "../assets/og-image.svg"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Morse Code Decoder", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "image": "../assets/og-image.svg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does a Morse code decoder do?", "acceptedAnswer": {"@type": "Answer", "text": "It turns dot-and-dash groups into ordinary characters — letters, digits and supported punctuation — by matching each group against the international code. This one also cleans up messy pasted variants and lists anything it cannot identify."}}, {"@type": "Question", "name": "How do I read Morse code dots and dashes?", "acceptedAnswer": {"@type": "Answer", "text": "Short signals are dits, long ones dahs, lasting three times as long. Written code separates characters with spaces and words with slashes. To read by hand, match each group against an alphabet chart; to read quickly, paste it here."}}, {"@type": "Question", "name": "Can a Morse code decoder translate numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Certainly. Every digit has a five-symbol pattern — ..... for 5, ----- for 0, .---- for 1. Numbers decode in the same pass as letters and punctuation, so dates and callsigns come through intact."}}, {"@type": "Question", "name": "Why is my Morse code not decoding correctly?", "acceptedAnswer": {"@type": "Answer", "text": "Usually a space went missing and two letters fused into an unrecognisable group — those appear as � and are named beneath the tool. Restore the gap, confirm word dividers, and check stray symbols against the chart. Bullet dots and stretched dashes need no attention; they are normalised for you."}}, {"@type": "Question", "name": "Can I decode Morse code without spaces?", "acceptedAnswer": {"@type": "Answer", "text": "Reliably, no. An unbroken ribbon of symbols admits several different letter divisions, so any single answer would be a guess. The distress signal SOS is the one standard exception. Wherever possible, restore spaces between letters and slashes between words first."}}, {"@type": "Question", "name": "Is Morse code still used today?", "acceptedAnswer": {"@type": "Answer", "text": "Yes — amateur operators send it daily as CW, and it persists in specialised signalling and teaching. Sound, light and radio all carry it, and few systems communicate so much with so little equipment."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "Morse Code Decoder"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261228a"><div class="header-in">
+<header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261228b"><div class="header-in">
 <a class="logo" href="../" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="../assets/logo.svg" alt="" width="42" height="42">
 <span class="logo-text">Morse Code <span>Translator</span><small>Text ⇄ Morse · with sound</small></span></a>
@@ -55,6 +61,7 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <span aria-current="page">Morse Code Decoder</span></nav>
 <h1>Morse Code Decoder</h1>
 <p class="lede">A Morse code decoder converts sequences of dots and dashes into readable letters, numbers, and supported punctuation. Paste your message below to reveal its meaning — messy pastes are welcome, because this decoder first normalises bullet dots, long dashes and stray bars, then shows you exactly what it read.</p>
+
 <nav class="tabs" role="tablist" aria-label="Morse tools"><a class="tab" role="tab" aria-selected="false" href="../">Translator</a><a class="tab" role="tab" aria-selected="false" href="../morse-code-to-text/">Morse to Text</a><a class="tab" role="tab" aria-selected="false" href="../text-to-morse-code/">Text to Morse</a><a class="tab" role="tab" aria-selected="false" href="../morse-code-chart/">Chart</a><a class="tab" role="tab" aria-selected="true" href="../morse-code-decoder/">Decoder</a><a class="tab" role="tab" aria-selected="false" href="../morse-code-encoder/">Encoder</a><a class="tab" role="tab" aria-selected="false" href="../morse-code-practice/">Practice</a><a class="tab" role="tab" aria-selected="false" href="../your-name-in-morse-code/">Your Name</a><a class="tab" role="tab" aria-selected="false" href="../sos-in-morse-code/">SOS</a></nav>
 <section class="tool-card" data-mode="decoder" aria-label="Morse to text tool">
  <div class="tool-grid">
@@ -283,8 +290,8 @@ var bar=document.getElementById("cookie-bar");bar.hidden=false;
 function choose(v){try{localStorage.setItem(k,v);}catch(e){}bar.hidden=true;}
 document.getElementById("cookie-accept").addEventListener("click",function(){choose("accepted");});
 document.getElementById("cookie-decline").addEventListener("click",function(){choose("declined");});})();</script>
-<script src="../assets/morse.js?v=20261228a"></script>
-<script src="../assets/tool.js?v=20261228a"></script>
-<script src="../assets/header.js?v=20261228a"></script>
+<script src="../assets/morse.js?v=20261228b"></script>
+<script src="../assets/tool.js?v=20261228b"></script>
+<script src="../assets/header.js?v=20261228b"></script>
 </body>
 </html>
