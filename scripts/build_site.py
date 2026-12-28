@@ -546,7 +546,7 @@ def render(page):
     slug = page["slug"]
     p = prefix(slug)
     title, desc = page["title"], page["desc"]
-    logo_url = f"{p}assets/logo.svg" if PLACEHOLDER else f"{BASE}/assets/logo.svg"
+    logo_url = f"{p}icon-512.png" if PLACEHOLDER else f"{BASE}/icon-512.png"
     og_url_schema = (f"{p}assets/og-image.svg" if PLACEHOLDER
                      else f"{BASE}/assets/og-image.svg")
     schemas = [{
@@ -630,8 +630,12 @@ def render(page):
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="theme-color" content="#171e3d">
+<link rel="icon" href="{p}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="{p}icon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="{p}icon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="{p}icon-192.png">
 <link rel="icon" href="{p}assets/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="{p}assets/logo.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="{p}apple-touch-icon.png">
 <link rel="manifest" href="{p}manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2550,9 +2554,11 @@ def main():
         "description": "Text to Morse and Morse to text, with sound, in your browser.",
         "start_url": ".", "display": "standalone",
         "background_color": "#eef2fb", "theme_color": "#171e3d",
-        "icons": [{"src": "assets/favicon.svg", "sizes": "any",
-                   "type": "image/svg+xml", "purpose": "any"},
-                  {"src": "assets/logo.svg", "sizes": "any",
+        "icons": [{"src": "icon-192.png", "sizes": "192x192",
+                   "type": "image/png", "purpose": "any"},
+                  {"src": "icon-512.png", "sizes": "512x512",
+                   "type": "image/png", "purpose": "any"},
+                  {"src": "assets/favicon.svg", "sizes": "any",
                    "type": "image/svg+xml", "purpose": "any"}],
     }
     with open(os.path.join(ROOT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
