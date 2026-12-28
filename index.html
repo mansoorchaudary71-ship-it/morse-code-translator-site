@@ -17,16 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261227b">
+<link rel="stylesheet" href="assets/style.css?v=20261228a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Morse Code Translator", "logo": {"@type": "ImageObject", "url": "assets/logo.svg"}, "image": "assets/og-image.svg"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code Translator — Text to Morse & Morse to Text with Sound", "description": "Translate text to Morse code and Morse code back to text, then hear it played aloud. Free, instant, private — everything runs in your browser.", "dateModified": "2026-12-26", "primaryImageOfPage": {"@type": "ImageObject", "url": "assets/og-image.svg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code Translator — Text to Morse & Morse to Text with Sound", "description": "Translate text to Morse code and Morse code back to text, then hear it played aloud. Free, instant, private — everything runs in your browser.", "dateModified": "2026-12-28", "primaryImageOfPage": {"@type": "ImageObject", "url": "assets/og-image.svg"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Morse Code Translator", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "image": "assets/og-image.svg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a Morse Code Translator?", "acceptedAnswer": {"@type": "Answer", "text": "A Morse Code Translator is an online tool that converts written text into Morse code and Morse code into readable text. It uses combinations of short signals (dots or dits) and long signals (dashes or dahs) to represent characters. It is useful for learning, decoding messages, and understanding radio communication."}}, {"@type": "Question", "name": "How do you translate text into Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Type your message into the text box of the translator. The tool replaces each supported letter, number, or punctuation mark with its International Morse Code pattern as you type. For example, the word CAT becomes -.-. .- -. You can then copy the converted sequence or press play to hear it."}}, {"@type": "Question", "name": "How do you decode Morse code into English?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the Morse sequence into the Morse box. Separate individual letters with spaces and use a slash to indicate word boundaries. For example, ... --- ... represents SOS. The decoder identifies each pattern and converts it into its corresponding character."}}, {"@type": "Question", "name": "What do dots and dashes mean in Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Dots and dashes represent short and long signals. A dot is one basic time unit, while a dash lasts three time units. The gap between elements of the same letter is one unit, between letters is three units, and between words is seven units in standard timing."}}, {"@type": "Question", "name": "Is Morse code still used today?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Morse code is still used in amateur radio, training, signaling, and some specialized communication applications. Radio operators can transmit it using sound, light, or other signals. Its simplicity makes it useful in situations where short and long signals can be distinguished reliably."}}, {"@type": "Question", "name": "How fast can someone send Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "Morse code speed is measured in WPM (words per minute). The PARIS standard is commonly used to calculate this speed because it provides a consistent reference word. Beginners often start slowly and increase their speed as they improve recognition and timing."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site" data-site-header data-root="./" data-search-index="assets/search-index.json?v=20261227b"><div class="header-in">
+<header class="site" data-site-header data-root="./" data-search-index="assets/search-index.json?v=20261228a"><div class="header-in">
 <a class="logo" href="./" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="assets/logo.svg" alt="" width="42" height="42">
 <span class="logo-text">Morse Code <span>Translator</span><small>Text ⇄ Morse · with sound</small></span></a>
@@ -69,11 +69,20 @@
     <input type="range" id="wpm" min="5" max="40" step="1" value="15"></div>
   <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
     <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+  <div class="control"><label for="volume">Volume <output id="volume-out"></output></label>
+    <input type="range" id="volume" min="10" max="100" step="5" value="70"></div>
+  <div class="control"><label for="farnsworth">Letter spacing (Farnsworth) <output id="farnsworth-out"></output></label>
+    <input type="range" id="farnsworth" min="5" max="40" step="1" value="15"></div>
 </div>
  
 <div class="tool-actions">
   <button type="button" class="btn brass" id="play-btn">Play sound</button>
   <button type="button" class="btn ghost" id="stop-btn" disabled>Stop</button>
+  <button type="button" class="btn ghost" id="repeat-btn" aria-pressed="false">Repeat: off</button>
+  <button type="button" class="btn ghost" id="flash-screen-btn">Flash light</button>
+  <button type="button" class="btn ghost" id="vibrate-btn">Vibrate</button>
+  <button type="button" class="btn ghost" id="wav-btn">Download WAV</button>
+  <button type="button" class="btn ghost" id="share-btn">Share link</button>
   <button type="button" class="btn" id="copy-morse">Copy Morse</button>
   <button type="button" class="btn ghost" id="copy-text">Copy text</button>
   <button type="button" class="btn ghost" id="download-btn">Download .txt</button>
@@ -81,6 +90,9 @@
   <button type="button" class="btn ghost" id="clear-btn">Clear</button>
  </div>
  <div class="stats" id="stats" aria-label="Message statistics"></div>
+ <p class="privacy-note">Hear it, flash it as a full-screen light (kept slow for safety),
+ feel it as vibration on supported phones, repeat it, download it as a WAV sound file,
+ or copy a share link — everything is made in your browser; nothing you type is sent anywhere.</p>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>
 </section>
 <div class="hero-stats" aria-label="Site facts">
@@ -290,6 +302,7 @@ International Morse Code.</p>
 <p class="keep-desc">The distress signal: sound, light, and the real history.</p>
 <span class="ptags"><span class="ptag">Distress signal</span><span class="ptag">Free · in-browser</span></span>
 <div class="keep-btns"><a class="keep-cta" href="sos-in-morse-code/">Open tool <span class="arr">→</span></a></div></div></article></div></div></aside>
+
 <footer class="site"><div class="wrap">
 <div class="footer-grid">
 <div><div class="footer-brand"><img class="footer-logo" src="assets/logo.svg" alt="" width="44" height="44"><h3>Morse Code Translator</h3></div>
@@ -323,8 +336,8 @@ var bar=document.getElementById("cookie-bar");bar.hidden=false;
 function choose(v){try{localStorage.setItem(k,v);}catch(e){}bar.hidden=true;}
 document.getElementById("cookie-accept").addEventListener("click",function(){choose("accepted");});
 document.getElementById("cookie-decline").addEventListener("click",function(){choose("declined");});})();</script>
-<script src="assets/morse.js"></script>
-<script src="assets/tool.js"></script>
-<script src="assets/header.js?v=20261227b"></script>
+<script src="assets/morse.js?v=20261228a"></script>
+<script src="assets/tool.js?v=20261228a"></script>
+<script src="assets/header.js?v=20261228a"></script>
 </body>
 </html>

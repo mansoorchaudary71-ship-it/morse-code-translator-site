@@ -18,8 +18,8 @@ import shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://example.com"  # TODO(domain): replace, then re-run
 PLACEHOLDER = "example.com" in BASE
-DATE = "2026-12-26"
-ASSET_V = "20261227c"  # cache-bust for style.css/header.js/search index
+DATE = "2026-12-28"
+ASSET_V = "20261228a"  # cache-bust for style.css/header.js/search index
 PHONE_DISPLAY = "+92 305 5728945"
 PHONE_TEL = "+923055728945"
 WHATSAPP = "https://wa.me/923055728945"
@@ -101,6 +101,10 @@ def audio_controls(wpm=15, pitch=600):
     <input type="range" id="wpm" min="5" max="40" step="1" value="{wpm}"></div>
   <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
     <input type="range" id="pitch" min="400" max="900" step="10" value="{pitch}"></div>
+  <div class="control"><label for="volume">Volume <output id="volume-out"></output></label>
+    <input type="range" id="volume" min="10" max="100" step="5" value="70"></div>
+  <div class="control"><label for="farnsworth">Letter spacing (Farnsworth) <output id="farnsworth-out"></output></label>
+    <input type="range" id="farnsworth" min="5" max="40" step="1" value="{wpm}"></div>
 </div>"""
 
 
@@ -108,7 +112,12 @@ def play_buttons(play_label="Play sound"):
     return f"""
 <div class="tool-actions">
   <button type="button" class="btn brass" id="play-btn">{play_label}</button>
-  <button type="button" class="btn ghost" id="stop-btn" disabled>Stop</button>"""
+  <button type="button" class="btn ghost" id="stop-btn" disabled>Stop</button>
+  <button type="button" class="btn ghost" id="repeat-btn" aria-pressed="false">Repeat: off</button>
+  <button type="button" class="btn ghost" id="flash-screen-btn">Flash light</button>
+  <button type="button" class="btn ghost" id="vibrate-btn">Vibrate</button>
+  <button type="button" class="btn ghost" id="wav-btn">Download WAV</button>
+  <button type="button" class="btn ghost" id="share-btn">Share link</button>"""
 
 
 def tool_markup(mode):
@@ -130,6 +139,9 @@ def tool_markup(mode):
   <button type="button" class="btn ghost" id="clear-btn">Clear</button>
  </div>
  <div class="stats" id="stats" aria-label="Message statistics"></div>
+ <p class="privacy-note">Hear it, flash it as a full-screen light (kept slow for safety),
+ feel it as vibration on supported phones, repeat it, download it as a WAV sound file,
+ or copy a share link — everything is made in your browser; nothing you type is sent anywhere.</p>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>
 </section>"""
     if mode in ("to-text", "decoder"):
@@ -149,9 +161,13 @@ def tool_markup(mode):
   <div class="field"><label for="out-text">Decoded text</label>
     <textarea id="out-text" readonly placeholder="Your decoded message appears here"></textarea></div>
  </div>{extra}
+ <div class="field" style="margin-top:14px"><label for="audio-file">Decode a Morse audio file
+   <span class="hint">— WAV, MP3 or other browser-playable recording of clean beeps; processed on your device, never uploaded</span></label>
+  <input type="file" id="audio-file" accept="audio/*"></div>
  {audio_controls()}
  {play_buttons()}
   <button type="button" class="btn" id="copy-btn">Copy decoded text</button>
+  <button type="button" class="btn ghost" id="tap-btn" aria-label="Tap key: press briefly for a dot, hold for a dash">Tap key (hold = dash)</button>
   {sample}
   <button type="button" class="btn ghost" id="clear-btn">Clear</button>
  </div>
@@ -183,6 +199,10 @@ def tool_markup(mode):
     <input type="range" id="wpm" min="5" max="40" step="1" value="15"></div>
   <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
     <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+  <div class="control"><label for="volume">Volume <output id="volume-out"></output></label>
+    <input type="range" id="volume" min="10" max="100" step="5" value="70"></div>
+  <div class="control"><label for="farnsworth">Letter spacing (Farnsworth) <output id="farnsworth-out"></output></label>
+    <input type="range" id="farnsworth" min="5" max="40" step="1" value="15"></div>
  </div>
  {play_buttons()}
   <button type="button" class="btn" id="copy-btn">Copy Morse</button>
@@ -211,6 +231,7 @@ def tool_markup(mode):
    <span class="hint">— type a letter, a name like “quebec”, or part of a code</span></label>
   <input type="text" id="chart-search" placeholder="Search the chart…" autocomplete="off"></div>
  {audio_controls()}
+ <div class="tool-actions"><button type="button" class="btn ghost" id="print-chart-btn">Print chart</button></div>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>
  <h3>Letters A–Z</h3><div class="chart-grid">{cells(TABLE)}</div>
  <h3>Numbers 0–9</h3><div class="chart-grid">{cells(DIGITS)}</div>
@@ -236,6 +257,10 @@ def tool_markup(mode):
     <input type="range" id="wpm" min="5" max="40" step="1" value="15"></div>
   <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
     <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+  <div class="control"><label for="volume">Volume <output id="volume-out"></output></label>
+    <input type="range" id="volume" min="10" max="100" step="5" value="70"></div>
+  <div class="control"><label for="farnsworth">Letter spacing (Farnsworth) <output id="farnsworth-out"></output></label>
+    <input type="range" id="farnsworth" min="5" max="40" step="1" value="15"></div>
  </div>
  <p id="quiz-prompt" style="font-size:1.1rem;font-weight:600;color:var(--teal2)">Listen, then choose what you heard.</p>
  <div class="quiz-options" id="quiz-options"></div>
@@ -585,8 +610,8 @@ def render(page):
     og_img = ("" if PLACEHOLDER else
               f'\n<meta property="og:image" content="{BASE}/assets/og-image.svg">')
     tool = (tool_tabs(slug) + tool_markup(page["mode"])) if page.get("mode") else ""
-    scripts = (f'\n<script src="{p}assets/morse.js"></script>'
-               f'\n<script src="{p}assets/tool.js"></script>') if page.get("mode") else ""
+    scripts = (f'\n<script src="{p}assets/morse.js?v={ASSET_V}"></script>'
+               f'\n<script src="{p}assets/tool.js?v={ASSET_V}"></script>') if page.get("mode") else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

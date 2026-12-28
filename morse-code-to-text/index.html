@@ -17,16 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261227c">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Morse Code Translator", "logo": {"@type": "ImageObject", "url": "../assets/logo.svg"}, "image": "../assets/og-image.svg"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code to Text — Convert Dots and Dashes into Readable Text", "description": "Paste Morse code and read it as plain text instantly. Handles slashes, extra spaces and common dot/dash variants, and flags any group it cannot decode.", "dateModified": "2026-12-26", "primaryImageOfPage": {"@type": "ImageObject", "url": "../assets/og-image.svg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Morse Code to Text — Convert Dots and Dashes into Readable Text", "description": "Paste Morse code and read it as plain text instantly. Handles slashes, extra spaces and common dot/dash variants, and flags any group it cannot decode.", "dateModified": "2026-12-28", "primaryImageOfPage": {"@type": "ImageObject", "url": "../assets/og-image.svg"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Morse Code to Text", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "image": "../assets/og-image.svg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I convert Morse code to text?", "acceptedAnswer": {"@type": "Answer", "text": "Paste the Morse code sequence into the Morse box above. Keep spaces between letters and use a slash between words, and the decoded message appears in the text box as you type — there is no convert button. If the result contains � symbols, check the groups named under the boxes."}}, {"@type": "Question", "name": "What do spaces mean in Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "In written Morse code, spaces separate individual characters so the decoder can identify each letter or number. A slash, three spaces or a line break marks the gap between words. Correct spacing is essential because a continuous string of dots and dashes can be ambiguous."}}, {"@type": "Question", "name": "Can Morse code be translated into numbers?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. International Morse Code includes patterns for all ten digits, from 0 to 9. For example, ..... represents 5, while ----- represents 0. This converter decodes digits along with letters and supported punctuation."}}, {"@type": "Question", "name": "Can I decode Morse code without knowing the alphabet?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You do not need to memorise the Morse code alphabet to decode a message. Enter the correctly formatted sequence and the converter matches each dots-and-dashes pattern to its character. An alphabet chart can help you learn the patterns over time."}}, {"@type": "Question", "name": "Why is my Morse code translation incorrect?", "acceptedAnswer": {"@type": "Answer", "text": "Incorrect output usually comes from missing spaces, misplaced dots or dashes, or a group that matches no character. Check that every letter is separated properly and word separators are clear, and compare unfamiliar patterns with an International Morse Code chart."}}, {"@type": "Question", "name": "Is Morse code still used for communication?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Morse code remains in use in amateur radio — where it is called CW — and in specialised signalling. It can be sent by sound, light or radio, and its simplicity keeps it useful where short and long signals can be told apart reliably."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "Morse Code to Text"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261227c"><div class="header-in">
+<header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261228a"><div class="header-in">
 <a class="logo" href="../" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="../assets/logo.svg" alt="" width="42" height="42">
 <span class="logo-text">Morse Code <span>Translator</span><small>Text ⇄ Morse · with sound</small></span></a>
@@ -63,18 +63,31 @@
   <div class="field"><label for="out-text">Decoded text</label>
     <textarea id="out-text" readonly placeholder="Your decoded message appears here"></textarea></div>
  </div>
+ <div class="field" style="margin-top:14px"><label for="audio-file">Decode a Morse audio file
+   <span class="hint">— WAV, MP3 or other browser-playable recording of clean beeps; processed on your device, never uploaded</span></label>
+  <input type="file" id="audio-file" accept="audio/*"></div>
  
 <div class="controls">
   <div class="control"><label for="wpm">Speed <output id="wpm-out"></output></label>
     <input type="range" id="wpm" min="5" max="40" step="1" value="15"></div>
   <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
     <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+  <div class="control"><label for="volume">Volume <output id="volume-out"></output></label>
+    <input type="range" id="volume" min="10" max="100" step="5" value="70"></div>
+  <div class="control"><label for="farnsworth">Letter spacing (Farnsworth) <output id="farnsworth-out"></output></label>
+    <input type="range" id="farnsworth" min="5" max="40" step="1" value="15"></div>
 </div>
  
 <div class="tool-actions">
   <button type="button" class="btn brass" id="play-btn">Play sound</button>
   <button type="button" class="btn ghost" id="stop-btn" disabled>Stop</button>
+  <button type="button" class="btn ghost" id="repeat-btn" aria-pressed="false">Repeat: off</button>
+  <button type="button" class="btn ghost" id="flash-screen-btn">Flash light</button>
+  <button type="button" class="btn ghost" id="vibrate-btn">Vibrate</button>
+  <button type="button" class="btn ghost" id="wav-btn">Download WAV</button>
+  <button type="button" class="btn ghost" id="share-btn">Share link</button>
   <button type="button" class="btn" id="copy-btn">Copy decoded text</button>
+  <button type="button" class="btn ghost" id="tap-btn" aria-label="Tap key: press briefly for a dot, hold for a dash">Tap key (hold = dash)</button>
   <button type="button" class="btn ghost" id="sample-btn">Load sample</button>
   <button type="button" class="btn ghost" id="clear-btn">Clear</button>
  </div>
@@ -267,8 +280,8 @@ var bar=document.getElementById("cookie-bar");bar.hidden=false;
 function choose(v){try{localStorage.setItem(k,v);}catch(e){}bar.hidden=true;}
 document.getElementById("cookie-accept").addEventListener("click",function(){choose("accepted");});
 document.getElementById("cookie-decline").addEventListener("click",function(){choose("declined");});})();</script>
-<script src="../assets/morse.js"></script>
-<script src="../assets/tool.js"></script>
-<script src="../assets/header.js?v=20261227c"></script>
+<script src="../assets/morse.js?v=20261228a"></script>
+<script src="../assets/tool.js?v=20261228a"></script>
+<script src="../assets/header.js?v=20261228a"></script>
 </body>
 </html>

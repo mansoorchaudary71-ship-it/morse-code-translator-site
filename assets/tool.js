@@ -14,7 +14,10 @@
     if (audioCtx.state === "suspended") audioCtx.resume();
     return audioCtx;
   }
+  var flashOverlay = null;
   function stopPlayback() {
+    if (navigator.vibrate) navigator.vibrate(0);
+    if (flashOverlay) { flashOverlay.remove(); flashOverlay = null; }
     if (!current) return;
     current.timers.forEach(clearTimeout);
     try { current.osc.stop(); } catch (e) { /* already stopped */ }
@@ -25,7 +28,7 @@
   function playMorse(morse, opts) {
     opts = opts || {};
     stopPlayback();
-    var events = M.schedule(morse, { prosign: !!opts.prosign });
+    var events = M.schedule(morse, { prosign: !!opts.prosign, wpm: opts.wpm || 15, farnsworthWpm: opts.farnsworthWpm });
     if (!events.length) { if (opts.onDone) opts.onDone(false); return; }
     var ac = ctx(), unit = M.unitMs(opts.wpm || 15) / 1000;
     var osc = ac.createOscillator(), gain = ac.createGain();
@@ -38,8 +41,8 @@
       var dur = ev.units * unit;
       if (ev.on) {
         gain.gain.setValueAtTime(0, t);
-        gain.gain.linearRampToValueAtTime(0.22, t + 0.005);
-        gain.gain.setValueAtTime(0.22, t + Math.max(0.006, dur - 0.005));
+        gain.gain.linearRampToValueAtTime(opts.volume != null ? opts.volume : 0.22, t + 0.005);
+        gain.gain.setValueAtTime(opts.volume != null ? opts.volume : 0.22, t + Math.max(0.006, dur - 0.005));
         gain.gain.linearRampToValueAtTime(0, t + dur);
       }
       if (opts.onSignal) {
@@ -104,12 +107,15 @@
       if (!M.normalizeMorse(morse)) { setStatus(statusEl, "Nothing to play yet.", "err"); return; }
       play.disabled = true; if (stop) stop.disabled = false;
       setStatus(statusEl, "Playing…");
-      var opts = getOpts ? getOpts() : {};
-      opts.onDone = function (finished) {
-        play.disabled = false; if (stop) stop.disabled = true;
-        setStatus(statusEl, finished ? "Finished playing." : "Stopped.", finished ? "ok" : "");
-      };
-      playMorse(morse, opts);
+      (function run() {
+        var opts = getOpts ? getOpts() : {};
+        opts.onDone = function (finished) {
+          if (finished && repeatOn) { setStatus(statusEl, "Repeating… press Stop to end."); run(); return; }
+          play.disabled = false; if (stop) stop.disabled = true;
+          setStatus(statusEl, finished ? "Finished playing." : "Stopped.", finished ? "ok" : "");
+        };
+        playMorse(morse, opts);
+      })();
     });
     if (stop) stop.addEventListener("click", stopPlayback);
   }
@@ -124,14 +130,119 @@
       '<span class="stat">about <b>' + s.seconds.toFixed(1) + " s</b> to send</span>";
   }
 
+
+  /* ---------- repeat / flash / vibrate / WAV / share ---------- */
+  var repeatOn = false;
+  function flashScreen(morse, statusEl) {
+    stopPlayback();
+    if (!M.normalizeMorse(morse)) { setStatus(statusEl, "Nothing to flash yet.", "err"); return; }
+    var ov = document.createElement("div");
+    ov.className = "flash-overlay"; ov.setAttribute("role", "button");
+    ov.setAttribute("aria-label", "Flashing Morse light. Activate to stop.");
+    ov.tabIndex = 0;
+    ov.innerHTML = '<span class="flash-hint">Flashing slowly for safety — tap or press Esc to stop</span>';
+    document.body.appendChild(ov); flashOverlay = ov;
+    var events = M.schedule(morse, {});
+    var unit = M.unitMs(6), at = 250, timers = []; /* 6 WPM safety cap */
+    events.forEach(function (ev) {
+      timers.push(setTimeout(function () { ov.classList.toggle("on", !!ev.on); }, at));
+      at += ev.units * unit;
+    });
+    timers.push(setTimeout(function () {
+      stopPlayback(); setStatus(statusEl, "Flash finished.", "ok");
+    }, at + 100));
+    current = { osc: { stop: function () {} }, timers: timers, onDone: function () {} };
+    function end() { stopPlayback(); setStatus(statusEl, "Flash stopped."); }
+    ov.addEventListener("click", end);
+    ov.addEventListener("keydown", function (e) { if (e.key === "Escape" || e.key === "Enter") end(); });
+    ov.focus();
+    setStatus(statusEl, "Flashing at a safe slow speed. Tap the screen to stop.");
+  }
+  function vibrateMorse(morse, statusEl) {
+    if (!navigator.vibrate) {
+      setStatus(statusEl, "This browser/phone does not support vibration (iPhones block it for websites).", "err");
+      return;
+    }
+    if (!M.normalizeMorse(morse)) { setStatus(statusEl, "Nothing to vibrate yet.", "err"); return; }
+    var unit = M.unitMs(Math.min(getWpm() || 15, 20));
+    var pattern = M.schedule(morse, {}).map(function (ev) { return Math.round(ev.units * unit); });
+    navigator.vibrate(pattern);
+    setStatus(statusEl, "Vibrating the message — short buzz = dot, long buzz = dash.", "ok");
+  }
+  function downloadWav(morse, statusEl) {
+    if (!M.normalizeMorse(morse)) { setStatus(statusEl, "Nothing to download yet.", "err"); return; }
+    var opts = audioOpts();
+    var events = M.schedule(morse, { wpm: opts.wpm, farnsworthWpm: opts.farnsworthWpm });
+    var unit = M.unitMs(opts.wpm) / 1000, rate = 22050;
+    var total = events.reduce(function (a, e) { return a + e.units; }, 0) * unit + 0.2;
+    if (total > 600) { setStatus(statusEl, "Message is over 10 minutes of audio — shorten it or raise the speed.", "err"); return; }
+    var frames = Math.ceil(total * rate);
+    var buf = new ArrayBuffer(44 + frames * 2), view = new DataView(buf);
+    function wstr(off, str) { for (var i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); }
+    wstr(0, "RIFF"); view.setUint32(4, 36 + frames * 2, true); wstr(8, "WAVEfmt ");
+    view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+    view.setUint32(24, rate, true); view.setUint32(28, rate * 2, true);
+    view.setUint16(32, 2, true); view.setUint16(34, 16, true);
+    wstr(36, "data"); view.setUint32(40, frames * 2, true);
+    var t = 0.1, amp = Math.min(0.9, (opts.volume || 0.22) * 3);
+    events.forEach(function (ev) {
+      var dur = ev.units * unit;
+      if (ev.on) {
+        var start = Math.floor(t * rate), end = Math.floor((t + dur) * rate);
+        for (var i = start; i < end && i < frames; i++) {
+          var fade = Math.min(1, (i - start) / (rate * 0.005), (end - i) / (rate * 0.005));
+          var sample = Math.sin(2 * Math.PI * opts.pitch * (i / rate)) * amp * Math.max(0, fade);
+          view.setInt16(44 + i * 2, Math.max(-32767, Math.min(32767, sample * 32767)), true);
+        }
+      }
+      t += dur;
+    });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    a.download = "morse-code.wav";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    setStatus(statusEl, "Downloaded morse-code.wav (" + total.toFixed(1) + " seconds).", "ok");
+  }
+  function shareLink(text, morse, statusEl) {
+    var payload = text && text.trim() ? "t=" + encodeURIComponent(text.trim())
+      : "m=" + encodeURIComponent(morse || "");
+    if (payload.length < 3) { setStatus(statusEl, "Type a message first, then share it.", "err"); return; }
+    var url = location.origin + location.pathname + "#" + payload;
+    copyText(url, statusEl, "Share link copied");
+  }
+  function wireExtras(getMorse, getText, statusEl) {
+    var rb = $("repeat-btn");
+    if (rb) rb.addEventListener("click", function () {
+      repeatOn = !repeatOn;
+      rb.setAttribute("aria-pressed", String(repeatOn));
+      rb.textContent = "Repeat: " + (repeatOn ? "on" : "off");
+      setStatus(statusEl, repeatOn ? "Repeat on — playback will loop until you press Stop." : "Repeat off.");
+    });
+    if ($("flash-screen-btn")) $("flash-screen-btn").addEventListener("click", function () { flashScreen(getMorse(), statusEl); });
+    if ($("vibrate-btn")) $("vibrate-btn").addEventListener("click", function () { vibrateMorse(getMorse(), statusEl); });
+    if ($("wav-btn")) $("wav-btn").addEventListener("click", function () { downloadWav(getMorse(), statusEl); });
+    if ($("share-btn")) $("share-btn").addEventListener("click", function () { shareLink(getText(), getMorse(), statusEl); });
+  }
+  function sharedPayload() {
+    var h = location.hash.replace(/^#/, "");
+    if (h.indexOf("t=") === 0) return { text: decodeURIComponent(h.slice(2)) };
+    if (h.indexOf("m=") === 0) return { morse: decodeURIComponent(h.slice(2)) };
+    return null;
+  }
+
   var card = document.querySelector("[data-mode]");
   if (!card) return;
   var mode = card.getAttribute("data-mode");
   var status = $("tool-status");
   var getWpm = bindRange("wpm", "wpm-out", " WPM");
   var getPitch = bindRange("pitch", "pitch-out", " Hz");
+  var getVolume = bindRange("volume", "volume-out", "%");
+  var getFarnsworth = bindRange("farnsworth", "farnsworth-out", " WPM");
   function audioOpts(extra) {
-    var o = { wpm: getWpm() || 15, pitch: getPitch() || 600 };
+    var o = { wpm: getWpm() || 15, pitch: getPitch() || 600,
+      volume: ((getVolume() || 70) / 100) * 0.32,
+      farnsworthWpm: getFarnsworth() || null };
     if (extra) for (var k in extra) o[k] = extra[k];
     return o;
   }
@@ -173,7 +284,11 @@
       inText.value = "What hath God wrought"; fromText();
       setStatus(status, "Sample loaded — the first US telegraph message, 1844.", "ok");
     });
-    fromText();
+    wireExtras(function () { return outMorse.value; }, function () { return inText.value; }, status);
+    var shared = sharedPayload();
+    if (shared && shared.text) { inText.value = shared.text; fromText(); }
+    else if (shared && shared.morse) { outMorse.value = shared.morse; fromMorse(); }
+    else fromText();
   }
 
   /* ---------- one-direction pages ---------- */
@@ -203,6 +318,65 @@
     if ($("sample-btn")) $("sample-btn").addEventListener("click", function () {
       inM.value = ".... . .-.. .-.. --- / .-- --- .-. .-.. -.."; decodeNow();
     });
+    wireExtras(function () { return inM.value; }, function () { return outT.value; }, status);
+    /* Tap key: short press = dot, long press = dash; pauses add spaces. */
+    var tapBtn = $("tap-btn");
+    if (tapBtn) {
+      var pressAt = 0, letterTimer = null, wordTimer = null;
+      function tapDown(e) {
+        if (e.repeat) return;
+        e.preventDefault(); pressAt = Date.now();
+        clearTimeout(letterTimer); clearTimeout(wordTimer);
+        tapBtn.classList.add("tapping");
+      }
+      function tapUp() {
+        if (!pressAt) return;
+        var held = Date.now() - pressAt; pressAt = 0;
+        tapBtn.classList.remove("tapping");
+        inM.value = inM.value + (held >= 220 ? "-" : ".");
+        decodeNow();
+        letterTimer = setTimeout(function () {
+          if (!/\s$/.test(inM.value)) { inM.value += " "; decodeNow(); }
+          wordTimer = setTimeout(function () {
+            inM.value = inM.value.replace(/\s+$/, "") + " / "; decodeNow();
+          }, 1100);
+        }, 750);
+      }
+      tapBtn.addEventListener("pointerdown", tapDown);
+      tapBtn.addEventListener("pointerup", tapUp);
+      tapBtn.addEventListener("pointerleave", tapUp);
+      tapBtn.addEventListener("keydown", function (e) { if (e.key === " " || e.key === "Enter") tapDown(e); });
+      tapBtn.addEventListener("keyup", function (e) { if (e.key === " " || e.key === "Enter") tapUp(); });
+    }
+    /* Audio-file decoder: clean beeps -> Morse, entirely on-device. */
+    var audioFile = $("audio-file");
+    if (audioFile) audioFile.addEventListener("change", function () {
+      var file = audioFile.files && audioFile.files[0];
+      if (!file) return;
+      setStatus(status, "Reading " + file.name + " on your device…");
+      file.arrayBuffer().then(function (buf) {
+        return ctx().decodeAudioData(buf);
+      }).then(function (audio) {
+        var ch = audio.getChannelData(0), mono = ch;
+        if (audio.numberOfChannels > 1) {
+          var ch2 = audio.getChannelData(1);
+          mono = new Float32Array(ch.length);
+          for (var i = 0; i < ch.length; i++) mono[i] = (ch[i] + ch2[i]) / 2;
+        }
+        var morse = M.analyzeSamples(mono, audio.sampleRate);
+        if (!morse) {
+          setStatus(status, "No clear Morse beeps found in that file. Try a clean recording with a steady tone and quiet background.", "err");
+          return;
+        }
+        inM.value = morse; decodeNow();
+        setStatus(status, "Decoded from audio: " + outT.value + "  (check the dots and dashes — noisy recordings can mislead).", "ok");
+      }).catch(function () {
+        setStatus(status, "That file could not be read as audio in this browser. Try WAV or MP3.", "err");
+      });
+    });
+    var shared2 = sharedPayload();
+    if (shared2 && shared2.morse) { inM.value = shared2.morse; }
+    else if (shared2 && shared2.text) { inM.value = M.encode(shared2.text).morse; }
     decodeNow();
   }
 
@@ -244,6 +418,10 @@
     $("clear-btn").addEventListener("click", function () {
       stopPlayback(); inT.value = ""; encodeNow(); inT.focus();
     });
+    wireExtras(function () { return outM.value; }, function () { return inT.value; }, status);
+    var shared3 = sharedPayload();
+    if (shared3 && shared3.text) inT.value = shared3.text;
+    else if (shared3 && shared3.morse) inT.value = M.decode(shared3.morse).text;
     encodeNow();
   }
 
@@ -259,6 +437,7 @@
         playMorse(code, audioOpts());
       });
     });
+    if ($("print-chart-btn")) $("print-chart-btn").addEventListener("click", function () { window.print(); });
     if (search) search.addEventListener("input", function () {
       var q = search.value.trim().toLowerCase(), shown = 0;
       cells.forEach(function (cell) {
@@ -382,6 +561,10 @@
       downloadTxt("my-name-in-morse.txt",
         nameIn.value.trim() + "\n" + M.encode(nameIn.value).morse + "\n", status);
     });
+    wireExtras(function () { return M.encode(nameIn.value).morse; },
+      function () { return nameIn.value; }, status);
+    var shared4 = sharedPayload();
+    if (shared4 && shared4.text) nameIn.value = shared4.text;
     renderName();
   }
 
@@ -411,5 +594,6 @@
     $("copy-btn").addEventListener("click", function () {
       copyText("...---...", status, "SOS copied (written as one unbroken signal)");
     });
+    wireExtras(function () { return M.SOS; }, function () { return "SOS"; }, status);
   }
 })();

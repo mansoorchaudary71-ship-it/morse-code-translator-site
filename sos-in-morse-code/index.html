@@ -17,16 +17,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261227c">
+<link rel="stylesheet" href="../assets/style.css?v=20261228a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Morse Code Translator", "logo": {"@type": "ImageObject", "url": "../assets/logo.svg"}, "image": "../assets/og-image.svg"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SOS in Morse Code: Meaning, Pattern, and How to Send It", "description": "SOS in Morse code is ...---... — three dots, three dashes and three dots sent as one continuous distress signal. Hear it, flash it, and learn its real history.", "dateModified": "2026-12-26", "primaryImageOfPage": {"@type": "ImageObject", "url": "../assets/og-image.svg"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "SOS in Morse Code: Meaning, Pattern, and How to Send It", "description": "SOS in Morse code is ...---... — three dots, three dashes and three dots sent as one continuous distress signal. Hear it, flash it, and learn its real history.", "dateModified": "2026-12-28", "primaryImageOfPage": {"@type": "ImageObject", "url": "../assets/og-image.svg"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "SOS in Morse Code", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "browserRequirements": "Requires JavaScript", "image": "../assets/og-image.svg", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is SOS in Morse code?", "acceptedAnswer": {"@type": "Answer", "text": "SOS is ...---... in Morse code: three short signals, three long signals and three short signals. The sequence is transmitted continuously, without the usual gaps between letters. It is an internationally recognised distress signal indicating that urgent assistance is needed."}}, {"@type": "Question", "name": "Why is SOS written as three dots, three dashes, and three dots?", "acceptedAnswer": {"@type": "Answer", "text": "The pattern is distinctive and relatively easy to recognise. In International Morse Code, S is three dots and O is three dashes. Joined without letter gaps, they form a memorable rhythm that can be sent by radio, light or sound and identified through interference."}}, {"@type": "Question", "name": "Does SOS stand for Save Our Souls or Save Our Ship?", "acceptedAnswer": {"@type": "Answer", "text": "No. Those are popular phrases associated with SOS, not its original meaning. The signal was selected because its Morse pattern is distinctive and easy to transmit and recognise. It communicates a request for urgent help rather than spelling out a particular sentence."}}, {"@type": "Question", "name": "Should SOS have spaces between the letters?", "acceptedAnswer": {"@type": "Answer", "text": "For learning, SOS is sometimes displayed as ... --- ... to show the individual letters. The standard distress signal, however, is transmitted as one continuous sequence: ...---... . The normal letter gaps are omitted so it is recognised as a single signal."}}, {"@type": "Question", "name": "Can SOS be sent with a flashlight?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Give three short flashes, then three longer flashes, and finish with three short flashes. Each long flash should last about three times as long as a short one. Pause briefly, repeat when appropriate, and use emergency services whenever they are available."}}, {"@type": "Question", "name": "Is SOS still used today?", "acceptedAnswer": {"@type": "Answer", "text": "SOS remains a recognised distress signal, especially in Morse code and maritime practice. Modern ships and emergency services also use dedicated communication and alert systems. Anyone facing an emergency should use available emergency services and established rescue procedures first."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home"}, {"@type": "ListItem", "position": 2, "name": "SOS in Morse Code"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261227c"><div class="header-in">
+<header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261228a"><div class="header-in">
 <a class="logo" href="../" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="../assets/logo.svg" alt="" width="42" height="42">
 <span class="logo-text">Morse Code <span>Translator</span><small>Text ⇄ Morse · with sound</small></span></a>
@@ -67,11 +67,20 @@
     <input type="range" id="wpm" min="5" max="40" step="1" value="12"></div>
   <div class="control"><label for="pitch">Tone pitch <output id="pitch-out"></output></label>
     <input type="range" id="pitch" min="400" max="900" step="10" value="600"></div>
+  <div class="control"><label for="volume">Volume <output id="volume-out"></output></label>
+    <input type="range" id="volume" min="10" max="100" step="5" value="70"></div>
+  <div class="control"><label for="farnsworth">Letter spacing (Farnsworth) <output id="farnsworth-out"></output></label>
+    <input type="range" id="farnsworth" min="5" max="40" step="1" value="12"></div>
 </div>
  
 <div class="tool-actions">
   <button type="button" class="btn brass" id="play-btn">Play SOS sound</button>
   <button type="button" class="btn ghost" id="stop-btn" disabled>Stop</button>
+  <button type="button" class="btn ghost" id="repeat-btn" aria-pressed="false">Repeat: off</button>
+  <button type="button" class="btn ghost" id="flash-screen-btn">Flash light</button>
+  <button type="button" class="btn ghost" id="vibrate-btn">Vibrate</button>
+  <button type="button" class="btn ghost" id="wav-btn">Download WAV</button>
+  <button type="button" class="btn ghost" id="share-btn">Share link</button>
   <button type="button" class="btn" id="flash-btn">Flash SOS (light only)</button>
   <button type="button" class="btn ghost" id="copy-btn">Copy ···−−−···</button>
  </div>
@@ -249,8 +258,8 @@ var bar=document.getElementById("cookie-bar");bar.hidden=false;
 function choose(v){try{localStorage.setItem(k,v);}catch(e){}bar.hidden=true;}
 document.getElementById("cookie-accept").addEventListener("click",function(){choose("accepted");});
 document.getElementById("cookie-decline").addEventListener("click",function(){choose("declined");});})();</script>
-<script src="../assets/morse.js"></script>
-<script src="../assets/tool.js"></script>
-<script src="../assets/header.js?v=20261227c"></script>
+<script src="../assets/morse.js?v=20261228a"></script>
+<script src="../assets/tool.js?v=20261228a"></script>
+<script src="../assets/header.js?v=20261228a"></script>
 </body>
 </html>

@@ -116,3 +116,34 @@ test("stats count characters, dots, dashes and seconds", () => {
   assert.equal(s.dashes, 3);
   assert.ok(s.seconds > 1 && s.seconds < 2);
 });
+
+test("Farnsworth spacing stretches letter/word gaps, not characters", () => {
+  const ev = M.schedule(". . / .", { wpm: 20, farnsworthWpm: 10 });
+  assert.deepEqual(ev.map((e) => [e.on, e.units]),
+    [[true, 1], [false, 6], [true, 1], [false, 14], [true, 1]]);
+  const plain = M.schedule(". .", { wpm: 20, farnsworthWpm: 20 });
+  assert.deepEqual(plain.map((e) => e.units), [1, 3, 1]); // no stretch when equal
+});
+
+test("analyzeSamples decodes clean beeps and rejects silence", () => {
+  const rate = 8000, unit = 0.08; // 80 ms unit
+  function synth(morse) {
+    const out = [];
+    const push = (on, units) => {
+      const n = Math.round(rate * unit * units);
+      for (let i = 0; i < n; i++) out.push(on ? Math.sin(2 * Math.PI * 600 * i / rate) * 0.8 : 0);
+    };
+    morse.split("").forEach((ch, i, arr) => {
+      if (ch === ".") push(true, 1);
+      else if (ch === "-") push(true, 3);
+      else if (ch === " ") push(false, arr[i + 1] === "/" ? 7 : 3);
+      else if (ch === "/") { /* gap already added */ }
+      if ((ch === "." || ch === "-") && arr[i + 1] && arr[i + 1] !== " ") push(false, 1);
+    });
+    return new Float32Array(out);
+  }
+  assert.equal(M.analyzeSamples(synth("... --- ..."), rate), "... --- ...");
+  assert.equal(M.decode(M.analyzeSamples(synth(".... .. / - .... . .-. ."), rate)).text, "HI THERE");
+  assert.equal(M.analyzeSamples(new Float32Array(rate), rate), "");
+  assert.equal(M.analyzeSamples(null, rate), "");
+});

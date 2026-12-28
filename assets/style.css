@@ -775,3 +775,21 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 .keep-example{padding:7px 11px}
 .keep-example b{font-size:1.02rem;letter-spacing:.08em}
 .keep-badge{font-size:.78rem;padding:6px 11px;max-width:52%}
+
+/* Competitor-gap features (2026-12-28): flash light, tap key, print chart */
+.flash-overlay{position:fixed;inset:0;z-index:9999;background:#0b1026;cursor:pointer;
+  display:flex;align-items:flex-end;justify-content:center;padding:28px}
+.flash-overlay.on{background:#fffbe8}
+.flash-hint{color:#8ea0c9;font-family:var(--font-ui);font-size:.9rem;text-align:center;
+  background:rgba(11,16,38,.55);padding:8px 16px;border-radius:999px}
+.flash-overlay.on .flash-hint{color:#5a4a00;background:rgba(255,251,232,.7)}
+.btn.tapping{background:var(--brass);color:#fff;transform:scale(.96)}
+#tap-btn{touch-action:none;user-select:none;-webkit-user-select:none}
+input[type="file"]{font-family:var(--font-ui);max-width:100%}
+@media print{
+  header.site,footer,.tool-actions,.controls,.search-overlay,.keep-going,
+  .signal-board,.faq,.hero-tabs{display:none!important}
+  body{background:#fff}
+  .chart-grid{grid-template-columns:repeat(4,1fr)}
+  .chart-cell{break-inside:avoid}
+}
