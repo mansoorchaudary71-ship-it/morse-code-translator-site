@@ -412,7 +412,7 @@ built to the international standard and running entirely on your device.</p>
 <span>No account · No upload · Works offline once loaded</span>
 </div></div></footer>
 <div class="cookie-bar" id="cookie-bar" role="region" aria-label="Cookie notice" hidden>
-<p>This site sets no cookies and runs no analytics. Typefaces load from Google Fonts.
+<p>This site uses Google Analytics cookies to understand visits. Typefaces load from Google Fonts.
 See the <a href="{p}cookie-policy/">cookie policy</a>.</p>
 <div class="cookie-btns"><button type="button" class="btn small" id="cookie-accept">Accept</button>
 <button type="button" class="btn small ghost" id="cookie-decline">Decline</button></div></div>
@@ -615,7 +615,7 @@ def render(page):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="msvalidate.01" content="6FF77B7CED51C6F24DEDBF1ED1C37473"><script async src="https://www.googletagmanager.com/gtag/js?id=G-30Y0ZNKQ3K"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=(...a)=>dataLayer.push(a);gtag('js',new Date());gtag('config','G-30Y0ZNKQ3K');</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -1964,7 +1964,7 @@ answer faster than any human — paste it there, and only write in if the result
 """)
 
 company("privacy", "Privacy Policy — Morse Code Translator",
-        "Privacy policy: conversion runs in your browser, nothing you type is uploaded, and the site sets no tracking cookies of its own.",
+        "Privacy policy: conversion runs in your browser, nothing you type is uploaded, and the site sets Google Analytics Cookies of its own.",
         "Privacy Policy",
         "The short version: what you type stays on your device. The longer version below explains the few places data exists at all.",
         """
@@ -2322,8 +2322,8 @@ distress pattern where it could be mistaken for a real call for help.</p>
          ("What happens if the terms change?",
           "Material changes are noted on this page with its last-updated date. Continued use after an update means acceptance of the new version.")]),
  "cookie-policy": dict(schema_type="WebPage",
-   title="Cookie Policy — Morse Code Translator (No Tracking Cookies)",
-   desc="Cookie policy for Morse Code Translator: no tracking cookies, one stored cookie-notice preference, Google Fonts explained, and what would change with ads.",
+   title="Cookie Policy — Morse Code Translator (Google Analytics Cookies)",
+   desc="Cookie policy for Morse Code Translator: Google Analytics Cookies, one stored cookie-notice preference, Google Fonts explained, and what would change with ads.",
    related=[("", "Morse Code Translator", "Back to the translator."),
             ("morse-code-practice", "Morse Code Practice", "Learn by ear with the quiz."),
             ("contact", "Contact", "Report a cookie we did not mention.")],
