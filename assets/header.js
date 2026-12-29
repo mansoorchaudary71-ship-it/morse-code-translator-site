@@ -189,6 +189,10 @@ if (typeof document !== "undefined") {
   }
 
   if (toolsButton && toolsDropdown) {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      toolsMenu.addEventListener("mouseenter", () => setToolsOpen(true));
+      toolsMenu.addEventListener("mouseleave", () => setToolsOpen(false));
+    }
     toolsButton.addEventListener("click", event => {
       event.stopPropagation();
       setToolsOpen(toolsDropdown.hidden);

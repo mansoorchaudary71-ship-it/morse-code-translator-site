@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://usemorsecode.com"
 PLACEHOLDER = "example.com" in BASE
 DATE = "2026-12-28"
-ASSET_V = "20261228b"  # cache-bust for style.css/header.js/search index
+ASSET_V = "20261229a"  # cache-bust for style.css/header.js/search index
 PHONE_DISPLAY = "+92 305 5728945"
 PHONE_TEL = "+923055728945"
 WHATSAPP = "https://wa.me/923055728945"
@@ -313,14 +313,14 @@ def header(slug):
         items += (f'<a href="{href}"{current}><span class="tool-no">{i:02d}</span>'
                   f'<span><span class="tool-name">{esc(t)}</span>'
                   f'<span class="tool-styles">{esc(styles)}</span></span></a>')
-    home_current = ' aria-current="page"' if slug == "" else ""
+    home_btn = "" if slug == "" else f'<a class="header-btn" href="{root}">Home</a>' 
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site" data-site-header data-root="{root}" data-search-index="{p}assets/search-index.json?v={ASSET_V}"><div class="header-in">
 <a class="logo" href="{root}" aria-label="Morse Code Translator home">
 <img class="logo-mark" src="{p}assets/logo.svg" alt="" width="42" height="42">
 <span class="logo-text">Morse Code <span>Translator</span><small>Text \u21c4 Morse \u00b7 with sound</small></span></a>
 <nav class="main header-actions" aria-label="Main">
-<a class="header-btn" href="{root}"{home_current}>Home</a>
+{home_btn}
 <span class="tools-menu" data-tools-menu>
 <button type="button" class="header-btn" data-tools-button aria-haspopup="true" aria-expanded="false">Tools <span class="tools-chevron" aria-hidden="true">\u25be</span></button>
 <span class="tools-dropdown" data-tools-dropdown hidden>{items}</span></span>
