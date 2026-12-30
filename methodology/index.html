@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="msvalidate.01" content="6FF77B7CED51C6F24DEDBF1ED1C37473"><script async src="https://www.googletagmanager.com/gtag/js?id=G-30Y0ZNKQ3K"></script><script>window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag('js',new Date());gtag('config','G-30Y0ZNKQ3K');</script>
-<title>Methodology — How the Morse Translator, Timing and Audio Decoder Work</title>
+<title>Methodology — How the Morse Translator Works</title>
 <meta name="description" content="Methodology: ITU-R M.1677-1 character set, 1:3:7 timing, PARIS and Farnsworth speed, WAV generation, tap timing, audio analysis and automated tests.">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Muhammad Mansoor Haidar">
@@ -11,13 +11,19 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Morse Code Translator">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Methodology — How the Morse Translator, Timing and Audio Decoder Work">
+<meta property="og:title" content="Methodology — How the Morse Translator Works">
 <meta property="og:description" content="Methodology: ITU-R M.1677-1 character set, 1:3:7 timing, PARIS and Farnsworth speed, WAV generation, tap timing, audio analysis and automated tests.">
 <meta property="og:url" content="https://usemorsecode.com/methodology/">
-<meta property="og:image" content="https://usemorsecode.com/assets/og-image.svg">
+<meta property="og:image" content="https://usemorsecode.com/assets/og-image.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Morse Code Translator — text to Morse and Morse to text with sound">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Methodology — How the Morse Translator, Timing and Audio Decoder Work">
+<meta name="twitter:title" content="Methodology — How the Morse Translator Works">
 <meta name="twitter:description" content="Methodology: ITU-R M.1677-1 character set, 1:3:7 timing, PARIS and Farnsworth speed, WAV generation, tap timing, audio analysis and automated tests.">
+<meta name="twitter:image" content="https://usemorsecode.com/assets/og-image.png">
+<meta name="twitter:image:alt" content="Morse Code Translator — text to Morse and Morse to text with sound">
 <meta name="theme-color" content="#171e3d">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="../icon-48.png">
@@ -30,8 +36,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css?v=20261230a">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Morse Code Translator", "logo": {"@type": "ImageObject", "url": "https://usemorsecode.com/icon-512.png"}, "image": "https://usemorsecode.com/assets/og-image.svg", "url": "https://usemorsecode.com/"}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Methodology — How the Morse Translator, Timing and Audio Decoder Work", "description": "Methodology: ITU-R M.1677-1 character set, 1:3:7 timing, PARIS and Farnsworth speed, WAV generation, tap timing, audio analysis and automated tests.", "dateModified": "2026-12-28", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Morse Code Translator"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://usemorsecode.com/assets/og-image.svg"}, "url": "https://usemorsecode.com/methodology/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Morse Code Translator", "logo": {"@type": "ImageObject", "url": "https://usemorsecode.com/icon-512.png"}, "image": "https://usemorsecode.com/assets/og-image.png", "url": "https://usemorsecode.com/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Methodology — How the Morse Translator Works", "description": "Methodology: ITU-R M.1677-1 character set, 1:3:7 timing, PARIS and Farnsworth speed, WAV generation, tap timing, audio analysis and automated tests.", "dateModified": "2026-12-28", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "Morse Code Translator"}, "author": {"@type": "Person", "name": "Muhammad Mansoor Haidar"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://usemorsecode.com/assets/og-image.png"}, "url": "https://usemorsecode.com/methodology/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which Morse standard does the site follow?", "acceptedAnswer": {"@type": "Answer", "text": "ITU-R Recommendation M.1677-1 for letters, digits, É and punctuation. Exclamation mark, ampersand and dollar sign are supported as labelled extensions."}}, {"@type": "Question", "name": "How is playback speed calculated?", "acceptedAnswer": {"@type": "Answer", "text": "By the PARIS reference word: one unit lasts 1200 divided by the WPM setting, in milliseconds. Dashes are three units; letter gaps three; word gaps seven."}}, {"@type": "Question", "name": "What does the Farnsworth control change?", "acceptedAnswer": {"@type": "Answer", "text": "Only the gaps. Characters keep the chosen speed while letter and word spacing stretches to a slower effective speed, the standard way to learn by ear."}}, {"@type": "Question", "name": "How does the audio decoder decide dots and dashes?", "acceptedAnswer": {"@type": "Answer", "text": "It measures tone and silence runs against an adaptive threshold, estimates the dot length from the shortest tones, and classifies by ratio. Unclear audio returns nothing instead of a guess."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://usemorsecode.com/"}, {"@type": "ListItem", "position": 2, "name": "Methodology", "item": "https://usemorsecode.com/methodology/"}]}</script>
 </head>
@@ -39,7 +45,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="site" data-site-header data-root="../" data-search-index="../assets/search-index.json?v=20261230a"><div class="header-in">
 <a class="logo" href="../" aria-label="Morse Code Translator home">
-<img class="logo-mark" src="../assets/logo.svg" alt="" width="42" height="42">
+<img class="logo-mark" src="../assets/logo.svg" alt="Morse Code Translator logo" width="42" height="42">
 <span class="logo-text">Morse Code <span>Translator</span><small>Text ⇄ Morse · with sound</small></span></a>
 <nav class="main header-actions" aria-label="Main">
 <a class="header-btn" href="../">Home</a>
@@ -185,7 +191,7 @@ schedule to buzz lengths on phones that support it.</p>
 </div></section>
 <footer class="site"><div class="wrap">
 <div class="footer-grid">
-<div><div class="footer-brand"><img class="footer-logo" src="../assets/logo.svg" alt="" width="44" height="44"><h3>Morse Code Translator</h3></div>
+<div><div class="footer-brand"><img class="footer-logo" src="../assets/logo.svg" alt="Morse Code Translator logo" width="44" height="44"><h3>Morse Code Translator</h3></div>
 <p style="color:#c6cfe8;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
 built to the international standard and running entirely on your device.</p>
 <p class="dotdash" aria-hidden="true">· − · −</p>

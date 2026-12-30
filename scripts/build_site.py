@@ -173,7 +173,7 @@ def tool_markup(mode):
         breakdown = ""
         if mode == "encoder":
             breakdown = """
- <h3 style="margin-top:22px">Character-by-character breakdown</h3>
+ <h2 style="margin-top:22px;font-size:1.15rem">Character-by-character breakdown</h2>
  <table><thead><tr><th>Character</th><th>Code</th><th>Spoken as</th></tr></thead>
  <tbody id="breakdown-body"></tbody></table>"""
         return f"""
@@ -229,9 +229,9 @@ def tool_markup(mode):
  {audio_controls()}
  <div class="tool-actions"><button type="button" class="btn ghost" id="print-chart-btn">Print chart</button></div>
  <p class="status" id="tool-status" role="status" aria-live="polite"></p>
- <h3>Letters A–Z</h3><div class="chart-grid">{cells(TABLE)}</div>
- <h3>Numbers 0–9</h3><div class="chart-grid">{cells(DIGITS)}</div>
- <h3>Punctuation and signs</h3><div class="chart-grid">{cells(PUNCT, extended=True)}</div>
+ <h2 style="font-size:1.15rem">Letters A–Z</h2><div class="chart-grid">{cells(TABLE)}</div>
+ <h2 style="font-size:1.15rem">Numbers 0–9</h2><div class="chart-grid">{cells(DIGITS)}</div>
+ <h2 style="font-size:1.15rem">Punctuation and signs</h2><div class="chart-grid">{cells(PUNCT, extended=True)}</div>
  <p class="privacy-note">Click any card to hear its code. Alt-click copies the code instead.</p>
 </section>"""
     if mode == "practice":
@@ -317,7 +317,7 @@ def header(slug):
     return f"""<a class="skip" href="#main">Skip to content</a>
 <header class="site" data-site-header data-root="{root}" data-search-index="{p}assets/search-index.json?v={ASSET_V}"><div class="header-in">
 <a class="logo" href="{root}" aria-label="Morse Code Translator home">
-<img class="logo-mark" src="{p}assets/logo.svg" alt="" width="42" height="42">
+<img class="logo-mark" src="{p}assets/logo.svg" alt="Morse Code Translator logo" width="42" height="42">
 <span class="logo-text">Morse Code <span>Translator</span><small>Text \u21c4 Morse \u00b7 with sound</small></span></a>
 <nav class="main header-actions" aria-label="Main">
 {home_btn}
@@ -393,7 +393,7 @@ def footer(slug):
     company = "".join(f'<a href="{p}{s}/">{esc(t)}</a>' for s, t in COMPANY)
     return f"""<footer class="site"><div class="wrap">
 <div class="footer-grid">
-<div><div class="footer-brand"><img class="footer-logo" src="{p}assets/logo.svg" alt="" width="44" height="44"><h3>Morse Code Translator</h3></div>
+<div><div class="footer-brand"><img class="footer-logo" src="{p}assets/logo.svg" alt="Morse Code Translator logo" width="44" height="44"><h3>Morse Code Translator</h3></div>
 <p style="color:#c6cfe8;margin:0 0 10px">Free text ⇄ Morse conversion with sound,
 built to the international standard and running entirely on your device.</p>
 <p class="dotdash" aria-hidden="true">· − · −</p>
@@ -545,8 +545,8 @@ def render(page):
     p = prefix(slug)
     title, desc = page["title"], page["desc"]
     logo_url = f"{p}icon-512.png" if PLACEHOLDER else f"{BASE}/icon-512.png"
-    og_url_schema = (f"{p}assets/og-image.svg" if PLACEHOLDER
-                     else f"{BASE}/assets/og-image.svg")
+    og_url_schema = (f"{p}assets/og-image.png" if PLACEHOLDER
+                     else f"{BASE}/assets/og-image.png")
     schemas = [{
         "@context": "https://schema.org", "@type": "WebSite",
         "name": "Morse Code Translator",
@@ -605,7 +605,11 @@ def render(page):
         faq_html = f'<section class="faq"><h2>{esc(page.get("faq_heading", "Questions, answered"))}</h2>{items}</section>'
     og_url = "" if PLACEHOLDER else f'\n<meta property="og:url" content="{canonical(slug)}">'
     og_img = ("" if PLACEHOLDER else
-              f'\n<meta property="og:image" content="{BASE}/assets/og-image.svg">')
+              f'\n<meta property="og:image" content="{BASE}/assets/og-image.png">'
+              f'\n<meta property="og:image:type" content="image/png">'
+              f'\n<meta property="og:image:width" content="1200">'
+              f'\n<meta property="og:image:height" content="630">'
+              f'\n<meta property="og:image:alt" content="Morse Code Translator — text to Morse and Morse to text with sound">')
     tool = (tool_tabs(slug) + tool_markup(page["mode"])) if page.get("mode") else ""
     scripts = (f'\n<script src="{p}assets/morse.js?v={ASSET_V}"></script>'
                f'\n<script src="{p}assets/tool.js?v={ASSET_V}"></script>') if page.get("mode") else ""
@@ -626,7 +630,7 @@ def render(page):
 <meta property="og:description" content="{esc(desc)}">{og_url}{og_img}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
-<meta name="twitter:description" content="{esc(desc)}">
+<meta name="twitter:description" content="{esc(desc)}">\n<meta name="twitter:image" content="{BASE}/assets/og-image.png">\n<meta name="twitter:image:alt" content="Morse Code Translator — text to Morse and Morse to text with sound">
 <meta name="theme-color" content="#171e3d">
 <link rel="icon" href="{p}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="{p}icon-48.png">
@@ -674,7 +678,7 @@ PAGES = []
 
 PAGES.append(dict(
     slug="", mode="translator",
-    title="Morse Code Translator — Text to Morse & Morse to Text with Sound",
+    title="Morse Code Translator — Text to Morse & Back, with Sound",
     desc="Translate text to Morse code and Morse code back to text, then hear it played aloud. Free, instant, private — everything runs in your browser.",
     h1="Morse Code Translator",
     lede="A Morse Code Translator converts ordinary text into Morse code and Morse code back into readable text. Enter letters, numbers, or punctuation to encode a message using dots and dashes, or paste an existing Morse sequence to decode it. This free online converter makes translating messages quick and helps you understand how International Morse Code works.",
@@ -821,7 +825,7 @@ International Morse Code.</p>
 
 PAGES.append(dict(
     slug="morse-code-to-text", mode="to-text",
-    title="Morse Code to Text — Convert Dots and Dashes into Readable Text",
+    title="Morse Code to Text — Convert Dots & Dashes to Text",
     desc="Paste Morse code and read it as plain text instantly. Handles slashes, extra spaces and common dot/dash variants, and flags any group it cannot decode.",
     h1="Morse Code to Text",
     lede="Morse code to text conversion changes a sequence of dots and dashes into readable letters, numbers, and punctuation. Enter a Morse code message into the converter below to decode it into English. Use spaces between letters and a slash between words so each character can be identified correctly.",
@@ -1083,7 +1087,7 @@ _CHART_TABLES = f"""
 
 PAGES.append(dict(
     slug="morse-code-chart", mode="chart",
-    title="Morse Code Chart — Alphabet, Numbers & Punctuation with Sound",
+    title="Morse Code Chart — Alphabet & Numbers with Sound",
     desc="Complete Morse code chart: A–Z alphabet, numbers 0–9 and punctuation, each card playable so you can hear the code, plus printable reference tables.",
     h1="Morse Code Chart & Alphabet",
     lede="Morse code represents letters, numbers and punctuation using dots and dashes. This chart shows the International Morse Code for every character A–Z, 0–9 and the common signs — click any card to hear it, or use the tables below to look a character up.",
@@ -1182,7 +1186,7 @@ decode messages.</p>
 PAGES.append(dict(
     slug="morse-code-decoder", mode="decoder",
     title="Morse Code Decoder — Convert Dots and Dashes into Text",
-    desc="Decode Morse code pasted from anywhere: bullets, long dashes, underscores and odd spacing are normalised first, the cleaned version is shown, and unknown groups are reported, not guessed.",
+    desc="Decode Morse code pasted from anywhere: bullets, long dashes and odd spacing are normalised first, and unknown groups are reported, not guessed.",
     h1="Morse Code Decoder",
     lede="A Morse code decoder converts sequences of dots and dashes into readable letters, numbers, and supported punctuation. Paste your message below to reveal its meaning — messy pastes are welcome, because this decoder first normalises bullet dots, long dashes and stray bars, then shows you exactly what it read.",
     body="""
@@ -2265,7 +2269,7 @@ genuine emergency, contact your local emergency services directly.</p>
          ("How quickly will I get a reply?",
           "The site is run alongside other work, so replies are not instant around the clock. Corrections are answered first, in the order messages arrive.")]),
  "privacy": dict(schema_type="WebPage",
-   title="Privacy Policy — Morse Code Translator (Nothing You Type Is Uploaded)",
+   title="Privacy Policy — Morse Code Translator",
    desc="Privacy policy for Morse Code Translator: conversion, sound, flash, WAV downloads and audio decoding all run in your browser; nothing you type is uploaded.",
    related=[("", "Morse Code Translator", "Back to the translator."),
             ("morse-code-decoder", "Morse Code Decoder", "Tap, paste or audio input."),
@@ -2324,7 +2328,7 @@ distress pattern where it could be mistaken for a real call for help.</p>
          ("What happens if the terms change?",
           "Material changes are noted on this page with its last-updated date. Continued use after an update means acceptance of the new version.")]),
  "cookie-policy": dict(schema_type="WebPage",
-   title="Cookie Policy — Morse Code Translator (Google Analytics Cookies)",
+   title="Cookie Policy — Morse Code Translator",
    desc="Cookie policy for Morse Code Translator: Google Analytics Cookies, one stored cookie-notice preference, Google Fonts explained, and what would change with ads.",
    related=[("", "Morse Code Translator", "Back to the translator."),
             ("morse-code-practice", "Morse Code Practice", "Learn by ear with the quiz."),
@@ -2354,7 +2358,7 @@ Fonts, in full.</p>
          ("What if advertising is added later?",
           "This page will be rewritten first to name what is set, by whom, for how long and how to refuse it, with a consent mechanism where the law requires one.")]),
  "disclaimer": dict(schema_type="WebPage",
-   title="Disclaimer — Morse Code Translator (Educational, Not for Emergencies)",
+   title="Disclaimer — Morse Code Translator",
    desc="Disclaimer for Morse Code Translator: an educational reference, not an emergency service; verify code and audio-decoder output before relying on it.",
    related=[("sos-in-morse-code", "SOS in Morse Code", "Sound, light and history."),
             ("morse-code-chart", "Morse Code Chart", "Every character, click to hear."),
@@ -2383,7 +2387,7 @@ this site. Historical pages are educational summaries of the
          ("Can I rely on converted code for a tattoo or engraving?",
           "Only after independent checking — decode it back, compare letter by letter against the chart, and show the checker the exact spelling you intend.")]),
  "methodology": dict(schema_type="WebPage",
-   title="Methodology — How the Morse Translator, Timing and Audio Decoder Work",
+   title="Methodology — How the Morse Translator Works",
    desc="Methodology: ITU-R M.1677-1 character set, 1:3:7 timing, PARIS and Farnsworth speed, WAV generation, tap timing, audio analysis and automated tests.",
    related=[("contact", "Contact", "WhatsApp and phone details."),
             ("morse-code-chart", "Morse Code Chart", "Every character, click to hear."),
@@ -2416,7 +2420,7 @@ schedule to buzz lengths on phones that support it.</p>
          ("How does the audio decoder decide dots and dashes?",
           "It measures tone and silence runs against an adaptive threshold, estimates the dot length from the shortest tones, and classifies by ratio. Unclear audio returns nothing instead of a guess.")]),
  "sources": dict(schema_type="WebPage",
-   title="Sources — Morse Code Translator (ITU Standard and SOS History)",
+   title="Sources — Morse Code Translator",
    desc="Sources for Morse Code Translator: ITU-R M.1677-1, documented SOS adoption history, timing rules and photograph credits, so claims can be checked.",
    related=[("contact", "Contact", "WhatsApp and phone details."),
             ("sos-in-morse-code", "SOS in Morse Code", "The documented history."),
@@ -2530,8 +2534,9 @@ def main():
     html404 = render(not_found).replace('href="../', 'href="./').replace('src="../', 'src="./')
     html404 = html404.replace('<link rel="canonical" href="./404/">',
                               '<link rel="canonical" href="./">')
-    html404 = html404.replace(f'<link rel="canonical" href="{BASE}/404/">',
-                              f'<link rel="canonical" href="{BASE}/">')
+    html404 = html404.replace(f'<link rel="canonical" href="{BASE}/404/">\n', '')
+    html404 = html404.replace('<meta name="robots" content="index, follow, max-image-preview:large">',
+                              '<meta name="robots" content="noindex, follow">')
     with open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8") as f:
         f.write(html404)
 
@@ -2546,7 +2551,7 @@ def main():
     with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
         f.write("User-agent: *\nAllow: /\n\n"
 
-                f"Sitemap: {BASE}/sitemap.xml\n")
+                f"Sitemap: {BASE}/sitemap.xml\n\n# LLM-friendly summaries\n# {BASE}/llms.txt\n# {BASE}/llms-full.txt\n")
     manifest = {
         "name": "Morse Code Translator", "short_name": "Morse Translator",
         "description": "Text to Morse and Morse to text, with sound, in your browser.",
