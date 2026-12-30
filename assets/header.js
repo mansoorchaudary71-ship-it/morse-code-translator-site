@@ -176,6 +176,7 @@ if (typeof document !== "undefined") {
   const root = header ? (header.getAttribute("data-root") || "./") : "./";
   const indexUrl = header ? header.getAttribute("data-search-index") : "";
   let indexPromise = null;
+  let indexLoaded = false;
   let activeIndex = -1;
   let currentResults = [];
   let lastFocused = null;
@@ -189,12 +190,26 @@ if (typeof document !== "undefined") {
   }
 
   if (toolsButton && toolsDropdown) {
+    // Hover opens the menu on fine pointers; the click that follows must
+    // not toggle it straight back shut (that made the button look dead).
+    let toolsHoverOpen = false;
     if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      toolsMenu.addEventListener("mouseenter", () => setToolsOpen(true));
-      toolsMenu.addEventListener("mouseleave", () => setToolsOpen(false));
+      toolsMenu.addEventListener("mouseenter", () => {
+        toolsHoverOpen = true;
+        setToolsOpen(true);
+      });
+      toolsMenu.addEventListener("mouseleave", () => {
+        toolsHoverOpen = false;
+        setToolsOpen(false);
+      });
     }
     toolsButton.addEventListener("click", event => {
       event.stopPropagation();
+      if (toolsHoverOpen) {
+        toolsHoverOpen = false;
+        setToolsOpen(true);
+        return;
+      }
       setToolsOpen(toolsDropdown.hidden);
     });
     toolsDropdown.addEventListener("click", event => {
@@ -235,6 +250,7 @@ if (typeof document !== "undefined") {
   function loadSearchIndex() {
     if (indexPromise) return indexPromise;
     if (!indexUrl || typeof fetch !== "function") {
+      indexLoaded = true;
       indexPromise = Promise.resolve(fallbackEntries());
       return indexPromise;
     }
@@ -244,7 +260,8 @@ if (typeof document !== "undefined") {
         return response.json();
       })
       .then(data => Array.isArray(data.entries) ? data.entries : fallbackEntries())
-      .catch(() => fallbackEntries());
+      .catch(() => fallbackEntries())
+      .then(entries => { indexLoaded = true; return entries; });
     return indexPromise;
   }
 
@@ -334,6 +351,17 @@ if (typeof document !== "undefined") {
   function runSearch() {
     const query = searchInput.value;
     searchStatus.textContent = "Searching…";
+    // Skeleton rows reserve the results space only while the search
+    // index is still loading; later searches render instantly.
+    if (!indexLoaded && !searchResults.querySelector(".search-skeleton")) {
+      searchResults.innerHTML = "";
+      for (let i = 0; i < 3; i++) {
+        const row = document.createElement("div");
+        row.className = "search-skeleton";
+        row.setAttribute("aria-hidden", "true");
+        searchResults.append(row);
+      }
+    }
     loadSearchIndex().then(entries => {
       if (searchOverlay.hidden) return;
       renderSearch(entries, query);
