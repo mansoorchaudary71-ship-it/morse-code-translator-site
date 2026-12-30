@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BASE = "https://usemorsecode.com"
 PLACEHOLDER = "example.com" in BASE
 DATE = "2026-12-28"
-ASSET_V = "20261229a"  # cache-bust for style.css/header.js/search index
+ASSET_V = "20261230a"  # cache-bust for style.css/header.js/search index
 PHONE_DISPLAY = "+92 305 5728945"
 PHONE_TEL = "+923055728945"
 WHATSAPP = "https://wa.me/923055728945"
@@ -461,16 +461,15 @@ def related(slug, items):
         sub, badge, example, ex_label, alt, cta = CARD_META.get(
             s, ("Morse code tool", "Free tool", "\u00b7 \u2212", "EXAMPLE", t, "Open tool"))
         img = "translator" if s == "" else s
-        # Card photos ride inline as WebP data URIs: the GitHub connector
-        # push is UTF-8 text only and corrupts binary uploads (verified
-        # 2026-12-26). Source WebP files live in assets/cards/; swap to
-        # plain file URLs when a binary-capable deploy route exists.
-        with open(os.path.join(ROOT, "assets", "cards", img + ".webp"), "rb") as fh:
-            img_src = "data:image/webp;base64," + base64.b64encode(fh.read()).decode()
+        # Card photos are external WebP files (speed, 2026-12-30): the
+        # deploy workflow materialises assets/cards/*.webp from
+        # scripts/cards-data.json (text-only push cannot carry binaries),
+        # so pages stay light and loading="lazy" actually defers them.
+        img_src = f"{p}assets/cards/{img}.webp"
         href = f"{p}{s}/" if s else (p or "./")
         side = "from-left" if i % 2 == 1 else "from-right"
         cards += f"""<article class="keep-card reveal {side}" style="--d:{(i - 1) * 0.12:.2f}s">
-<div class="keep-photo"><img src="{img_src}" alt="{esc(alt)}" width="640" height="400" loading="lazy">
+<div class="keep-photo"><img src="{img_src}" alt="{esc(alt)}" width="640" height="400" loading="lazy" decoding="async">
 <span class="keep-no" aria-hidden="true">{i:02d}</span>
 <span class="keep-badge">{esc(badge)}</span>
 <span class="keep-example"><b>{esc(example)}</b><small>{esc(ex_label)}</small></span></div>
@@ -525,14 +524,13 @@ def tools_rows():
     for i, (s_, t, styles) in enumerate(TOOL_TABS, 1):
         sub, badge, example, _lbl, alt, _cta = CARD_META[s_]
         img = "translator" if s_ == "" else s_
-        with open(os.path.join(ROOT, "assets", "cards", img + ".webp"), "rb") as fh:
-            img_src = "data:image/webp;base64," + base64.b64encode(fh.read()).decode()
+        img_src = f"assets/cards/{img}.webp"
         href = f"{s_}/" if s_ else "./"
         side = "from-left" if i % 2 == 1 else "from-right"
         desc = by_slug[s_]["desc"] if s_ in by_slug else sub
         rows += f"""<a class="numrow reveal {side}" href="{href}">
 <span class="no">{i:02d}</span>
-<span class="photo"><img src="{img_src}" alt="{esc(alt)}" width="640" height="400" loading="lazy"><span class="sample mono">{esc(example)}</span></span>
+<span class="photo"><img src="{img_src}" alt="{esc(alt)}" width="640" height="400" loading="lazy" decoding="async"><span class="sample mono">{esc(example)}</span></span>
 <span class="body"><h3>{esc(t)}</h3><p>{esc(desc)}</p>
 <span class="ptags"><span class="ptag">{esc(badge)}</span><span class="ptag">{esc(styles)}</span></span>
 <span class="more">Open Tool <span class="arr">\u2192</span></span></span></a>"""

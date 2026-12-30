@@ -111,3 +111,25 @@ for (const [name, data] of Object.entries(files)) {
   writeFileSync(join(root, name), data);
   console.log(`icon ${name} ${data.length} bytes`);
 }
+
+// Card photos (speed, 2026-12-30): materialise assets/cards/*.webp from the
+// base64 text bundle so HTML pages reference external lazy-loaded images
+// instead of inlining ~380KB of data URIs on the homepage.
+import { mkdirSync, readFileSync } from 'node:fs';
+const cards = JSON.parse(readFileSync(join(root, 'scripts', 'cards-data.json'), 'utf8'));
+mkdirSync(join(root, 'assets', 'cards'), { recursive: true });
+for (const [name, b64] of Object.entries(cards)) {
+  writeFileSync(join(root, 'assets', 'cards', name), Buffer.from(b64, 'base64'));
+}
+console.log(`Wrote ${Object.keys(cards).length} card images to assets/cards/`);
+
+// Minify stylesheet at deploy time (source stays readable in the repo).
+const cssPath = join(root, 'assets', 'style.css');
+const css = readFileSync(cssPath, 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\s*([{}:;,>])\s*/g, '$1')
+  .replace(/;}/g, '}')
+  .trim();
+writeFileSync(cssPath, css);
+console.log(`Minified style.css to ${css.length} bytes`);
